@@ -43,6 +43,11 @@ Use this workflow when converting a `service-front` Twig template to explicit tr
 - Propose a new common key only when both the wording and meaning are generic and reused across journeys. Search all templates for candidates, including ones already migrated. Migrated templates contain keys rather than English, so match them on the English `msgstr` values in `languages/en_devel/LC_MESSAGES/messages.po`.
 - Ask the user to approve each new common key before using it, listing every page it would affect.
 
+### Shared and duplicated keys
+
+- Actor and viewer templates of the same type (for example the privacy notice, accessibility statement or terms of use) may share feature keys, such as `privacy-notice.*`, where the en_GB and Welsh copy match. Split out a separate key where either differs.
+- Other repeated copy that is too specific for a `common.` key, such as the same text in a standard and a combined-LPA version of a page, gets a separate key in each template, even though the values are duplicated.
+
 ### Content blocks
 
 - Treat adjacent paragraphs and lists that explain the same subject as one logical content block. Put their GOV.UK HTML structure into one translation value rather than creating a key per sentence or list item, so translators can manage the whole section together. A heading is often a good place to start a new block.
@@ -52,8 +57,10 @@ Use this workflow when converting a `service-front` Twig template to explicit tr
 
 Translation values are copied from the existing catalogs, not written or reworded. The en_GB and cy translations are the translators’ work: copy them exactly and do not review or correct their wording. Preserve existing link destinations, markup, classes and functional structure unless the requested migration includes a content change.
 
-- **English**: take the English from the original string’s `msgstr` in `languages/en_GB/LC_MESSAGES/messages.po`, not from the template. It may differ from the template wording, and en_GB is correct. Report each difference between the template and en_GB to the user for information.
+- **English**: take the English from the original string’s `msgstr` in `languages/en_GB/LC_MESSAGES/messages.po`, not from the template. It may differ from the template wording, and en_GB is correct. Do not report differences between the template and en_GB, as only developers see the template wording.
 - **Welsh**: take the Welsh from the original string’s `msgstr` in `languages/cy/LC_MESSAGES/messages.po`. For a merged content block, combine the Welsh of each original string in the same structure as the English. Do not write new Welsh. Report to the user any original string whose Welsh is missing or empty.
+- **Wording concerns**: you may report possible wording problems in the English or Welsh copy, but never change the wording. In the report, put them in a separate section headed so that it is clear they are observations only and the copied values are unchanged (for example “Noted only – not changed”).
+- **Possible punctuation errors**: if a copied value (English or Welsh) appears to have a punctuation error, such as a stray space before a full stop, do not fix it straight away. Propose the fix to the user, quoting the current text and the suggested text, and explain why you think it is wrong and why the fix gives a better result. Apply it to the new key’s value only after the user approves it.
 - **Punctuation or text outside the translation**: where the template has punctuation or text directly next to a translation tag, for example the full stop in `{% trans %}We may need to contact you{% endtrans %}.`, move it into the translation value in every language, even though the original entries lack it. This keeps the rendered copy unchanged.
 
 Apply only these formatting changes to the copied values, in every language:
@@ -107,6 +114,24 @@ Example section spacing:
 
 {{ include('@partials/contact-details/email.html.twig') }}
 ```
+
+## Update PHP translation calls
+
+Some values are translated in PHP classes (handlers, Twig extensions and similar) and passed to templates, for example flash messages, LPA type labels and service names. Find them from `service-front/app` with:
+
+```shell
+grep -rn -- '->translate(' src --include=*.php
+```
+
+The key naming, common key, copy sourcing and catalog rules above apply unchanged. In addition:
+
+- Pass the key as a string literal as the first argument to `translate()`. The PHP extractor only records literal strings, so do not build keys from variables, constants or concatenation.
+- Keep any existing context argument (for example `flashMessage`); it is important help for translators. The arguments are `translate($original, $replacements, $domain, $context, $plural, $count)`.
+- Pass every placeholder in the replacements array, as with Twig.
+- The PHP extractor cannot record translator notes. Where a key needs notes, for example to describe its placeholders, also declare it in a Twig template with the same key and context and the notes, so that extraction merges both into one POT entry with references to both files. Flash messages are declared this way in `src/Actor/templates/actor/flash-messages.html.twig`; declare every flash message key there.
+- Values printed with `{{ }}` are escaped, so they must be plain text: no HTML, no `<abbr>` and no `html` context.
+- A value inserted into another translation (for example the lowercase LPA type in a flash message) is a separate key from its capitalised standalone form. Name and source each form separately.
+- Update PHPUnit tests and Behat steps that assert the English returned by the translated call.
 
 ## Update catalogs
 
