@@ -148,7 +148,7 @@ jobs:
 
       - name: ecr login
         id: login_ecr
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
         with:
           registries: 311462405659
         if: |
@@ -186,10 +186,10 @@ jobs:
         if: matrix.build_development_docker == 'true'
 
       - name: install uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           working-directory: lambda-functions/upload-statistics/app
-          version: "0.13.5"
+          version: "0.13.9"
         if: matrix.svc_prefix == 'stats_upload'
 
       - name: docker unit tests
@@ -326,7 +326,7 @@ jobs:
             --severity-threshold=high
 
       - name: Upload Snyk scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: (inputs.specific_path == 'all' || inputs.specific_path == matrix.svc_prefix)
         with:
           sarif_file: "./test-results/${{ matrix.svc_prefix }}_${{ matrix.svc_suffix }}_snyk.sarif"
