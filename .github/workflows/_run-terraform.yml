@@ -94,7 +94,7 @@ jobs:
 
       - name: "Set terraform version"
         id: set-terraform-version
-        uses: ministryofjustice/opg-github-actions/actions/terraform-version@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/terraform-version@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         with:
           terraform_directory: ./terraform/${{ inputs.terraform_path }}
 
@@ -125,7 +125,7 @@ jobs:
           role-to-assume: ${{ inputs.oidc_terraform_role }}
           role-session-name: OPGUseAnLPATerraformGithubAction
 
-      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         with:
           deploy_key: ${{ secrets.OPG_USE_A_LPA_DEPLOY_KEY_PRIVATE_KEY }}
 
