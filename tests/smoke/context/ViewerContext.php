@@ -45,7 +45,7 @@ class ViewerContext implements Context
     public function iEnterAnOrganisationNameAndConfirmTheLPAIsCorrect(): void
     {
         $this->ui->assertPageAddress('/check-code');
-        $this->ui->assertPageMatchesText('/We’ve found Babara [\w\s\d]*Gilson\'s LPA/');
+        $this->ui->assertPageMatchesText('/We’ve found Babara [\w\s\d]*Gilson’s LPA/');
         $this->ui->assertPageMatchesText('/Babara [\w\s\d]*Gilson/');
         $this->ui->fillField('organisation', $this->organisation);
         $this->ui->pressButton('View this LPA');
