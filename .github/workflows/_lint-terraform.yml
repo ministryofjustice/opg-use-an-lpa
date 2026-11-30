@@ -44,7 +44,7 @@ jobs:
 
       - name: "Set terraform version [${{ matrix.folder }}]"
         id: set-terraform-version
-        uses: ministryofjustice/opg-github-actions/actions/terraform-version@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/terraform-version@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         with:
           terraform_directory: ./terraform/${{ matrix.folder }}
 
@@ -65,7 +65,7 @@ jobs:
 
       - name: ECR Login
         id: login-ecr
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
         with:
           registries: 311462405659
 
@@ -80,7 +80,7 @@ jobs:
           snyk_test_args: "--severity-threshold=medium"
 
       - name: Upload Snyk IaC results
-        uses: github/codeql-action/upload-sarif@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: always()
         with:
           category: "Terraform-${{ matrix.folder }}"
@@ -94,7 +94,7 @@ jobs:
           role-duration-seconds: 1800
           role-session-name: OPGUseAnLPATerraformLintGithubAction
 
-      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         with:
           deploy_key: ${{ secrets.OPG_USE_A_LPA_DEPLOY_KEY_PRIVATE_KEY }}
 

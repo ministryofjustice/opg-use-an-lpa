@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2026-05-11T07:02:41+00:00\n"
-"PO-Revision-Date: 2026-11-17 14:01+0000\n"
+"PO-Revision-Date: 2026-11-27 14:58+0000\n"
 "Last-Translator: Angharad Watson <Angharad.Watson@justice.gov.uk>\n"
 "Language-Team: Welsh <https://moj.weblate.cloud/projects/opg-use-an-lpa/service-front/cy/>\n"
 "Language: cy\n"
@@ -121,11 +121,11 @@ msgstr "Bydd eich <a class=\"govuk-link\" href=\"{link}\" target=\"_blank\">adbo
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:12
 msgid "VIEWED"
-msgstr "GWELD"
+msgstr "WEDI AGOR YR LPA"
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:14
 msgid "NOT VIEWED"
-msgstr "HEB WELD YR LPA"
+msgstr "HEB AGOR YR LPA"
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:21
 msgid "Access code expires in %count% day"
@@ -155,11 +155,11 @@ msgstr "Crëwyd gan"
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:49
 msgid "LPA viewed"
-msgstr "Wedi gweld yr LPA"
+msgstr "Wedi agor yr LPA"
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:61
 msgid "Viewed"
-msgstr "Gweld"
+msgstr "Wedi’i hagor"
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:65
 msgid "%organisation% on %date%"
@@ -167,7 +167,7 @@ msgstr "%organisation% ar %date%"
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:71
 msgid "Not viewed"
-msgstr "Heb weld yr LPA"
+msgstr "Heb agor yr LPA"
 
 #: src/Actor/templates/actor/partials/check-code-details.html.twig:79
 #: src/Common/templates/common/cookies.html.twig:105
@@ -653,7 +653,7 @@ msgstr "yw’r <abbr title=\"atwrneiaethau arhosol\">LPAs</abbr> yn parhau i fod
 
 #: src/Actor/templates/actor/confirm-delete-account.html.twig:25
 msgid "you have not been removed as an attorney"
-msgstr "nad yw eich new wedi ei dynnu oddi ar rhestr atwrneiod yr LPA"
+msgstr "nad yw eich enw wedi ei dynnu oddi ar rhestr atwrneiod yr LPA"
 
 #: src/Actor/templates/actor/confirm-delete-account.html.twig:28
 msgid "Return to settings"
@@ -1108,7 +1108,7 @@ msgstr "Rydych ar fin canslo cod mynediad"
 
 #: src/Actor/templates/actor/confirm-cancel-code.html.twig:15
 msgid "Doing this will stop the organisation from accessing the <abbr title=\"lasting power of attorney\">LPA</abbr> summary. You can give access again by creating a new code."
-msgstr "Bydd gwneud hyn yn atal y sefydliad rhag gweld y crynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> . Gallwch roi mynediad unwaith eto i’r sefydliad drwy greu cod newydd."
+msgstr "Bydd gwneud hyn yn atal y sefydliad rhag gweld y crynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>. Gallwch roi mynediad unwaith eto i’r sefydliad drwy greu cod newydd."
 
 #: src/Actor/templates/actor/confirm-cancel-code.html.twig:25
 msgid "No, return to access codes"
@@ -1818,7 +1818,7 @@ msgstr "<a class=\"govuk-link\" href=\"%link%\">Rhowch wybod i ni os yw eich man
 
 #: src/Actor/templates/actor/request-activation-key/info.html.twig:51
 msgid "We need to know if:"
-msgstr "Mae arnom angen gwybod:"
+msgstr "Mae angen i ni wybod:"
 
 #: src/Actor/templates/actor/request-activation-key/info.html.twig:54
 msgid "you’ve moved house - so we can post the key to the right address"
@@ -2564,7 +2564,7 @@ msgstr "Dymuniadau a chyfarwyddiadau"
 
 #: src/Actor/templates/actor/instructions-preferences.html.twig:21
 msgid "If an <abbr title=\"lasting power of attorney\">LPA</abbr> has preferences or instructions (also known as restrictions and conditions), we show a scanned image in the LPA summary. The scanned image is also shown to anyone you give an access code to."
-msgstr "Os oes gan <abbr title=“atwrneiaeth arhosol”>LPA</abbr> ddymuniadau a chyfarwyddiadau (a elwir hefyd yn gyfyngiadau ac amodau), byddwn yn dangos delwedd wedi’i sganio ohonynt yng nghrynodeb yr LPA. Bydd y ddelwedd wedi’i sganio hefyd yn cael ei dangos i unrhyw un rydych chi’n rhoi cod mynediad iddynt."
+msgstr "Os oes gan <abbr title=\"“atwrneiaeth\">LPA</abbr> ddymuniadau a chyfarwyddiadau (a elwir hefyd yn gyfyngiadau ac amodau), byddwn yn dangos delwedd wedi’i sganio ohonynt yng nghrynodeb yr LPA. Bydd y ddelwedd wedi’i sganio hefyd yn cael ei dangos i unrhyw un rydych chi’n rhoi cod mynediad iddynt."
 
 #: src/Actor/templates/actor/instructions-preferences.html.twig:28
 msgid "You’ll need to show organisations the paper LPA if any part of your preferences and instructions cannot be read properly."
@@ -3385,7 +3385,7 @@ msgstr "Cyfeirnod yr <abbr title=\"atwrneiaethau arhosol\">LPA</abbr>"
 #: src/Common/templates/partials/lpa-summary-details/lpa-details-combined-lpa.html.twig:215
 #: src/Common/templates/partials/lpa-summary-details/lpa-details.html.twig:86
 msgid "Some words in these preferences or instructions have been removed by the Court of Protection. To check which words have been removed, please ask to see the paper <abbr title=\"lasting power of attorney\">LPA</abbr> or the court order."
-msgstr "Mae rhai geiriau wedi eu tynnu o’r dymuniadau neu'r cyfarwyddiadau hyn gan y Llys Gwarchod. I weld pa eiriau a dynnwyd, gofynnwch i gael gweld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur neu’r gorchymyn llys."
+msgstr "Mae rhai geiriau wedi eu tynnu o’r dymuniadau neu'r cyfarwyddiadau hyn gan y Llys Gwarchod. I weld pa eiriau a dynnwyd, gofynnwch am gael gweld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur neu’r gorchymyn llys."
 
 #: src/Common/templates/partials/lpa-summary-details/lpa-details-combined-lpa.html.twig:229
 #: src/Common/templates/partials/lpa-summary-details/lpa-details.html.twig:99
@@ -3414,7 +3414,7 @@ msgid ""
 "We are unable to show the preferences for this <abbr title=\"lasting power of attorney\">LPA</abbr>.\n"
 "            You’ll need to show the paper <abbr title=\"lasting power of attorney\">LPA</abbr>\n"
 "            to anyone who needs to see them."
-msgstr "Ni allwn ddangos y dymuniadau ar gyfer yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon. Bydd angen i chi ddangos yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur i unrhyw un sydd angen ei gweld."
+msgstr "Ni allwn ddangos y dymuniadau ar gyfer yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon. Bydd angen i chi ddangos yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur i unrhyw un sydd angen eu gweld."
 
 #: src/Common/templates/partials/lpa-summary-details/iap-macros.html.twig:54
 msgid "We cannot show the preferences for this LPA. Until we can fix this problem, if you need to see these you’ll need to ask the person who gave you the access code to show you the paper LPA."
@@ -3438,7 +3438,7 @@ msgid ""
 "We are unable to show the instructions for this <abbr title=\"lasting power of attorney\">LPA</abbr>.\n"
 "            You’ll need to show the paper <abbr title=\"lasting power of attorney\">LPA</abbr>\n"
 "            to anyone who needs to see them."
-msgstr "Ni allwn ddangos y cyfarwyddiadau ar gyfer yr Atwrneiaeth Arhosol hon. Bydd angen i chi ddangos yr Atwrneiaeth Arhosol bapur i unrhyw un sydd angen ei gweld."
+msgstr "Ni allwn ddangos y cyfarwyddiadau ar gyfer yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon. Bydd angen i chi ddangos yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur i unrhyw un sydd angen eu gweld."
 
 #: src/Common/templates/partials/lpa-summary-details/iap-macros.html.twig:83
 msgid "We cannot show the instructions for this LPA. Until we can fix this problem, if you need to see these you\"ll need to ask the person who gave you the access code to show you the paper LPA."
@@ -3934,7 +3934,7 @@ msgstr "Cod mynediad LPA wedi darfod"
 
 #: src/Viewer/templates/viewer/check-code-expired.html.twig:10
 msgid "The access code you entered has expired"
-msgstr "Mae’r cod mynediad a roesoch wedi dod"
+msgstr "Mae’r cod mynediad a roesoch wedi dod i ben"
 
 #: src/Viewer/templates/viewer/check-code-cancelled.html.twig:14
 #: src/Viewer/templates/viewer/check-code-expired.html.twig:12
@@ -4393,7 +4393,7 @@ msgstr "Mae’r cod gwirio ar bapur a roddwyd gennych wedi dod i ben"
 
 #: src/Viewer/templates/viewer/paper-verification/code-expired.html.twig:12
 msgid "To see this <abbr title=\"lasting power of attorney\">LPA</abbr>, ask the donor or attorney you are dealing with for the new paper verification code that was sent to them."
-msgstr "I weld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon, gofynnwch i gofynnwch i’r rhoddwr neu’r atwrnai yr ydych yn delio â nhw am y cod dilysu ar bapur newydd a anfonwyd atynt."
+msgstr "I weld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon, gofynnwch i’r rhoddwr neu’r atwrnai yr ydych yn delio â nhw am y cod gwirio papur newydd a anfonwyd atynt."
 
 #: src/Viewer/templates/viewer/paper-verification/number-of-attorneys.html.twig:22
 msgid "Enter the total number of attorneys listed on the notice of registration including %attorneyName%"
@@ -4649,7 +4649,7 @@ msgid ""
 "We are unable to show the words entered in this part of this <abbr title=\"lasting power of attorney\">LPA</abbr>.\n"
 "            You’ll need to show the paper <abbr title=\"lasting power of attorney\">LPA</abbr>\n"
 "            to anyone who needs to see them."
-msgstr "Ni allwn ddangos y geiriau a roddwyd yn y rhan hon o'r LPA. Bydd angen i chi ddangos yr LPA bapur i unrhyw un sydd angen ei gweld."
+msgstr "Ni allwn ddangos y geiriau a roddwyd yn y rhan hon o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>. Bydd angen i chi ddangos yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur i unrhyw un sydd angen eu gweld."
 
 #: src/Actor/templates/actor/already-requested-activation-key-today.html.twig:10
 msgid "You’ve already asked for an activation key for this LPA today"
@@ -4802,7 +4802,7 @@ msgstr "Beth yw eich cod actifadu?"
 msgctxt "html-link"
 msgid "add-lpa.activation-key.content.instructions"
 msgstr ""
-"<p class=\"govuk-body\">Gwnewch yn siŵr mai dyma’r cod actifadu sydd yn y llythyr a anfonwyd atoch. Ni fyddwn yn gallu dod o hyd i’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> os byddwch yn rhoi cod actifadu a anfonwyd at rywun arall – hyd yn oed os yw ar gyfer yr un LPA.</p>\n"
+"<p class=\"govuk-body\">Gwnewch yn siŵr mai dyma’r cod actifadu sydd yn y llythyr a anfonwyd atoch. Ni fyddwn yn gallu dod o hyd i’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> os byddwch yn rhoi cod actifadu a anfonwyd at rywun arall – hyd yn oed os yw ar gyfer yr un <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>.</p>\n"
 "<p class=\"govuk-body\">Mae codau actifadu:</p>\n"
 "<ul class=\"govuk-list govuk-list--bullet\">\n"
 "    <li>yn gyfuniad o 13 o lythrennau a rhifau ac yn dechrau gydag C</li>\n"
@@ -4852,7 +4852,7 @@ msgctxt "html"
 msgid ""
 "add-lpa.lpa-reference-number.field-reference-number.hint-with-paper-"
 "verification"
-msgstr "Mae cyfeirnodau LPA yn cynnwys 12 rhif, er enghraifft 7000-0000-0000.<br>Mae rhai cyfeirnodau LPA yn dechrau gyda M, er enghraifft M-1111-2222-3333."
+msgstr "Mae cyfeirnodau <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn cynnwys 12 rhif, er enghraifft 7000-0000-0000.<br>Mae rhai cyfeirnodau <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn dechrau gydag M, er enghraifft M-1111-2222-3333."
 
 #: src/Actor/templates/actor/add-lpa/lpa-reference-number.html.twig:31
 msgid ""
@@ -4876,17 +4876,13 @@ msgstr "Blwyddyn"
 msgid "request-activation-key.reference-number.title"
 msgstr "Beth yw cyfeirnod yr LPA?"
 
-#: src/Actor/templates/actor/request-activation-key/reference-number.html.twig:18
-msgid "request-activation-key.reference-number.heading-page"
-msgstr "Beth yw cyfeirnod yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>?"
-
 #. Contains a line break. Preserve the HTML markup when translating.
 #: src/Actor/templates/actor/request-activation-key/reference-number.html.twig:26
 msgctxt "html"
 msgid ""
 "request-activation-key.reference-number.field-lpa-reference-number.hint-with-"
 "paper-verification"
-msgstr "Mae cyfeirnodau <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn cynnwys 12 rhif, er enghraifft 7000-0000-0000.<br>Mae rhai cyfeirnodau <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn dechrau gyda M, er enghraifft M-1111-2222-3333."
+msgstr "Mae cyfeirnodau <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn cynnwys 12 rhif, er enghraifft 7000-0000-0000.<br>Mae rhai cyfeirnodau <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn dechrau gydas M, er enghraifft M-1111-2222-3333."
 
 #: src/Actor/templates/actor/request-activation-key/reference-number.html.twig:26
 msgid ""
@@ -4922,3 +4918,1166 @@ msgstr ""
 "<p class=\"govuk-body\">Mae angen eich cod actifadu unigryw eich hun arnoch i ychwanegu atwrneiaeth arhosol (<abbr title=\"atwrneiaeth arhosol\">LPA</abbr>) at eich cyfrif. Bydd cod actifadu yn cael ei anfon atoch pan fydd yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> wedi’i chofrestru. Bydd y cod yn dod i ben ar ôl 12 mis.</p>\n"
 "<p class=\"govuk-body\">Mae codau actifadu yn gyfuniad o 12 llythyren a rhif ac yn dechrau gydag C. Er enghraifft, C-AB12 CD34 EF56.</p>\n"
 "<p class=\"govuk-body\">Os ydych chi wedi colli eich cod actifadu, os ydy wedi dod i ben, neu os nad ydych wedi derbyn un o’r blaen, gallwch ofyn am un newydd.</p>"
+
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:3
+msgid "dashboard.home.title"
+msgstr "Eich atwrneiaethau arhosol"
+
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:25
+msgid "dashboard.home.heading-page"
+msgstr "Eich atwrneiaethau arhosol"
+
+#. Contains GOV.UK paragraph elements and classes, an abbr element for LPA and
+#. a link to GOV.UK guidance. Preserve the HTML structure, classes and link
+#. destination when translating.
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:31
+msgctxt "html"
+msgid "dashboard.home.content-intro"
+msgstr ""
+"<p class=\"govuk-body-l\">Bydd unrhyw atwrneiaeth arhosol (LPA) y byddwch yn ei hychwanegu at eich cyfrif yn ymddangos ar y dudalen hon.</p>\n"
+"<p class=\"govuk-body-m\">Dysgwch fwy am <a href=\"https://www.gov.uk/lasting-power-attorney-duties\" class=\"govuk-link\">sut i brofi eich bod yn atwrnai ar <abbr title=\"lasting power of attorney\">LPA</abbr></a> a sut i’w defnyddio.</p>"
+
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:38
+msgid "dashboard.home.reveal-service-title"
+msgstr "Beth galla i ei wneud gyda’r gwasanaeth hwn?"
+
+#. Contains a paragraph and a GOV.UK bulleted list with abbr elements for LPA.
+#. Preserve the HTML structure and classes when translating.
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:42
+msgctxt "html"
+msgid "dashboard.home.reveal-service-content"
+msgstr ""
+"<p>Defnyddiwch y gwasanaeth hwn i:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>greu codau mynediad i alluogi sefydliadau i weld crynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar-lein</li>\n"
+"<li>gweld pa sefydliadau sy’n gallu agor crynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar-lein</li>\n"
+"<li>gofyn am god actifadu os nad ydych wedi cael un, neu os ydy wedi dod i ben</li>\n"
+"<li>gweld crynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar-lein eich hun</li>\n"
+"</ul>\n"
+"<p>Nid yw crynodebau o LPA yn dangos enwau unrhyw atwrneiod wrth gefn oni bai eu bod yn camu i mewn ac yn cymryd lle atwrnai.</p>"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:50
+msgctxt "html"
+msgid "dashboard.home.button-add-another-lpa"
+msgstr "Ychwanegu <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> arall"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:54
+msgctxt "html"
+msgid "dashboard.home.button-add-first-lpa"
+msgstr "Ychwanegu eich <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> gyntaf"
+
+#. Contains an abbr element for LPA and a %count% placeholder for the number of
+#. LPAs in the account. Preserve the HTML and placeholder when translating.
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:66
+msgctxt "html"
+msgid "dashboard.home.content-lpa-count"
+msgid_plural "dashboard.home.content-lpa-count-plural"
+msgstr[0] "Mae gennych %count% <abbr title=\"lasting power of attorney\">LPA</abbr> yn eich cyfrif"
+msgstr[1] "Mae gennych %count% <abbr title=\"lasting power of attorney\">LPA</abbr> yn eich cyfrif"
+msgstr[2] "Mae gennych %count% <abbr title=\"lasting power of attorney\">LPA</abbr> yn eich cyfrif"
+msgstr[3] "Mae gennych %count% <abbr title=\"lasting power of attorney\">LPA</abbr> yn eich cyfrif"
+msgstr[4] "Mae gennych %count% <abbr title=\"lasting power of attorney\">LPA</abbr> yn eich cyfrif"
+msgstr[5] "Mae gennych %count% <abbr title=\"lasting power of attorney\">LPA</abbr> yn eich cyfrif"
+
+#. Contains an abbr element for LPAs. Preserve the HTML when translating.
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:84
+msgctxt "html"
+msgid "dashboard.home.heading-duplicate-lpas"
+msgstr "Mae eich cyfrif yn cynnwys <abbr title=\"atwrneiaethau arhosol\">LPAs</abbr> dyblyg"
+
+#. Contains GOV.UK paragraph elements and classes and abbr elements for LPA.
+#. Preserve the HTML structure and classes when translating.
+#: src/Actor/templates/actor/lpa-dashboard.html.twig:89
+msgctxt "html"
+msgid "dashboard.home.content-duplicate-lpas"
+msgstr ""
+"<p class=\"govuk-body govuk-!-margin-top-2 govuk-!-margin-left-12\">Efallai y byddwch chi’n gweld bod rheoli eich cyfrif yn haws ar ôl cael gwared ar <abbr title=\"atwrneiaethau arhosol\">LPAs</abbr> dyblyg.</p>\n"
+"<p class=\"govuk-body\">Does dim ots pa <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> rydych chi’n ei dileu ond gallai fod yn fwy cywir cadw’r rhai sy’n dangos eu bod wedi cael eu hychwanegu gennych chi, yn enwedig wrth greu codau mynediad ar gyfer sefydliadau.</p>\n"
+"<p class=\"govuk-body\">Mae dileu <abbr title=\"atwrneiaethau arhosol\">LPAs</abbr> dyblyg yn ddewisol.</p>"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:3
+msgid "request-activation-key.lpa-not-found.title"
+msgstr "Methu dod o hyd i’r LPA"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:14
+msgid "request-activation-key.lpa-not-found.heading-page"
+msgstr "Nid oeddem yn gallu dod o hyd i’r atwrneiaeth arhosol (LPA)"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:16
+msgctxt "html"
+msgid "request-activation-key.lpa-not-found.content-reasons"
+msgstr ""
+"<p class=\"govuk-body\">Dyma’r rhesymau posibl dros hyn:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>mae cyfeirnod yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> rydych wedi’i roi yn anghywir</li>\n"
+"<li>nid yw rhai o’r manylion rydych chi wedi’u rhoi yn cyfateb i’n cofnodion</li>\n"
+"</ul>"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:20
+msgid "request-activation-key.lpa-not-found.heading-your-answers"
+msgstr "Eich atebion"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:24
+msgctxt "html"
+msgid "request-activation-key.lpa-not-found.label-lpa-reference-number"
+msgstr "Cyfeirnod yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:34
+msgid "request-activation-key.lpa-not-found.label-name"
+msgstr "Enw"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:42
+msgid "request-activation-key.lpa-not-found.label-dob"
+msgstr "Dyddiad geni"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:51
+msgid "request-activation-key.lpa-not-found.label-postcode"
+msgstr "Cod post"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:60
+msgid "request-activation-key.lpa-not-found.label-live-in-uk"
+msgstr "Ydych chi’n byw yn y Deyrnas Unedig?"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:63
+msgid "request-activation-key.lpa-not-found.value-live-in-uk-no"
+msgstr "Nac ydw"
+
+#. Contains a GOV.UK paragraph element and class. Preserve the HTML structure
+#. and classes when translating.
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:69
+msgctxt "html"
+msgid "request-activation-key.lpa-not-found.content-contact-us"
+msgstr "<p class=\"govuk-body\">Os ydych chi’n siŵr bod yr wybodaeth rydych wedi’i rhoi yn gywir, cysylltwch â ni.</p>"
+
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:81
+msgid "request-activation-key.lpa-not-found.button-try-again"
+msgstr "Rhoi cynnig arall arni"
+
+#: src/Actor/templates/actor/activation-key-request-received.html.twig:45
+#: src/Actor/templates/actor/cannot-find-lpa.html.twig:86
+#: src/Actor/templates/actor/request-activation-key/stop-replacement-attorney.html.twig:25
+msgid "common.button-back-to-your-lpas"
+msgstr "Yn ôl i’ch LPAs"
+
+#: src/Actor/templates/actor/request-activation-key/stop-replacement-attorney.html.twig:3
+msgid "request-activation-key.replacement-attorney.title"
+msgstr "Enw’r atwrnai"
+
+#: src/Actor/templates/actor/request-activation-key/stop-replacement-attorney.html.twig:17
+msgid "request-activation-key.replacement-attorney.heading-page"
+msgstr "Ni chewch wneud cais am god actifadu os ydych yn atwrnai wrth gefn"
+
+#. Contains GOV.UK HTML elements and classes, and links to GOV.UK guidance.
+#. Preserve the HTML structure, classes and link destinations when translating.
+#: src/Actor/templates/actor/request-activation-key/stop-replacement-attorney.html.twig:20
+msgctxt "html"
+msgid "request-activation-key.replacement-attorney.content-becoming-active"
+msgstr ""
+"<p class=\"govuk-body\">Dim ond y rhoddwr neu atwrnai gweithredol gaiff ofyn am god actifadu.</p>\n"
+"<p class=\"govuk-body\">Byddwch yn atwrnai gweithredol os bydd un o’r atwrneiod yn rhoi’r gorau i gyflawni ei rôl. Bydd hyn yn digwydd os yw:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>wedi marw</li>\n"
+"<li>wedi <a href=\"https://www.gov.uk/lasting-power-attorney-duties/stop-attorney\" class=\"govuk-link\">cam i lawr yn ffurfiol</a> (‘ymwrthod â'i benodiad’)</li>\n"
+"<li>wedi cael ei <a href=\"https://www.gov.uk/power-of-attorney/change-your-lasting-power-of-attorney\" class=\"govuk-link\">dynnu o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> gan y rhoddwr</a></li>\n"
+"<li>wedi colli galluedd meddyliol</li>\n"
+"<li>wedi’i ddatgan yn fethdalwr neu fod ganddo orchymyn rhyddhau o ddyled (atwrneiod eiddo a materion ariannol yn unig)</li>\n"
+"<li>wedi bod yn briod â’r rhoddwr neu mewn partneriaeth sifil â’r rhoddwr, ac mae’r berthynas wedi dod i ben yn gyfreithiol (oni bai bod y rhoddwr wedi dweud fel arall yn y cyfarwyddiadau a roesant ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>)</li>\n"
+"</ul>\n"
+"<p class=\"govuk-body\">Rhaid i chi <a href=\"https://www.gov.uk/lasting-power-attorney-duties/changes-you-need-to-report\" class=\"govuk-link\">roi gwybod i ni os ydych yn credu bod angen i chi gamu i mewn fel atwrnai gweithredol</a>. Ar ôl i ni ddiweddaru ein cofnodion i ddangos eich bod yn atwrnai gweithredol, byddwch yn gallu gofyn am god actifadu.</p>"
+
+#: src/Actor/templates/actor/activation-key-request-received.html.twig:3
+msgid "request-activation-key.received.title"
+msgstr "Rydym wedi derbyn eich cais am god actifadu"
+
+#: src/Actor/templates/actor/activation-key-request-received.html.twig:12
+msgid "request-activation-key.received.heading-page"
+msgstr "Rydym wedi derbyn eich cais am god actifadu"
+
+#. Contains GOV.UK paragraph elements and classes, and a %date% placeholder for
+#. the date by which the user should have heard from us. Preserve the HTML
+#. structure, classes and placeholder when translating.
+#: src/Actor/templates/actor/activation-key-request-received.html.twig:18
+msgctxt "html"
+msgid "request-activation-key.received.content-what-happens-next"
+msgstr ""
+"<p class=\"govuk-body\">Ar ôl i ni wirio’r holl fanylion byddwn yn anfon llythyr atoch gyda’ch cod actifadu ar gyfer yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon. Byddwn yn ei anfon drwy’r post oherwydd bod hynny’n fwy diogel.</p>\n"
+"<p class=\"govuk-body\">Byddwn yn cysylltu â chi os bydd angen rhagor o wybodaeth arnom.</p>\n"
+"<p class=\"govuk-body\">Rydym wedi anfon e-bost atoch yn cadarnhau’r holl fanylion hyn.</p>\n"
+"<p class=\"govuk-body\">Bydd y rhan fwyaf o bobl yn clywed gennym neu’n derbyn cod actifadu o fewn 2 wythnos i wneud cais. Fodd bynnag, weithiau bydd yn cymryd mwy o amser. Os na fyddwch wedi clywed gennym erbyn %date%, cysylltwch â ni.</p>"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Actor/templates/actor/activation-key-request-received.html.twig:27
+msgctxt "html"
+msgid "request-activation-key.received.heading-more-than-one-lpa"
+msgstr "A oes gennych chi fwy nag un <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>?"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/activation-key-request-received.html.twig:32
+msgctxt "html"
+msgid "request-activation-key.received.content-more-than-one-lpa"
+msgstr "<p class=\"govuk-body\">Bydd angen cod actifadu arnoch ar gyfer pob <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yr hoffech ei hychwanegu at eich cyfrif.</p>"
+
+#: src/Actor/templates/actor/activation-key-request-received.html.twig:40
+msgid "request-activation-key.received.button-request-another"
+msgstr "Gofyn am god actifadu arall"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:3
+msgid "terms-of-use.use.title"
+msgstr "Telerau defnyddio"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:10
+msgid "terms-of-use.use.heading-page"
+msgstr "Telerau defnyddio"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:12
+msgctxt "html"
+msgid "terms-of-use.use.content-intro"
+msgstr ""
+"<p class=\"govuk-body\">Mae’r gwasanaeth Defnyddio atwrneiaeth arhosol (LPA) yn eich galluiogi i greu codau mynediad i’w rhoi i bobl broffesiynol neu sefydliadau fel y gallant weld crynodeb o <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar-lein. Er enghraifft, sefydliadau ariannol, gweithwyr proffesiynol meddygol a sefydliadau gofal.</p>\n"
+"<p class=\"govuk-body\">Mae’r gwasanaeth ar gyfer rhoddwyr ac atwrneiod wedi’u henwi mewn <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>. Nid yw ar gyfer atwrneiod wrth gefn.</p>\n"
+"<p class=\"govuk-body\">Dylech allu defnyddio’r gwasanaeth hwn yn lle dangos yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur lawn i rywun.</p>"
+
+#. Visually hidden prefix read out by screen readers before GOV.UK warning
+#. text, shown alongside a “!” icon. It is not visible on screen.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:19
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:26
+msgid "common.warning-hidden-text"
+msgstr "Rhybudd"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:20
+msgctxt "html"
+msgid "terms-of-use.use.warning-download-print"
+msgstr "Ni chewch ddefnyddio copi wedi’i lawrlwytho neu gopi wedi’i argraffu o’r crynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar-lein, yn lle’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur lawn neu gopi swyddogol ohoni"
+
+#. Contains GOV.UK HTML elements and classes, and links to external websites.
+#. Preserve the HTML structure, classes and link destinations when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:26
+msgctxt "html"
+msgid "terms-of-use.use.content-agreement"
+msgstr "<p class=\"govuk-body\">Trwy ddefnyddio’r gwasanaeth hwn rydych yn cytuno i’r telerau defnyddio hyn a <a class=\"govuk-link\" href=\"https://www.gov.uk/help/terms-conditions\">thelerau ac amodau GOV.UK</a>.</p>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:30
+msgid "terms-of-use.use.heading-attorney-responsibilities"
+msgstr "Eich cyfrifoldebau fel atwrnai"
+
+#. Contains GOV.UK HTML elements and classes, and links to external websites.
+#. Preserve the HTML structure, classes and link destinations when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:31
+msgctxt "html"
+msgid "terms-of-use.use.content-attorney-responsibilities"
+msgstr ""
+"<p class=\"govuk-body\">Os ydych yn atwrnai, cofiwch bod defnyddio’r gwasanaeth hwn i roi mynediad i rywun i grynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yr un fath â defnyddio’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur lawn.</p>\n"
+"<p class=\"govuk-body\">Pan fyddwch yn defnyddio <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> mae’n rhaid i chi wastad ddilyn y cyfrifoldebau cyfreithiol y gwnaethoch gytuno iddynt wrth lofnodi’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>. Er enghraifft, mae’n rhaid i chi wastad:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>ddilyn egwyddorion <a class=\"govuk-link\" href=\"https://www.gov.uk/government/publications/mental-capacity-act-code-of-practice\">y Ddeddf Galluedd Meddyliol</a></li>\n"
+"<li>ystyried unrhyw ddymuniadau neu gyfarwyddiadau a nodwyd gan y rhoddwr yn ei <abbr title=\"atwrneiaeth arhosol\">LPA</abbr></li>\n"
+"<li>gweithredu er lles pennaf y rhoddwr</li>\n"
+"</ul>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:35
+msgid "terms-of-use.use.heading-account-security"
+msgstr "Diogelu eich cyfrif"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:36
+msgctxt "html"
+msgid "terms-of-use.use.content-account-security"
+msgstr ""
+"<p class=\"govuk-body\">Pan fyddwch yn creu cyfrif ar-lein ar gyfer y gwasanaeth hwn, defnyddiwch gyfeiriad e-bost dilys a defnyddiwch gyfrinair cadarn na all rhywun arall ddyfalu beth ydyw yn hawdd.</p>\n"
+"<p class=\"govuk-body\">Eich cyfrifoldeb chi yw cadw eich manylion mewngofnodi yn ddiogel. Ni ddylech ddefnyddio cyfeiriad e-bost rydych yn ei rannu â rhywun arall i greu eich cyfrif. Peidiwch â rhannu eich cyfrinair gyda neb neu ei ysgrifennu ar ddarn o bapur.</p>\n"
+"<p class=\"govuk-body\">Chi sy’n gyfrifol am yr holl weithgaredd ar eich cyfrif gwasanaeth Defnyddio atwrneiaeth arhosol. Rydym yn cadw cofnod o’ch gweithgaredd at ddibenion diogelwch ac i atal twyll.</p>\n"
+"<p class=\"govuk-body\">Rydym yn argymell eich bod yn allgofnodi o’ch cyfrif pan nad ydych yn defnyddio’r gwasanaeth. Byddwn yn eich allgofnodi’n awtomatig os nad ydych wedi defnyddio’r gwasanaeth am 60 munud.</p>\n"
+"<p class=\"govuk-body\">Os ydych yn lawrlwytho neu’n argraffu copi o grynodeb yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, gwnewch yn siŵr eich bod yn cadw’r wybodaeth yn saff ac yn ddiogel.</p>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:40
+msgid "terms-of-use.use.heading-access-codes"
+msgstr "Defnyddio codau mynediad yn gyfrifol"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:41
+msgctxt "html"
+msgid "terms-of-use.use.content-access-codes"
+msgstr ""
+"<p class=\"govuk-body\">Pan fyddwch yn rhoi cod mynediad <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> i rywun, rydych yn gadael iddynt weld gwybodaeth bersonol am y rhoddwr a’r atwrneiod yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>.</p>\n"
+"<p class=\"govuk-body\">Cadwch y codau mynediad yn ddiogel. Rhowch godau mynediad i weithwyr proffesiynol a sefydliadau rydych yn ymddiried ynddynt yn unig ac y mae’n briodol iddynt fod angen gweld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>.</p>\n"
+"<p class=\"govuk-body\">Nid ydym yn gyfrifol am sut y defnyddir, y rhennir neu y cedwir gwybodaeth bersonol a gaiff ei gweld drwy ddefnyddio cod rydych wedi’i greu.</p>\n"
+"<p class=\"govuk-body\">Os byddwch yn colli cod neu’n poeni y gall cod gael ei ddefnyddio gan unigolyn heb awdurdod, gallwch ganslo’r cod drwy’r gwasanaeth.</p>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:45
+msgid "terms-of-use.use.heading-access-securely"
+msgstr "Defnyddio’r gwasanaeth yn ddiogel"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:46
+msgctxt "html"
+msgid "terms-of-use.use.content-access-securely"
+msgstr ""
+"<p class=\"govuk-body\">Rydych chi’n gyfrifol am ddefnyddio’r gwasanaeth yn ddiogel. Ni ddylech ddefnyddio’r gwasanaeth ar gyfrifiadur neu rwydwaith a allai adael gwybodaeth bersonol yn hygyrch i eraill neu a allai fod yn anniogel. Er enghraifft, ni ddylech:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>adael cyfrifiadur heb ei warchod wrth ddefnydio’r gwasanaeth</li>\n"
+"<li>defnyddio’r gwasanaeth gyda chyfrifiadur cyhoeddus neu gyfrifiadur sy’n cael ei rannu gyda phobl eraill</li>\n"
+"</ul>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:50
+msgid "terms-of-use.use.heading-information-safe"
+msgstr "Cadw eich gwybodaeth yn ddiogel"
+
+#. Contains GOV.UK HTML markup, a privacy notice link using the %privacy-
+#. notice% placeholder and a cookie policy link using the %cookie% placeholder.
+#. Preserve the HTML and placeholders when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:51
+msgctxt "html-link"
+msgid "terms-of-use.use.content-information-safe"
+msgstr "<p class=\"govuk-body\">Bydd unrhyw wybodaeth a roddir gennych yn cael ei storio’n ddiogel a’i defnyddio yn unol â’n <a class=\"govuk-link\" href=\"%privacy-notice%\">hysbysiad preifatrwydd</a> a’n <a class=\"govuk-link\" href=\"%cookie%\">polisi cwcis</a>.</p>"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:56
+msgctxt "html"
+msgid "terms-of-use.use.heading-change-lpa"
+msgstr "Rhowch wybod i ni os ydych am i ni newid yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>"
+
+#. Contains GOV.UK HTML elements and classes, and links to external websites.
+#. Preserve the HTML structure, classes and link destinations when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:60
+msgctxt "html"
+msgid "terms-of-use.use.content-change-lpa"
+msgstr ""
+"<p class=\"govuk-body\">Pan fydd gweithwyr proffesiynol a sefydliadau yn edrych ar grynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, mae’n bwysig eu bod yn gweld gwybodaeth gyfredol.</p>\n"
+"<p class=\"govuk-body\">Rhowch wybod i Swyddfa’r Gwarcheidwad Cyhoeddus (OPG) os oes <a class=\"govuk-link\" href=\"https://www.gov.uk/power-of-attorney/change-your-lasting-power-of-attorney\"> angen gwneud newidiadau i wybodaeth mewn <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> </a>. Yna byddwn yn diweddaru’r gofrestr atwrneiaethau arhosol ac yn gwneud y newidiadau angenrheidiol i’r crynodeb ar-lein.</p>\n"
+"<p class=\"govuk-body\">Er enghraifft, dylech roi gwybod i ni os yw:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>y rhoddwr neu atwrnai wedi newid ei enw neu ei gyfeiriad</li>\n"
+"<li>y rhoddwr eisiau tynnu enw atwrnai oddi ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr></li>\n"
+"<li>atwrnai wedi marw neu os nad yw’n gallu parhau i weithredu fel atwrnai</li>\n"
+"<li>y rhoddwr eisiau conslo ei <abbr title=\"atwrneiaeth arhosol\">LPA</abbr></li>\n"
+"</ul>\n"
+"<p class=\"govuk-body\">Wedi i chi roi gwybod i ni am newid, fe all gymryd ychydig o ddyddiau cyn iddo ddangos ar y gwasanaeth ar-lein.</p>\n"
+"<p class=\"govuk-body\">Rhowch wybod i ni am newidiadau mae angen eu gwneud cyn gynted â phosibl.</p>\n"
+"<p class=\"govuk-body\"><b>Only the Court of Protection can change a registeredDim ond y Llys Gwarchod gaiff newid <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> gofrestredig</b>. Ni ddylech wneud newidiadau i’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur gyda beiro, hylif cywiro neu mewn unrhyw ffordd arall. Mae hyn yn wir am bob newid, hyd yn oed pethau bychan megis cywiro gwall sillafu yn enw unigolyn. Os byddwch yn newid yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, mae’n bosib na fyddwch yn gallu ei defnyddio mwyach.</p>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:64
+msgid "terms-of-use.use.heading-online-summary"
+msgstr "Y crynodeb ar-lein"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:65
+msgctxt "html"
+msgid "terms-of-use.use.content-online-summary"
+msgstr ""
+"<p class=\"govuk-body\">Nid yw sgrinluniau, copi wedi’i lawrlwytho neu gopi wedi’i argraffu o grynodeb <abbr title=\"lasting power of attorney\">LPA</abbr> ar-lein yn brawf o <abbr title=\"lasting power of attorney\">LPA</abbr> ar mae’n bosib na fydd yn dangos status diweddaraf <abbr title=\"lasting power of attorney\">LPA</abbr>.</p>\n"
+"<p class=\"govuk-body\">Ni fydd enwau unrhyw rai a nodir fel atwrneiod wrth gefn i’w gweld yn y crynodeb o’r <abbr title=\"lasting power of attorney\">LPA</abbr>. Bydd yr enwau’n ymddangos os byddant yn camu i mewn fel atwrnai a bod <abbr title=\"Swyddfa’r Gwarcheidwad Cyhoeddus\">OPG</abbr> wedi diweddaru ei chofnodion.</p>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:69
+msgid "terms-of-use.use.heading-governing-law"
+msgstr "Y gyfraith lywodraethu"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:70
+msgctxt "html"
+msgid "terms-of-use.use.content-governing-law"
+msgstr ""
+"<p class=\"govuk-body\">Mae’r telerau defnyddio hyn yn cael eu llywodraethu gan gyfreithiau Cymru a Lloegr, gan gynnwys:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>Deddf Camddefnyddio Cyfrifiaduron 1990</li>\n"
+"<li>Y Rheoliad Cyffredinol ar Ddiogelu Data 2018</li>\n"
+"<li>Deddf Diogelu Data 2018</li>\n"
+"<li>Deddf Galluedd Meddyliol 2005</li>\n"
+"</ul>\n"
+"<p class=\"govuk-body\">Bydd llysoedd Cymru a Lloegr yn delio ag unrhyw anghydfod a gyfyd o’r telerau defnyddio hyn, neu eich defnydd o wasanaethau <abbr title=\"Swyddfa’r Gwarcheidwad Cyhoeddus\">OPG</abbr> (boed dan gontract neu beidio).</p>"
+
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:74
+msgid "terms-of-use.use.heading-about"
+msgstr "Ynghylch y telerau defnyddio hyn"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Actor/templates/actor/actor-terms-of-use.html.twig:75
+msgctxt "html"
+msgid "terms-of-use.use.content-about"
+msgstr "<p class=\"govuk-body\">Gwiriwch y telerau defnyddio hyn yn rheolaidd. Efallai y byddwn yn eu diweddaru heb rybudd. Gall hyn ddigwydd os oes newid yn y gyfraith neu i sut mae’r gwasanaeth yn gweithio. Byddwch yn cytuno i unrhyw newidiadau os byddwch yn parhau i ddefnyddio’r gwasanaeth ar ôl i’r telerau defnyddio gael eu diweddaru.</p>"
+
+#: src/Common/templates/common/contact-us.html.twig:3
+msgid "contact-us.home.title"
+msgstr "Cysylltu â ni"
+
+#: src/Common/templates/common/contact-us.html.twig:13
+msgid "contact-us.home.heading-page"
+msgstr "Cysylltu â ni"
+
+#. Contains a GOV.UK paragraph element and class. Preserve the HTML structure
+#. and classes when translating.
+#: src/Common/templates/common/contact-us.html.twig:15
+msgctxt "html"
+msgid "contact-us.home.content-intro"
+msgstr ""
+"<p class=\"govuk-body\">Os oes angen help arnoch gyda’r gwasnaeth hwn gallwch gysylltu â ni dros y ffôn neu drwy e-bost.</p>\n"
+"<p class=\"govuk-body\">Os ydych yn cysylltu â ni am <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> penodol, lle y bo’n bosibl bydd angen i chi roi:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>cyfeirnod yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr></li>\n"
+"<li>eich enw</li>\n"
+"<li>eich dyddiad geni</li>\n"
+"<li>eich rôl (a ydych yn rhoddwr neu’n atwrnai)</li>\n"
+"<li>enw’r rhoddwr (os nad chi yw’r rhoddwr)</li>\n"
+"<li>dyddiad geni’r rhoddwr</li>\n"
+"<li>cyfeiriad a chod post y rhoddwr</li>\n"
+"</ul>\n"
+"<p class=\"govuk-body\">Os mai chi yw’r rhoddwr, rhowch enw, gyfeiriad a dyddiad geni un o’ch atwrneiod hefyd.</p>"
+
+#: src/Common/templates/partials/contact-details/email.html.twig:1
+msgid "contact-details.email.heading-email"
+msgstr "E-bost"
+
+#: src/Common/templates/partials/contact-details/telephone.html.twig:1
+msgid "contact-details.telephone.heading-telephone"
+msgstr "Ffôn"
+
+#. Contains GOV.UK paragraph elements and classes, line breaks, a telephone
+#. link and a link to GOV.UK call charges guidance. Preserve the HTML
+#. structure, classes, telephone numbers and link destinations when
+#. translating.
+#: src/Common/templates/partials/contact-details/telephone.html.twig:2
+msgctxt "html"
+msgid "contact-details.telephone.content-details"
+msgstr ""
+"<p class=\"govuk-body\">Ffôn (yn Saesneg): <a class=\"govuk-link\" href=\"tel:03004560300\">0300 456 0300</a><br>\n"
+"Ffonio o’r tu allan i’r Deyrnas Unedig: +44 (0)203 518 9639<br>\n"
+"Relay UK (os na allwch glywed neu siarad ar y ffôn): 18001 0300 123 1300<br>\n"
+"Dydd Llun i ddydd Gwener, 9am tan 5pm, heblaw bob dydd Mercher, 10am tan 5pm</p>\n"
+"<p class=\"govuk-body\"><a class=\"govuk-link\" href=\"https://www.gov.uk/call-charges\">Gwybodaeth am brisiau galwadau</a></p>"
+
+#: src/Viewer/templates/viewer/enter-code.html.twig:3
+msgid "view-lpa.enter-code.title"
+msgstr "Rhowch god mynediad yr LPA"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Viewer/templates/viewer/enter-code.html.twig:22
+msgctxt "html"
+msgid "view-lpa.enter-code.heading-page"
+msgstr "Rhowch god mynediad yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>"
+
+#. Contains a GOV.UK paragraph element and class and an abbr element for LPA.
+#. Preserve the HTML structure and classes when translating.
+#: src/Viewer/templates/viewer/enter-code.html.twig:28
+msgctxt "html"
+msgid "view-lpa.enter-code.content-intro"
+msgstr "<p class=\"govuk-body\">Cod unigryw yw cod mynediad <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> a gaiff ei roi i chi gan y rhoddwr neu atwrnai a enwir mewn atwrneiaeth arhosol. Mae codau mynediad yn gymysgedd o 13 llythyren a rhif ac yn dechrau gyda V.</p>"
+
+#: src/Viewer/templates/viewer/enter-code.html.twig:36
+msgid "view-lpa.enter-code.field-donor-surname.label"
+msgstr "Cyfenw’r rhoddwr"
+
+#. Contains an HTML line break. Preserve the line break and markup when
+#. translating.
+#: src/Viewer/templates/viewer/enter-code.html.twig:43
+msgctxt "html"
+msgid "view-lpa.enter-code.field-lpa-code.hint"
+msgstr "Er enghraifft, V-AB12-CD34-EF56"
+
+#: src/Viewer/templates/viewer/enter-code.html.twig:50
+msgid "view-lpa.enter-code.field-lpa-code.label"
+msgstr "Cod mynediad LPA"
+
+#: src/Viewer/templates/viewer/enter-code.html.twig:60
+msgid "view-lpa.enter-code.reveal-wrong-code-title"
+msgstr "Nid yw’r cod a gefais yn dechrau gyda V"
+
+#. Contains paragraph elements, abbr elements for LPA and a link to the Use a
+#. lasting power of attorney service on GOV.UK. Preserve the HTML structure and
+#. link destination when translating.
+#: src/Viewer/templates/viewer/enter-code.html.twig:64
+msgctxt "html"
+msgid "view-lpa.enter-code.reveal-wrong-code-content"
+msgstr ""
+"<p>Efallai bod y rhoddwr neu’r atwrnai wedi rhoi’r cod anghywir i chi.</p>\n"
+"<p>Gofynnwch iddyn nhw fynd i www.gov.uk/defnyddio-atwrneiaeth-arhosol i greu cod mynediad <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar gyfer eich sefydliad.</p>\n"
+"<p>Os ydych yn rhoddwr neu’n atwrnai, gallwch weld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> drwy fewngofnodi i’r gwasanaeth <a href=\"https://use-lasting-power-of-attorney.service.gov.uk/cy/\" class=\"govuk-link\">Defnyddio atwrneiaeth arhosol</a>.</p>"
+
+#. Contains a GOV.UK paragraph element and class. Preserve the HTML structure
+#. and classes when translating.
+#: src/Viewer/templates/viewer/enter-code.html.twig:70
+msgctxt "html"
+msgid "view-lpa.enter-code.content-epa"
+msgstr "<p class=\"govuk-body\">Ni ellir defnyddio’r gwasanaeth hwn ar gyfer atwrneiaethau parhaus.</p>"
+
+#. Contains a GOV.UK paragraph element and a terms of use link, opening in a
+#. new tab, using the %link% placeholder. Preserve the HTML, link attributes
+#. and placeholder when translating.
+#: src/Viewer/templates/viewer/enter-code.html.twig:74
+msgctxt "html-link"
+msgid "view-lpa.enter-code.content-terms"
+msgstr "<p class=\"govuk-body\">Trwy barhau rydych yn cytuno i’n <a href=\"%link%\" target=\"_blank\" class=\"govuk-link\" rel=\"noreferrer noopener\">telerau defnyddio (yn agor mewn tab newydd)</a>.</p>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:3
+msgid "terms-of-use.view.title"
+msgstr "Telerau defnyddio"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:12
+msgid "terms-of-use.view.heading-page"
+msgstr "Telerau defnyddio"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:15
+msgctxt "html"
+msgid "terms-of-use.view.content-intro"
+msgstr ""
+"<p class=\"govuk-body\">Mae’r gwasanaeth Defnyddio atwrneiaeth arhosol (LPA) yn caniatáu i roddwyr ac atwrneiod rannu crynodeb o <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> gyda gweithwyr proffesiynol neu sefydliadau drwy greu cod mynediad unigryw.</p>\n"
+"<p class=\"govuk-body\">Gweld atwrneiaeth arhosol yw’r rhan o’r gwasanaeth hwn sy'n caniatáu i chi weld crynodeb o <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, gan ddefnyddio’r cod mynediad a roddwyd i chi gan y rhoddwr neu gan atwrnai. Mae’r rhan hon o’r gwasanaeth ar gyfer gweithwyr proffesiynol neu sefydliadau sy’n darparu gwasanaeth i’r rhoddwr. Er enghraifft, sefydliadau ariannol, gweithwyr meddygol proffesiynol, a sefydliadau gofal.</p>\n"
+"<p class=\"govuk-body\">Gellir defnyddio’r gwasanaeth hwn yn lle gofyn am gael gweld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur wreiddiol. Os bydd rhoddwr neu atwrnai yn dangos sgrinlun, neu gopi o grynodeb o <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> wedi ei lawrlwytho neu ei argraffu oddi ar gyfrifiadur, ni ellir eu defnyddio fel tystiolaeth o <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>. Yn hytrach, dylid gofyn iddynt ddefnyddio’r gwasanaeth Defnyddio atwrneiaeth arhosol i greu cod mynediad <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>.</p>"
+
+#. Contains GOV.UK HTML elements and classes, and links to external websites.
+#. Preserve the HTML structure, classes and link destinations when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:19
+msgctxt "html"
+msgid "terms-of-use.view.content-agreement"
+msgstr ""
+"<p class=\"govuk-body\">Trwy ddefnyddio’r gwasanaeth hwn rydych yn:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>cytuno i’r telerau defnyddio hyn a <a class=\"govuk-link\" href=\"https://www.gov.uk/help/terms-conditions\">thelerau ac amodau GOV.UK</a></li>\n"
+"<li>cadarnhau bod rhoddwr neu atwrnai eisiau i chi weld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ac wedi rhoi cod mynediad i chi</li>\n"
+"</ul>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:27
+msgid "terms-of-use.view.warning-personal-information"
+msgstr "Gall defnyddio gwybodaeth bersonol rhywun heb ei ganiatâd fod yn drosedd."
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:33
+msgid "terms-of-use.view.heading-information-security"
+msgstr "Diogelwch gwybodaeth"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:34
+msgctxt "html"
+msgid "terms-of-use.view.content-information-security"
+msgstr ""
+"<p class=\"govuk-body\">Rydych chi a’ch sefydliad yn gyfrifol am sut y byddwch yn defnyddio’r gwasanaeth Gweld atwrneiaeth arhosol.</p>\n"
+"<p class=\"govuk-body\">Os byddwch yn lawrlwytho copi o grynodeb o <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, neu’n cofnodi manylion y crynodeb, <b>daw eich sefydliad yn ‘rheolwr data’ yr wybodaeth hone.</b> Mae hyn yn golygu y bydd eich sefydliad yn gyfrifol am gadw’r wybodaeth yn ddiogel, yn unol â Deddf Diogelu Data 2018.</p>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:38
+msgid "terms-of-use.view.heading-access-securely"
+msgstr "Defnyddio’r gwasanaeth yn ddiogel"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:39
+msgctxt "html"
+msgid "terms-of-use.view.content-access-securely"
+msgstr ""
+"<p class=\"govuk-body\">Rydych chi’n gyfrifol am ddefnyddio’r gwasanaeth yn ddiogel. Ni ddylech ddefnyddio’r gwasanaeth ar gyfrifiadur neu rwydwaith a allai adael gwybodaeth bersonol yn hygyrch i eraill neu a allai fod yn anniogel. Er enghraifft, ni ddylid:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>gadael cyfrifiadur heb ei warchod wrth ddefnyddio’r gwasanaeth</li>\n"
+"<li>defnyddio’r gwasanaeth gyda chyfrifiadur cyhoeddus neu gyfrifiadur sy’n cael ei rannu gyda phobl eraill</li>\n"
+"</ul>\n"
+"<p class=\"govuk-body\">Rydym yn argymell eich bod yn cau’r tab ar eich porwr gwe pan fyddwch wedi gorffen defnyddio’r gwasanaeth. Bydd y ffesnestr yn dychwelyd yn awtomatig i dudalen cychwyn y gwasanaeth os na fyddwch wedi defnyddio’r gwasanaeth am 60 munud.</p>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:43
+msgid "terms-of-use.view.heading-keeping-up-to-date"
+msgstr "Cadw gwybodaeth yn gyfredol"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:44
+msgctxt "html"
+msgid "terms-of-use.view.content-keeping-up-to-date"
+msgstr ""
+"<p class=\"govuk-body\">Gall <abbr title=\"atwrneiaethau arhosol\">LPAs</abbr> newid. Er enghraifft, gall atwrneiod newid, gall enwau neu gyfeiriadau pobl newid, neu gall y rhoddwr ganslo ei <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>.</p>\n"
+"<p class=\"govuk-body\">Rydym yn defnyddio cofnodion <abbr title=\"Swyddfa’r Gwarcheidwad Cyhoeddus\">OPG</abbr> am <abbr title=\"atwrneiaethau arhosol\">LPAs</abbr> cofrestredig i gadw’r gwasanaeth hwn yn gyfredol. Fodd bynnag:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>rydym yn dibynnu ar roddwyr ac atwrneiod i ddweud wrthym am unrhyw newidiadau</li>\n"
+"<li>pan fyddwn wedi cael gwybod am newid, gall gymryd sawl diwrnod cyn i ni ddiweddaru’r crynodeb o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar y gwasanaeth</li>\n"
+"</ul>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:48
+msgid "terms-of-use.view.heading-tracking"
+msgstr "Olrhain y defnydd o’r gwasanaeth"
+
+#. Contains GOV.UK HTML markup, a privacy notice link using the %privacy-link%
+#. placeholder and a cookie policy link using the %cookies-link% placeholder.
+#. Preserve the HTML and placeholders when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:49
+msgctxt "html-link"
+msgid "terms-of-use.view.content-tracking"
+msgstr ""
+"<p class=\"govuk-body\">Rydym yn cadw cofnod o pryd y defnyddiwyd cod mynediad i weld <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>. Mae’r wybodaeth hon ar gael i’r rhoddwr a’r atwrneiod.</p>\n"
+"<p class=\"govuk-body\">Bydd yr wybodaeth yn cael ei storio’n ddiogel a’i defnyddio yn unol â’n <a class=\"govuk-link\" href=\"%privacy-link%\">hysbysiad preifatrwydd</a> a’n <a class=\"govuk-link\" href=\"%cookies-link%\">polisi cwcis</a>.</p>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:53
+msgid "terms-of-use.view.heading-fraud"
+msgstr "Os ydych chi’n amau bod rhywun yn twyllo neu’n camdrin"
+
+#. Contains GOV.UK HTML elements and classes, and links to external websites.
+#. Preserve the HTML structure, classes and link destinations when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:54
+msgctxt "html"
+msgid "terms-of-use.view.content-fraud"
+msgstr ""
+"<p class=\"govuk-body\"><a class=\"govuk-link\" href=\"https://www.gov.uk/report-concern-about-attorney-deputy\"> Cysylltwch â Swyddfa’r Gwarcheidwad Cyhoeddus</a> os oes gennych bryderon am weithredoedd atwrnai. Er enghraifft, os ydych chi’n pryderu bod atwrnai yn camddefnyddio arian rhoddwr neu’n gwneud penderfyniadau nad ydynt er lles pennaf y rhoddwr.</p>\n"
+"<p class=\"govuk-body\">Os ydych chi’n amau camdriniaeth, trosedd, neu os ydych yn credu bod rhywun mewn perygl uniongyrchol, <a class=\"govuk-link\" href=\"https://www.gov.uk/contact-police\">cysylltwch â’r heddlu</a> yn gyntaf.</p>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:58
+msgid "terms-of-use.view.heading-governing-law"
+msgstr "Y gyfraith lywodraethu"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:59
+msgctxt "html"
+msgid "terms-of-use.view.content-governing-law"
+msgstr ""
+"<p class=\"govuk-body\">Mae’r telerau defnyddio hyn yn cael eu llywodraethu gan gyfreithiau Cymru a Lloegr, gan gynnwys:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>Deddf Camddefnyddio Cyfrifiaduron 1990</li>\n"
+"<li>Y Rheoliad Cyffredinol ar Ddiogelu Data 2018</li>\n"
+"<li>Deddf Diogelu Data 2018</li>\n"
+"<li>Deddf Galluedd Meddyliol 2005</li>\n"
+"</ul>\n"
+"<p class=\"govuk-body\">Bydd llysoedd Cymru a Lloegr yn delio ag unrhyw anghydfod a gyfyd o’r telerau defnyddio hyn, neu eich defnydd o wasanaethau <abbr title=\"Swyddfa’r Gwarcheidwad Cyhoeddus\">OPG</abbr> (boed dan gontract neu beidio).</p>"
+
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:63
+msgid "terms-of-use.view.heading-about"
+msgstr "Ynghylch y telerau defnyddio hyn"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
+#. classes when translating.
+#: src/Viewer/templates/viewer/viewer-terms-of-use.html.twig:64
+msgctxt "html"
+msgid "terms-of-use.view.content-about"
+msgstr "<p class=\"govuk-body\">Mae’r telerau defnyddio hyn yn effeithio ar eich hawliau a’ch cyfrifoldebau o dan y gyfraith. Maent yn llywodaethu eich defnydd o’r gwasanaeth Gweld atwrneiaeth arhosol. Nid ydynt yn berthnasol i unrhyw adran neu wasanaeth ar-lein arall. Gwiriwch y telerau defnyddio hyn yn rheolaidd. Efallai y byddwn yn eu diweddaru heb rybudd. Gallai hyn ddigwydd os bydd newid yn y gyfraith neu newid i’r ffordd y mae’r gwasanaeth yn gweithio. Byddwch yn cytuno i unrhyw newidadau os byddwch yn parhau i ddefnyddio’r gwasanaeth ar ôl i’r telerau defnyddio gael eu diweddaru.</p>"
+
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:3
+msgid "view-lpa.enter-code-paper-verification.title"
+msgstr "Rhowch y cod gwirio papur neu’r cod mynediad ar gyfer yr LPA"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:19
+msgctxt "html"
+msgid "view-lpa.enter-code-paper-verification.heading-page"
+msgstr "Rhowch y cod gwirio papur neu’r cod mynediad ar gyfer yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>"
+
+#. Contains an abbr element for LPA. Preserve the HTML when translating.
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:28
+msgctxt "html"
+msgid "view-lpa.enter-code-paper-verification.reveal-code-types-title"
+msgstr "Beth yw codau gwirio papur a chodau mynediad <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>?"
+
+#. Contains GOV.UK paragraph, heading and list elements and classes, and abbr
+#. elements for LPA. Preserve the HTML structure and classes when translating.
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:34
+msgctxt "html"
+msgid "view-lpa.enter-code-paper-verification.reveal-code-types-content"
+msgstr ""
+"<p class=\"govuk-body\">Codau unigryw yw’r rhain, a roddir i chi gan y rhoddwr neu un o’r atwrneiod a enwir ar atwrneiaeth arhosol.</p>\n"
+"<h3 class=\"govuk-heading-s\">Codau mynediad</h3>\n"
+"<p class=\"govuk-body\">Mae rhoddwyr ac atwrneiod yn gofyn am y codau hyn ar-lein, gan ddefnyddio eu cyfrif Defnyddio atwrneiaeth arhosol.</p>\n"
+"<h3 class=\"govuk-heading-s\">Codau gwirio papur</h3>\n"
+"<p class=\"govuk-body\">Caiff y codau hyn eu postio at roddwyr ac atwrneiod nad ydynt eisiau defnyddio <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar-lein. Mae pob cod yn unigryw i’r sawl a’i derbyniodd. Pan fyddwch yn cael cod gwirio papur i weld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, dylech hefyd gael y canlynol:</p>\n"
+"<ul class=\"list list-bullet\">\n"
+"<li>cyfeirnod yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> – bydd hwn ar unrhyw lythyrau rydym wedi’u hanfon at y rhoddwr neu’r atwrneiod</li>\n"
+"<li>dyddiad geni’r sawl yr anfonwyd y cod gwirio papur ato</li>\n"
+"<li>nifer yr atwrneiod a enwir yn yr hysbysiad cofrestru</li>\n"
+"<li>enw un atwrnai a enwir yn yr hysbysiad cofrestru</li>\n"
+"</ul>"
+
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:41
+msgid "view-lpa.enter-code-paper-verification.field-donor-surname.label"
+msgstr "Cyfenw’r rhoddwr"
+
+#. Contains an HTML line break. Preserve the line break and markup when
+#. translating.
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:45
+msgctxt "html"
+msgid "view-lpa.enter-code-paper-verification.field-lpa-code.hint"
+msgstr "Mae codau mynediad yn dechrau gyda V. Er enghraifft, V-AB12-CD34-EF56.<br>Mae codau gwirio papur yn dechrau gyda P. Er enghraifft, P-AB12-CD34-EF56-G7"
+
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:51
+msgid "view-lpa.enter-code-paper-verification.field-lpa-code.label"
+msgstr "Cod gwirio papur neu god mynediad yr LPA"
+
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:58
+msgid "view-lpa.enter-code-paper-verification.reveal-wrong-code-title"
+msgstr "Nid yw’r cod a roddwyd i mi yn dechrau gyda V na P."
+
+#. Contains a GOV.UK paragraph element and class. Preserve the HTML structure
+#. and classes when translating.
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:62
+msgctxt "html"
+msgid "view-lpa.enter-code-paper-verification.reveal-wrong-code-content"
+msgstr "<p class=\"govuk-body\">Efallai bod y rhoddwr neu’r atwrnai wedi rhoi’r cod anghywir i chi. Gofynnwch iddyn nhw wneud yn siŵr bod y cod maen nhw wedi’i roi i chi yn gywir.</p>"
+
+#. Contains a GOV.UK paragraph element and a terms of use link, opening in a
+#. new tab, using the %link% placeholder. Preserve the HTML, link attributes
+#. and placeholder when translating.
+#: src/Viewer/templates/viewer/paper-verification/enter-code.html.twig:68
+msgctxt "html-link"
+msgid "view-lpa.enter-code-paper-verification.content-terms"
+msgstr "<p class=\"govuk-body\">Trwy barhau rydych yn cytuno i’n <a href=\"%link%\" target=\"_blank\" class=\"govuk-link\" rel=\"noreferrer noopener\">telerau defnyddio (yn agor mewn tab newydd)</a>.</p>"
+
+#: src/Actor/templates/actor/contact-details.html.twig:3
+msgid "request-activation-key.contact-details.title"
+msgstr "Eich rhif ffôn"
+
+#: src/Actor/templates/actor/contact-details.html.twig:18
+msgid "request-activation-key.contact-details.heading-page"
+msgstr "Eich rhif ffôn"
+
+#: src/Actor/templates/actor/contact-details.html.twig:19
+msgid "request-activation-key.contact-details.hint-page"
+msgstr "Efallai y bydd angen i ni gysylltu â chi i ofyn am ragor o wybodaeth."
+
+#: src/Actor/templates/actor/contact-details.html.twig:26
+msgid "request-activation-key.contact-details.field-telephone.label"
+msgstr "Beth yw eich rhif ffôn?"
+
+#. Shown between the phone number field and the “I do not have a phone” checkbox.
+#: src/Actor/templates/actor/contact-details.html.twig:32
+msgid "request-activation-key.contact-details.separator-or"
+msgstr "neu"
+
+#: src/Actor/templates/actor/contact-details.html.twig:35
+msgid "request-activation-key.contact-details.field-no-phone.label"
+msgstr "Does gen i ddim ffôn neu alla i ddim defnyddio ffôn i dderbyn galwadau"
+
+#. Contains GOV.UK HTML elements and classes. The %email% placeholder is replaced with the user’s account email address. Preserve the HTML structure, classes and placeholder when translating.
+#: src/Actor/templates/actor/contact-details.html.twig:38
+msgctxt "html"
+msgid "request-activation-key.contact-details.content-email"
+msgstr "<p class=\"govuk-body\">Mae’n bosib y byddwn hefyd yn cysylltu â chi dros e-bost at <b>%email%</b></p>"
+
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:3
+msgid "request-activation-key.your-name.title"
+msgstr "Beth yw eich enw?"
+
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:16
+msgid "request-activation-key.your-name.heading-page"
+msgstr "Beth yw eich enw?"
+
+#. Hint shown below the “First names” field label. Translate as [no-hint] to show no hint.
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:23
+msgid "request-activation-key.your-name.field-first-names.hint"
+msgstr "Dylech gynnwys unrhyw enwau cano."
+
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:41
+msgid "request-activation-key.your-name.field-first-names.label-single"
+msgstr "Enw cyntaf"
+
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:3
+msgid "request-activation-key.attorney-details.title"
+msgstr "Manylion atwrnai"
+
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:18
+msgid "request-activation-key.attorney-details.heading-page"
+msgstr "Manylion atwrnai"
+
+#. Contains GOV.UK HTML elements and classes, and an abbreviation element for LPA. Preserve the HTML structure, classes and title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:19
+msgctxt "html"
+msgid "request-activation-key.attorney-details.content-intro"
+msgstr ""
+"<p class=\"govuk-body\">Rhowch fanylion atwrnai a enwir yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>.</p>\n"
+"<p class=\"govuk-body\">Os oes gennych fwy nag un atwrnai, nid oes ots pa atwrnai a ddewiswch yma.</p>"
+
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:27
+msgid "request-activation-key.attorney-details.heading-attorney-name"
+msgstr "Enw’r atwrnai"
+
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:39
+msgid "request-activation-key.attorney-details.field-attorney-dob.label"
+msgstr "Dyddiad geni’r atwrnai"
+
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:40
+msgid "request-activation-key.attorney-details.field-attorney-dob.hint"
+msgstr "Er enghraifft, 08 04 2004"
+
+#: src/Actor/templates/actor/request-activation-key/date-of-birth.html.twig:3
+msgid "request-activation-key.date-of-birth.title"
+msgstr "Beth yw eich dyddiad geni?"
+
+#: src/Actor/templates/actor/request-activation-key/date-of-birth.html.twig:18
+msgid "request-activation-key.date-of-birth.heading-page"
+msgstr "Beth yw eich dyddiad geni?"
+
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:3
+msgid "request-activation-key.info.title"
+msgstr "Gwirio a chewch ofyn am god actifadu"
+
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:15
+msgid "request-activation-key.info.heading-page"
+msgstr "Gwirio a chewch ofyn am god actifadu"
+
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:17
+msgid "request-activation-key.info.heading-can-only-ask"
+msgstr "Gallwch ofyn am god actifadu os:"
+
+#. Contains a GOV.UK bulleted list and abbreviation elements for LPA. Preserve the HTML structure, classes and title attributes when translating.
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:18
+msgctxt "html"
+msgid "request-activation-key.info.content-can-only-ask"
+msgstr ""
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>os cofrestrwyd eich <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> rhwng 1 Medi 2019 a 16 Gorffennaf 2020</li>\n"
+"<li>ydych yn rhoddwr neu’n atwrnai wedi eich enwi yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> (nid yn atwrnai wrth gefn)</li>\n"
+"</ul>"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:25
+msgctxt "html"
+msgid "request-activation-key.info.reveal-registration-date-title"
+msgstr "Ble i ddod o hyd i ddyddiad cofrestru’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>"
+
+#. Contains HTML paragraphs and abbreviation elements for LPA. Preserve the HTML structure and title attributes when translating.
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:29
+msgctxt "html"
+msgid "request-activation-key.info.reveal-registration-date-content"
+msgstr ""
+"<p>Mae’r dyddiad cofrestru i’w weld ar y llythyr a oedd yn dweud bod yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> wedi cael ei chofrestru, neu ar y stamp ar dudalen gyntaf yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur.</p>\n"
+"<p>Os nad ydych yn siŵr pryd cofrestrwyd yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, fe gewch barhau ac fe wnawn ni chwilio drosoch chi.</p>"
+
+#. Contains an HTML abbreviation element for LPAs. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:38
+msgctxt "html"
+msgid "request-activation-key.info.reveal-registered-before-title"
+msgstr "Os cofrestrwyd yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> cyn 1 Medi 2019"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:42
+msgctxt "html"
+msgid "request-activation-key.info.reveal-registered-before-content"
+msgstr "Os cofrestrwyd yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> cyn 1 Medi 2019, ni chewch dderbyn cod actifadu ar ei chyfer. Os yw sefydliadau am weld yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>, dangoswch y copi papur iddynt."
+
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:48
+msgid "request-activation-key.info.heading-details-changed"
+msgstr "Rhowch wybod i ni os yw eich manylion wedi newid"
+
+#. Contains GOV.UK paragraphs, a bulleted list and abbreviation elements for LPA, and a link to the change details page using the %link% placeholder. Preserve the HTML structure, classes, title attributes and placeholder when translating.
+#: src/Actor/templates/actor/request-activation-key/info.html.twig:49
+msgctxt "html-link"
+msgid "request-activation-key.info.content-details-changed"
+msgstr ""
+"<p class=\"govuk-body\">Os nad yw eich manylion cywir gennym, ni fyddwch yn gallu derbyn cod actifadu.</p>\n"
+"<p class=\"govuk-body\"><a class=\"govuk-link\" href=\"%link%\">Rhowch wybod i ni os yw eich manylion wedi newid</a> a chithau heb ddweud wrthym.</p>\n"
+"<p class=\"govuk-body\">Mae angen i ni wybod:</p>\n"
+"<ul class=\"govuk-list govuk-list--bullet\">\n"
+"<li>os ydych wedi symud tŷ – er mwyn i ni allu postio’r cod i’r cyfeiriad cywir</li>\n"
+"<li>os ydych wedi newid eich enw</li>\n"
+"<li>os cafodd eich enw neu’ch cyfeiriad eu sillafu yn anghywir ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr></li>\n"
+"<li>yw eich dyddiad geni ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn anghywir</li>\n"
+"</ul>"
+
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:3
+msgid "request-activation-key.actor-address.title"
+msgstr "Beth yw eich cyfeiriad ar hyn o bryd?"
+
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:19
+msgid "request-activation-key.actor-address.heading-page"
+msgstr "Beth yw eich cyfeiriad ar hyn o bryd?"
+
+#. Contains GOV.UK HTML elements and classes, and an abbreviation element for LPA. Preserve the HTML structure, classes and title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:20
+msgctxt "html"
+msgid "request-activation-key.actor-address.content-intro"
+msgstr "<p class=\"govuk-body\">Mae angen ychydig o fanylion ychwanegol arnom i wneud yn siŵr bod gennym yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> gywir ar gyfer eich cais am god actifadu.</p>"
+
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:28
+msgid "request-activation-key.actor-address.field-actor-abroad-address.label"
+msgstr "Cyfeiriad"
+
+#. Contains GOV.UK HTML elements and classes. The %postcode% placeholder is replaced with the postcode the user entered on the previous page. Preserve the HTML structure, classes and placeholder when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:32
+msgctxt "html"
+msgid "request-activation-key.actor-address.content-postcode-given"
+msgstr "<p class=\"govuk-body\">Rydych chi eisoes wedi rhoi %postcode% fel eich cod post.</p>"
+
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:37
+msgid "request-activation-key.actor-address.field-actor-address-1.label"
+msgstr "Llinell 1 y cyfeiriad"
+
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:42
+msgid "request-activation-key.actor-address.field-actor-address-2.label"
+msgstr "Llinell 2 y cyfeiriad (dewisol)"
+
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:47
+msgid "request-activation-key.actor-address.field-actor-address-3.label"
+msgstr "Llinell 3 y cyfeiriad"
+
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:52
+msgid "request-activation-key.actor-address.field-actor-address-4.label"
+msgstr "Llinell 4 y cyfeiriad (dewisol)"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:58
+msgctxt "html"
+msgid "request-activation-key.actor-address.field-actor-address-check.label-yes"
+msgstr "Ie, mae’r un fath â fy nghyfeiriad yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:59
+msgctxt "html"
+msgid "request-activation-key.actor-address.field-actor-address-check.label-no"
+msgstr "Na, mae’n wahanol i’m cyfeiriad yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:60
+msgctxt "html"
+msgid "request-activation-key.actor-address.field-actor-address-check.label-not-sure"
+msgstr "Dydw i ddim yn siŵr a yw’r un fath â fy nghyfeiriad yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-address.html.twig:67
+msgctxt "html"
+msgid "request-activation-key.actor-address.field-actor-address-check.legend"
+msgstr "Ai dyma’r un cyfeiriad â’r cyfeiriad sydd ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur?"
+
+#: src/Actor/templates/actor/request-activation-key/donor-details.html.twig:3
+msgid "request-activation-key.donor-details.title"
+msgstr "Manylion y rhoddwr"
+
+#: src/Actor/templates/actor/request-activation-key/donor-details.html.twig:18
+msgid "request-activation-key.donor-details.heading-page"
+msgstr "Manylion y rhoddwr"
+
+#: src/Actor/templates/actor/request-activation-key/donor-details.html.twig:33
+msgid "request-activation-key.donor-details.field-donor-dob.label"
+msgstr "Dyddiad geni’r rhoddwr"
+
+#: src/Actor/templates/actor/request-activation-key/address-on-paper.html.twig:3
+msgid "request-activation-key.address-on-paper.title"
+msgstr "Beth yw eich cyfeiriad ar yr LPA bapur?"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/address-on-paper.html.twig:18
+msgctxt "html"
+msgid "request-activation-key.address-on-paper.heading-page"
+msgstr "Beth yw eich cyfeiriad ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur?"
+
+#: src/Actor/templates/actor/request-activation-key/postcode.html.twig:3
+msgid "request-activation-key.postcode.title"
+msgstr "Beth yw eich cod post ar hyn o bryd?"
+
+#: src/Actor/templates/actor/request-activation-key/postcode.html.twig:19
+msgid "request-activation-key.postcode.heading-page"
+msgstr "Ble rydych chi’n byw ar hyn o bryd?"
+
+#. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.
+#: src/Actor/templates/actor/request-activation-key/postcode.html.twig:20
+msgctxt "html"
+msgid "request-activation-key.postcode.content-intro"
+msgstr "<p class=\"govuk-body\">Byddwn yn anfon eich cod actifadu atoch chi yn y post.</p>"
+
+#: src/Actor/templates/actor/request-activation-key/postcode.html.twig:31
+msgid "request-activation-key.postcode.field-live-in-uk.label-yes"
+msgstr "Rwy’n byw yn y Deyrnas Unedig"
+
+#: src/Actor/templates/actor/request-activation-key/postcode.html.twig:33
+msgid "request-activation-key.postcode.field-postcode.label"
+msgstr "Beth yw eich cod post yn y Deyrnas Unedig?"
+
+#: src/Actor/templates/actor/request-activation-key/postcode.html.twig:36
+msgid "request-activation-key.postcode.field-live-in-uk.label-no"
+msgstr "Nid wyf yn byw yn y Deyrnas Unedig"
+
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:3
+msgid "request-activation-key.actor-role.title"
+msgstr "Beth yw eich rôl yn yr LPA hon?"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:23
+msgctxt "html"
+msgid "request-activation-key.actor-role.field-actor-role.hint-donor"
+msgstr "Y rhoddwr yw’r unigolyn y gwneir yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> ar ei gyfer. Mae’n penodi atwrneiod i wneud penderfyniadau ar ei ran."
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:29
+msgctxt "html"
+msgid "request-activation-key.actor-role.heading-page"
+msgstr "Beth yw eich rôl yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon?"
+
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:36
+msgid "request-activation-key.actor-role.field-actor-role.label-donor"
+msgstr "Fi yw’r rhoddwr"
+
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:41
+msgid "request-activation-key.actor-role.field-actor-role.label-attorney"
+msgstr "Rwy’n atwrnai"
+
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:42
+msgid "request-activation-key.actor-role.field-actor-role.hint-attorney"
+msgstr "Mae atwrnai yn cael ei benodi gan y rhoddwr i wneud penderfyniadau ar ran y rhoddwr."
+
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:46
+msgid "request-activation-key.actor-role.field-actor-role.label-replacement-attorney"
+msgstr "Rwy’n atwrnai wrth gefn"
+
+#: src/Actor/templates/actor/request-activation-key/actor-role.html.twig:47
+msgid "request-activation-key.actor-role.field-actor-role.hint-replacement-attorney"
+msgstr "Mae atwrnai wrth gefn yn cael ei benodi gan y rhoddwr i gymryd lle atwrnai os nad yw’n gallu gweithredu ar ran y rhoddwr mwyach."
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:3
+msgid "request-activation-key.check-details.title"
+msgstr "Gwiriwch eich atebion"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:12
+msgid "request-activation-key.check-details.heading-page"
+msgstr "Gwiriwch eich atebion"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:19
+msgid "request-activation-key.check-details.label-current-address"
+msgstr "Eich cyfeiriad presennol"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the current address being changed. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:28
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-current-address"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> cyfeiriad</span>"
+
+#. Contains an HTML abbreviation element for LPA. Preserve the element and its title attribute when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:34
+msgctxt "html"
+msgid "request-activation-key.check-details.label-address-on-paper"
+msgstr "Eich cyfeiriad ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> bapur"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:38
+msgid "request-activation-key.check-details.value-not-sure"
+msgstr "Ddim yn siŵr"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:42
+msgid "request-activation-key.check-details.value-same-as-above"
+msgstr "Yr un peth ag uchod"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the address on the paper LPA being changed. Contains an abbreviation element for LPA; preserve its title attribute. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:48
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-address-on-paper"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> cyfeiriad ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> papur</span>"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the address on the paper LPA, shown when it is the same as the current address. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:50
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-address-on-paper-same"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> cyfeiriad</span>"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:59
+msgid "request-activation-key.check-details.label-role"
+msgstr "Eich rôl"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the role being changed. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:72
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-role"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> rôl</span>"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:79
+msgid "request-activation-key.check-details.label-donor-name"
+msgstr "Enw’r rhoddwr"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the donor’s name being changed. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:86
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-donor-name"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> enw’r rhoddwr</span>"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:92
+msgid "request-activation-key.check-details.label-donor-dob"
+msgstr "Dyddiad geni’r rhoddwr"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the donor’s date of birth being changed. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:99
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-donor-dob"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> dyddiad geni’r rhoddwr</span>"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:107
+msgid "request-activation-key.check-details.label-attorney-name"
+msgstr "Enw’r atwrnai"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the attorney’s name being changed. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:114
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-attorney-name"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> enw’r atwrnai</span>"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:120
+msgid "request-activation-key.check-details.label-attorney-dob"
+msgstr "Dyddiad geni’r atwrnai"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the attorney’s date of birth being changed. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:127
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-attorney-dob"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> cyfeiriad geni atwrnai</span>"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:135
+msgid "request-activation-key.check-details.label-telephone"
+msgstr "Eich rhif ffôn"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:141
+msgid "request-activation-key.check-details.value-not-provided"
+msgstr "Heb ei roi"
+
+#. Visible link text “Change” followed by visually hidden text, read by screen readers, describing the phone number being changed. Preserve the span and its class when translating.
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:146
+msgctxt "html"
+msgid "request-activation-key.check-details.link-change-telephone"
+msgstr "Newid<span class=\"govuk-visually-hidden\"> rhif ffôn</span>"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:156
+msgid "request-activation-key.check-details.warning-consent"
+msgstr "Rwy’n deall y bydd yr wybodaeth a roddais yn cael ei storio’n ddiogel a’i defnyddio i brosesu fy nghais am god actifadu."
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:164
+msgid "request-activation-key.check-details.button-submit"
+msgstr "Cadarnhau a chyflwyno’r cais"
+
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:29
+#: src/Actor/templates/actor/request-activation-key/donor-details.html.twig:25
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:29
+msgid "common.field-first-names.label"
+msgstr "Enwau cyntaf"
+
+#: src/Actor/templates/actor/request-activation-key/attorney-details.html.twig:34
+#: src/Actor/templates/actor/request-activation-key/donor-details.html.twig:29
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:54
+msgid "common.field-last-name.label"
+msgstr "Cyfenw"
+
+#: src/Actor/templates/actor/add-lpa/date-of-birth.html.twig:25
+#: src/Actor/templates/actor/request-activation-key/date-of-birth.html.twig:25
+#: src/Actor/templates/actor/request-activation-key/donor-details.html.twig:34
+msgid "common.field-dob.hint"
+msgstr "Er enghraifft, 31 03 1980"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:63
+msgid "common.value-donor"
+msgstr "Rhoddwr"
+
+#: src/Actor/templates/actor/request-activation-key/check-details-and-consent.html.twig:67
+msgid "common.value-attorney"
+msgstr "Atwrnai"
+
+#. Hint shown below the “First name” field label. Translate as [no-hint] to show no hint.
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:35
+msgid "request-activation-key.your-name.field-first-names.hint-single"
+msgstr "[no-hint]"
+
+#. Hint shown below the “Last name” field label. Translate as [no-hint] to show no hint.
+#: src/Actor/templates/actor/request-activation-key/your-name.html.twig:48
+msgid "request-activation-key.your-name.field-last-name.hint"
+msgstr "[no-hint]"
+
+#: src/Actor/templates/actor/partials/check-code-details.html.twig:21
+msgid "Access code expires today"
+msgstr "Daw’r cod mynediad i ben heddiw"

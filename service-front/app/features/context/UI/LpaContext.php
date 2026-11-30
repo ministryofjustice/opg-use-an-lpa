@@ -476,14 +476,19 @@ class LpaContext implements Context
     #[Then('/^I am told that I have 2 LPAs in my account$/')]
     public function iAmToldThatIHave2LPAsInMyAccount(): void
     {
-        $this->ui->assertPageContainsText('You have 2 LPAs in your account');
+        $this->assertPageContainsTranslatedText(
+            'dashboard.home.content-lpa-count',
+            context: 'html',
+            count: 2,
+            plural: 'dashboard.home.content-lpa-count-plural',
+        );
     }
 
     #[Then('/^I am told that I have duplicate LPAs in my account$/')]
     public function iAmToldThatIHaveDuplicateLPAsInMyAccount(): void
     {
         $this->ui->assertElementOnPage('div.moj-alert--information');
-        $this->ui->assertPageContainsText('Your account contains duplicate LPAs');
+        $this->assertPageContainsTranslatedText('dashboard.home.heading-duplicate-lpas', context: 'html');
     }
 
     #[Given('/^I have added an additional LPA to my account$/')]
@@ -584,13 +589,17 @@ class LpaContext implements Context
     #[Then('/^I can see the relevant (.*) and (.*) of my access codes and their details$/')]
     public function iCanSeeAllOfMyActiveAndInactiveAccessCodesAndTheirDetails($activeTitle, $inactiveTitle): void
     {
-        $this->ui->assertPageContainsText($activeTitle);
+        $this->ui->assertElementOnPage(
+            'h2[data-content-id="access-codes-active-heading"]'
+        );
         $this->ui->assertElementContainsText(
             '#accordion-default-content-1 dl.govuk-summary-list',
             'V-XYZ3-21AB-C987'
         );
 
-        $this->ui->assertPageContainsText($inactiveTitle);
+        $this->ui->assertElementOnPage(
+            'h2[data-content-id="access-codes-inactive-heading"]'
+        );
         $this->ui->assertElementContainsText(
             '#accordion-default-content-2 dl.govuk-summary-list',
             'V-ABC3-21AB-CXYZ'
@@ -1193,7 +1202,7 @@ class LpaContext implements Context
                         0 => [
                             'SiriusUid'    => $this->lpa->uId,
                             'Added'        => '2020-01-01T23:59:59+00:00',
-                            'Expires'      => '2021-02-01T23:59:59+00:00',
+                            'Expires'      => (new DateTime('tomorrow'))->format('c'),
                             'UserLpaActor' => $this->userLpaActorToken,
                             'Organisation' => $this->organisation,
                             'ViewerCode'   => $this->accessCode,
@@ -2626,13 +2635,13 @@ class LpaContext implements Context
     #[When('/^I select to add an LPA$/')]
     public function iSelectToAddAnLPA(): void
     {
-        $this->ui->clickLink('Add another LPA');
+        $this->ui->clickLink($this->translatedText('dashboard.home.button-add-another-lpa', context: 'html'));
     }
 
     #[When('/^I choose to add my first LPA$/')]
     public function iChooseToAddMyFirstLPA(): void
     {
-        $this->ui->clickLink('Add your first LPA');
+        $this->ui->clickLink($this->translatedText('dashboard.home.button-add-first-lpa', context: 'html'));
     }
 
     #[When('/^I select to find out more if the donor or an attorney dies$/')]
