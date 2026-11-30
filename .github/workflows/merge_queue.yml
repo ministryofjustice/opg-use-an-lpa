@@ -42,7 +42,7 @@ jobs:
 
       - name: get changed docs files in any folder
         id: changed-files-docs
-        uses: ministryofjustice/opg-github-actions/actions/detect-changes@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/detect-changes@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         with:
           paths: |
             **/*.md
@@ -58,7 +58,7 @@ jobs:
           fi
 
       - name: Bump version and push tag
-        uses: ministryofjustice/opg-github-actions/actions/semver@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/semver@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         id: semver_tag
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
