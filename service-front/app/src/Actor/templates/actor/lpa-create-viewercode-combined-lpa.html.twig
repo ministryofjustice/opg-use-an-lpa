@@ -1,12 +1,12 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Which organisation do you want to give access to{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}access-codes.create-combined.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
             <a href="{{ path('lpa.dashboard') }}" class="govuk-back-link"
-               id="back-link-navigation">{% trans %}Back to your LPAs{% endtrans %}</a>
+               id="back-link-navigation">{% trans %}common.button-back-to-your-lpas{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -20,7 +20,11 @@
                         {{ actor_name(lpa.donor, false) }},
                         {{ lpa_display_type_from_values(lpa.uId, lpa.caseSubtype.value) }}
                     </span>
-                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{% trans %}Which organisation do you want to give access to?{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">
+                        {% trans %}
+                            access-codes.create-combined.heading-page
+                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+                    </h1>
                 </div>
 
             </div>
@@ -36,13 +40,13 @@
 
                     <div class="govuk-form-group">
                         {% if lpa.caseSubtype.value|lower == 'hw' %}
-                            {% set hint = 'The organisation could be a hospital, care home, or other health care provider. This is for your reference only' | trans %}
+                            {% set hint = 'access-codes.create-combined.field-organisation-name.hint-health-and-welfare' | trans %}
                         {% elseif lpa.caseSubtype.value|lower == 'pfa' %}
-                            {% set hint = 'The organisation could be a bank, energy provider, or another business. This is for your reference only' | trans %}
+                            {% set hint = 'access-codes.create-combined.field-organisation-name.hint-property-and-finance' | trans %}
                         {% endif %}
 
                         {{ govuk_form_element(form.get('org_name'), {
-                            'label': 'Organisation name' | trans,
+                            'label': 'access-codes.create-combined.field-organisation-name.label' | trans,
                             'hint':  hint,
                             'attr' : {'class': 'govuk-!-width-three-quarters', 'label_class': 'govuk-label--s govuk-!-margin-bottom-3'}
                         }) }}
@@ -52,27 +56,26 @@
                     <div class="govuk-warning-text">
                         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
                         <strong class="govuk-warning-text__text">
-                            <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
+                            <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
                             {% trans %}
-                                Check that the organisation will accept an online summary of the <abbr title="lasting power of attorney">LPA</abbr> and how they want to receive the access code you make for them.
-                            {% endtrans %}
+                                access-codes.create-combined.warning-check-organisation-accepts
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                         </strong>
                     </div>
                     {% elseif hasPaperVerificationCode %}
                     <div class="govuk-warning-text">
                         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
                         <strong class="govuk-warning-text__text">
-                            <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
+                            <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
                             {% trans with {'%date%': 'now + 30 days'|date('d/m/Y')} %}
-                                Creating an access code means the paper verification code for this <abbr title="lasting power of attorney">LPA</abbr> will expire on %date%.
-                                After this date, organisations will only be able to view the <abbr title="lasting power of attorney">LPA</abbr> details using an access code.
-                            {% endtrans %}
+                                access-codes.create-combined.warning-paper-verification-code-expiry
+                            {% context %}html{% notes %}Contains abbr elements for LPA and a %date% placeholder for the date the paper verification code will expire. Preserve the HTML and placeholder when translating.{% endtrans %}
                         </strong>
                     </div>
                     {% endif %}
 
                     <button data-prevent-double-click="true" type="submit" class="govuk-button">
-                        {% trans %}Continue{% endtrans %}
+                        {% trans %}common.button-continue{% endtrans %}
                     </button>
 
                 </div>

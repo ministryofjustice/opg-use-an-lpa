@@ -1,11 +1,11 @@
 {% extends '@viewer/layout.html.twig' %}
 
-{% block page_title %}{% trans %}Who the paper verification code was sent to{% endtrans %}{% endblock %}
+{% block page_title %}{% trans %}view-lpa.paper-verification-code-sent-to.title{% endtrans %}{% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a href="{{ path(back) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}Back{% endtrans %}</a>
+            <a href="{{ path(back) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -19,17 +19,17 @@
                     <fieldset class="govuk-fieldset">
                         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
                             <h1 class="govuk-fieldset__heading">
-                                {% trans %}Who the paper verification code was sent to{% endtrans %}
+                                {% trans %}view-lpa.paper-verification-code-sent-to.heading-page{% endtrans %}
                             </h1>
                         </legend>
 
                         {{ govuk_form_element(form.get('code_sent_to'), {
                                'value_options': [{
-                                    'label': 'An attorney'| trans,
+                                    'label': 'view-lpa.paper-verification-code-sent-to.field-code-sent-to.label-attorney' | trans,
                                     'value': 'Attorney',
-                                    'conditionalContent': {"attorney_name": govuk_form_element(form.get('attorney_name'),{'label': 'Enter the attorney’s name as it appears on the notice of registration'| trans})}
+                                    'conditionalContent': {"attorney_name": govuk_form_element(form.get('attorney_name'),{'label': 'view-lpa.paper-verification-code-sent-to.field-attorney-name.label' | trans})}
                                 }, {
-                                    'label': 'The donor, %donorName%' | trans({'%donorName%': donorName}),
+                                    'label': 'view-lpa.paper-verification-code-sent-to.field-code-sent-to.label-donor' | trans({'%donorName%': donorName}),
                                     'value': 'Donor'
                                 }]
                         }) }}
@@ -37,11 +37,11 @@
 
                     <div class="govuk-button-group">
                         <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button">
-                            {% trans %}Continue{% endtrans %}
+                            {% trans %}common.button-continue{% endtrans %}
                         </button>
 
                         <a href="{{ path('home') }}" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-                            {% trans %}Cancel{% endtrans %}
+                            {% trans %}common.button-cancel{% endtrans %}
                         </a>
                     </div>
 

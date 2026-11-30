@@ -7,19 +7,11 @@
     <main class="govuk-main-wrapper">
         <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-                <h1 class="govuk-heading-xl">{% trans %}Sorry, there is a problem with the service{% endtrans %}</h1>
-                <p class="govuk-body">{% trans %}Try again later.{% endtrans %}</h2></p>
-                <p class="govuk-body">
-                    {%trans with {'%link%': path('home')} %}
-                        We’ve not saved any information you entered. When the service is available,
-                        you’ll have to <a href="%link%" class="govuk-link">start again.</a>
-                    {% endtrans %}
-                </p>
-                <p class="govuk-body">
-                    {%trans with {'%link%': path('contact-us')} %}
-                        You can <a class="govuk-link" href="%link%">contact us</a> if you have any questions.
-                    {% endtrans %}
-                </p>
+                <h1 class="govuk-heading-xl">{% trans %}errors.service.heading-page{% endtrans %}</h1>
+
+                {% trans with {'%home-link%': path('home'), '%contact-link%': path('contact-us')} %}
+                    errors.service.content-details
+                {% context %}html-link{% notes %}Contains GOV.UK paragraph elements and classes, a start-again link using the %home-link% placeholder and a contact-us link using the %contact-link% placeholder. Preserve the HTML structure, classes and placeholders when translating.{% endtrans %}
             </div>
         </div>
     </main>

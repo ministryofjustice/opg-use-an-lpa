@@ -2,11 +2,13 @@
     <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
     <div>
         <strong class="govuk-warning-text__text">
-            <span class="govuk-visually-hidden">Warning</span>
-            {% trans %}This service will be unavailable between 9pm on Friday 31st March 2023 and 9:30am on Saturday 1st April 2023.{% endtrans %}
+            <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
+            {% trans %}service-downtime.warning.warning-unavailable{% endtrans %}
             </strong>
     </div>
     <div class="govuk-warning-text__text">
-        <p class="govuk-body">{% trans %}If you need to use your lasting power of attorney during this time you can still use the paper LPA document.{% endtrans %}</p>
+        {% trans %}
+            service-downtime.warning.content-paper-lpa
+        {% context %}html{% notes %}Contains a GOV.UK paragraph element and class and an abbr element for LPA. Preserve the HTML structure and class when translating.{% endtrans %}
     </div>
 </div>

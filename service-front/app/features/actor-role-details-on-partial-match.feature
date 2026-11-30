@@ -52,9 +52,9 @@ Feature: Provide role details when adding an older LPA
 
     Examples:
       | firstnames | surname | dob        | reason                            |
-      | Donor      | Person  |            | Enter the donor's date of birth   |
-      |            | Person  | 01-01-1980 | Enter the donor's first names     |
-      | Donor      |         | 01-01-1980 | Enter the donor's last name       |
+      | Donor      | Person  |            | Enter the donor’s date of birth   |
+      |            | Person  | 01-01-1980 | Enter the donor’s first names     |
+      | Donor      |         | 01-01-1980 | Enter the donor’s last name       |
       | Donor      | Person  | 41-01-1980 | Date of birth must be a real date |
 
   @ui
@@ -66,8 +66,7 @@ Feature: Provide role details when adding an older LPA
 
     Examples:
       | firstnames    | surname | dob        | reason                               |
-      | Attorney      | Person  |            | Enter the attorney's date of birth   |
-      |               | Person  | 01-01-1980 | Enter the attorney's first names     |
-      | Attorney      |         | 01-01-1980 | Enter the attorney's last name       |
+      | Attorney      | Person  |            | Enter the attorney’s date of birth   |
+      |               | Person  | 01-01-1980 | Enter the attorney’s first names     |
+      | Attorney      |         | 01-01-1980 | Enter the attorney’s last name       |
       | Attorney      | Person  | 41-01-1980 | Date of birth must be a real date    |
-

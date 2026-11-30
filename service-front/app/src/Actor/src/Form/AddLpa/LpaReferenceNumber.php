@@ -49,7 +49,7 @@ class LpaReferenceNumber extends AbstractForm implements InputFilterProviderInte
                         'name'                   => NotEmpty::class,
                         'break_chain_on_failure' => true,
                         'options'                => [
-                            'message' => 'Enter the LPA reference number',
+                            'message' => 'add-lpa.lpa-reference-number.field-reference-number.error-empty',
                         ],
                     ],
                     [
@@ -60,8 +60,10 @@ class LpaReferenceNumber extends AbstractForm implements InputFilterProviderInte
                             'min'      => 12,
                             'max'      => $this->paperVerification ? 13 : 12,
                             'messages' => [
-                                StringLength::TOO_LONG  => 'The LPA reference number you entered is too long',
-                                StringLength::TOO_SHORT => 'The LPA reference number you entered is too short',
+                                StringLength::TOO_LONG  =>
+                                    'add-lpa.lpa-reference-number.field-reference-number.error-too-long',
+                                StringLength::TOO_SHORT =>
+                                    'add-lpa.lpa-reference-number.field-reference-number.error-too-short',
                             ],
                         ],
                     ],
@@ -70,7 +72,7 @@ class LpaReferenceNumber extends AbstractForm implements InputFilterProviderInte
                         'break_chain_on_failure' => true,
                         'options'                => [
                             'pattern' => $this->paperVerification ? '/^(M|m)?\d{12}$/' : '/^\d{12}$/',
-                            'message' => 'Enter the LPA reference number in the correct format',
+                            'message' => 'add-lpa.lpa-reference-number.field-reference-number.error-invalid-format',
                         ],
                     ],
                     [

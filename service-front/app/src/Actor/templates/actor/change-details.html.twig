@@ -1,17 +1,19 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Let us know if a donor or attorney’s details change{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}change-details.home.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
 
     <div class="govuk-width-container">
         {% if actorToken != 'null' %}
             {% set backLink = path('lpa.view', {}, {'lpa': actorToken}) %}
+            {% set deathNotificationLink = path('lpa.death-notification', {}, {'lpa': actorToken}) %}
         {% else %}
             {% set backLink = path('settings') %}
+            {% set deathNotificationLink = path('lpa.death-notification') %}
         {% endif %}
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a href="{{ backLink }}" class="govuk-back-link" id="back-link-navigation">{% trans %}Back{% endtrans %}</a>
+            <a href="{{ backLink }}" class="govuk-back-link" id="back-link-navigation">{% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -19,61 +21,34 @@
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
 
-                    <h1 class="govuk-heading-xl">{% trans %}Let us know if a donor or attorney's details change{% endtrans %}</h1>
-                    <p class="govuk-body">{% trans %}It's important that we hold up-to-date information about donors and attorneys. This is because the first
-                        time you show an <abbr title="lasting power of attorney">LPA</abbr> to an organisation, they might ask you to confirm that your name and
-                        address match what’s on the <abbr title="lasting power of attorney">LPA</abbr>.{% endtrans %}</p>
+                    <h1 class="govuk-heading-xl">{% trans %}change-details.home.heading-page{% endtrans %}</h1>
 
-                    <p class="govuk-body">{% trans %}You should contact us if:{% endtrans %}</p>
+                    {% trans %}
+                        change-details.home.content-intro
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph element and class and abbr elements for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
 
-                    <ul class="govuk-list govuk-list--bullet">
-                        <li>{% trans %}the donor or an attorney has moved house{% endtrans %}</li>
-                        <li>{% trans %}the donor or an attorney has changed their name{% endtrans %}</li>
-                        <li>{% trans %}the donor's or an attorney's name or address is misspelt{% endtrans %}</li>
-                        <li>{% trans %}an attorneys date of birth is wrong{% endtrans %}</li>
-                        {% if actorToken != 'null' %}
-                            <li><a class="govuk-link" href="{{ path('lpa.death-notification', {}, {'lpa': actorToken}) }}">{% trans %}the donor or an attorney dies{% endtrans %}</a></li>
-                        {% else %}
-                            <li><a class="govuk-link" href="{{ path('lpa.death-notification') }}">{% trans %}the donor or an attorney dies{% endtrans %}</a></li>
-                        {% endif %}
-                    </ul>
+                    {% trans with {'%link%': deathNotificationLink} %}
+                        change-details.home.content-contact-us-if
+                    {% context %}html-link{% notes %}Contains GOV.UK paragraph elements, a bulleted list and classes, an abbr element for LPA and a link to the death notification page using the %link% placeholder. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
 
-                    <p class="govuk-body">{% trans %}We’ll update the online <abbr title="lasting power of attorney">LPA</abbr> summary and our records.{% endtrans %}</p>
+                    {% trans %}
+                        change-details.home.content-who-can-tell-us
+                    {% context %}html{% notes %}Contains GOV.UK paragraph elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
 
-                    <p class="govuk-body">{% trans %}If you’re the donor, you can tell us about changes to your details and your attorney’s details.{% endtrans %}</p>
-
-                    <p class="govuk-body">{% trans %}If you’re an attorney, you can tell us about changes to the donor’s details and your details. You cannot update another attorney’s details.{% endtrans %}</p>
-
-                    <h2 class="govuk-heading-m">{% trans %}How to let us know{% endtrans %}</h2>
-                    <p class="govuk-body">{% trans %}Contact us through any of the ways below.{% endtrans %}</p>
-                    <p class="govuk-body">{% trans %}When you get in touch, you’ll need to tell us:{% endtrans %}</p>
-                    <ul class="govuk-list govuk-list--bullet">
-                        <li>{% trans %}the LPA reference number{% endtrans %}</li>
-                        <li>{% trans %}your name and address{% endtrans %}</li>
-                        <li>{% trans %}your role (ie, whether you are the donor or an attorney){% endtrans %}</li>
-                        <li>{% trans %}the donor’s name (if you are not the donor){% endtrans %}</li>
-                        <li>{% trans %}the donor’s date of birth{% endtrans %}</li>
-                        <li>{% trans %}the donor’s address and postcode{% endtrans %}</li>
-                    </ul>
-
-                    <p class="govuk-body">{% trans %}If you are the donor, please also provide the name and address for one of your attorneys.{% endtrans %}</p>
+                    <h2 class="govuk-heading-m">{% trans %}change-details.home.heading-how-to-let-us-know{% endtrans %}</h2>
+                    {% trans %}
+                        change-details.home.content-how-to-let-us-know
+                    {% context %}html{% notes %}Contains GOV.UK paragraph elements, a bulleted list and classes and an abbr element for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
 
                     {{ include('@partials/contact-details/contact-details.html.twig') }}
 
                     {{ include('@partials/section-break.html.twig') }}
 
-                    <h2 class="govuk-heading-m govuk-!-margin-top-6">{% trans %}Let us know if a donor or attorney dies{% endtrans %}</h2>
+                    <h2 class="govuk-heading-m govuk-!-margin-top-6">{% trans %}change-details.home.heading-donor-or-attorney-dies{% endtrans %}</h2>
 
-                    <p class="govuk-body">{% trans %}It's important that we hold up-to-date information about donors and attorneys.
-                        This is because an LPA will end when the donor dies, and can end if an attorney dies.{% endtrans %}</p>
-
-                    <p class="govuk-body">
-                        {% if actorToken != 'null' %}
-                            {% trans with {'%link%': path('lpa.death-notification', {}, {'lpa': actorToken})} %}Find out more about what to do if <a class="govuk-link" href="%link%"> the donor or an attorney dies</a>{% endtrans %}
-                        {% else %}
-                            {% trans with {'%link%': path('lpa.death-notification')} %}Find out more about what to do if <a class="govuk-link" href="%link%"> the donor or an attorney dies</a>{% endtrans %}
-                        {% endif %}
-                    </p>
+                    {% trans with {'%link%': deathNotificationLink} %}
+                        change-details.home.content-donor-or-attorney-dies
+                    {% context %}html-link{% notes %}Contains GOV.UK paragraph elements and classes, an abbr element for LPA and a link to the death notification page using the %link% placeholder. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
                 </div>
             </div>
         </main>

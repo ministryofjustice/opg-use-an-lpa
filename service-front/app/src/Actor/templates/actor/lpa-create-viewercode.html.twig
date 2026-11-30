@@ -1,12 +1,12 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Which organisation do you want to give access to{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}access-codes.create.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
             <a href="{{ path('lpa.dashboard') }}" class="govuk-back-link"
-               id="back-link-navigation">{% trans %}Back to your LPAs{% endtrans %}</a>
+               id="back-link-navigation">{% trans %}common.button-back-to-your-lpas{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -16,8 +16,12 @@
             <div class="govuk-grid-row govuk-!-margin-top-0 govuk-!-padding-bottom-0">
 
                 <div class="govuk-grid-column-two-thirds">
-                    <span class="govuk-caption-xl govuk-!-margin-bottom-3 govuk-!-margin-top-0">{{ actor_name(lpa.donor, false) }}, {{ lpa.caseSubtype == 'pfa' ? 'Property and finance' | trans : 'Health and welfare' | trans }}</span>
-                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{% trans %}Which organisation do you want to give access to?{% endtrans %}</h1>
+                    <span class="govuk-caption-xl govuk-!-margin-bottom-3 govuk-!-margin-top-0">{{ actor_name(lpa.donor, false) }}, {{ lpa.caseSubtype == 'pfa' ? 'common.value-lpa-type-property-and-finance' | trans : 'common.value-lpa-type-health-and-welfare' | trans }}</span>
+                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">
+                        {% trans %}
+                            access-codes.create.heading-page
+                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+                    </h1>
                 </div>
 
             </div>
@@ -33,14 +37,14 @@
 
                     <div class="govuk-form-group">
                             {% if lpa.caseSubtype|lower == 'hw' %}
-                                {% set hint = 'The organisation could be a hospital, care home, or other health care provider. This is for your reference only' | trans %}
+                                {% set hint = 'access-codes.create.field-organisation-name.hint-health-and-welfare' | trans %}
                             {% elseif lpa.caseSubtype|lower == 'pfa' %}
-                                {% set hint = 'The organisation could be a bank, energy provider, or another business. This is for your reference only' | trans %}
+                                {% set hint = 'access-codes.create.field-organisation-name.hint-property-and-finance' | trans %}
                             {% endif %}
 
 
                             {{ govuk_form_element(form.get('org_name'), {
-                                'label': 'Organisation name' | trans,
+                                'label': 'access-codes.create.field-organisation-name.label' | trans,
                                 'hint':  hint,
                                 'attr' : {'class': 'govuk-!-width-three-quarters', 'label_class': 'govuk-label--s govuk-!-margin-bottom-3'}
                             }) }}
@@ -50,16 +54,16 @@
                     <div class="govuk-warning-text">
                         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
                         <strong class="govuk-warning-text__text">
-                            <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
+                            <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
                             {% trans %}
-                                Check that the organisation will accept an online summary of the <abbr title="lasting power of attorney">LPA</abbr> and how they want to receive the access code you make for them.
-                            {% endtrans %}
+                                access-codes.create.warning-check-organisation-accepts
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                         </strong>
                     </div>
                     {% endif %}
 
                     <button data-prevent-double-click="true" type="submit" class="govuk-button">
-                        {% trans %}Continue{% endtrans %}
+                        {% trans %}common.button-continue{% endtrans %}
                     </button>
 
                 </div>

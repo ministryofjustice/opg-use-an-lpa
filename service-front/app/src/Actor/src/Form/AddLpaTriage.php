@@ -43,7 +43,7 @@ class AddLpaTriage extends AbstractForm implements InputFilterProviderInterface
                         'name'    => NotEmpty::class,
                         'options' => [
                             'messages' => [
-                                NotEmpty::IS_EMPTY => 'Select if you have an activation key to add an LPA',
+                                NotEmpty::IS_EMPTY => 'add-lpa.triage.field-activation-key-triage.error-empty',
                             ],
                         ],
                     ],

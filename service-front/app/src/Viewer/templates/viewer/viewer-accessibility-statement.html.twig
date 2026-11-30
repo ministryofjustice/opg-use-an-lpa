@@ -1,96 +1,56 @@
 {% extends '@layout/default.html.twig' %}
 
-{% block html_title %}{% trans %}Accessibility statement{% endtrans %} - {{ parent() }}{% endblock %}
+{% block html_title %}{% trans %}accessibility-statement.title{% endtrans %} - {{ parent() }}{% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <main class="govuk-main-wrapper" id="main-content" role="main">
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
-                    <h1 class="govuk-heading-xl">{% trans %}Accessibility statement for View a lasting power of attorney{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}accessibility-statement.view.heading-page{% endtrans %}</h1>
 
-                    <p class="govuk-body">
-                        {% trans %}This online service is run by the
-                            <a class="govuk-link" href="https://www.gov.uk/government/organisations/office-of-the-public-guardian">Office of the Public Guardian</a>.
-                            We want as many people as possible to be able to use this service. For example, that means you should be able to:{% endtrans %}
-                    </p>
+                    {% trans %}
+                        accessibility-statement.content-intro
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes, and links to external websites. Preserve the HTML structure, classes and link destinations when translating.{% endtrans %}
 
-                    <ul class="govuk-list govuk-list--bullet">
-                        <li>{% trans %}change colours, contrast levels and fonts{% endtrans %}</li>
-                        <li>{% trans %}zoom in up to 300% without the text spilling off the screen{% endtrans %}</li>
-                        <li>{% trans %}navigate most of the service using just a keyboard{% endtrans %}</li>
-                        <li>{% trans %}navigate most of the service using speech recognition software{% endtrans %}</li>
-                        <li>{% trans %}listen to most of the service using a screen reader (including the most recent versions of JAWS, NVDA and VoiceOver){% endtrans %}</li>
-                    </ul>
+                    <h2 class="govuk-heading-m">{% trans %}accessibility-statement.heading-get-help{% endtrans %}</h2>
+                    {% trans %}
+                        accessibility-statement.content-get-help
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes, and links to external websites. Preserve the HTML structure, classes and link destinations when translating.{% endtrans %}
 
-                    <p class="govuk-body">
-                        {% trans %}We’ve also made the service text as simple as possible to understand.{% endtrans %}
-                    </p>
+                    <h2 class="govuk-heading-m">{% trans %}accessibility-statement.heading-cannot-access{% endtrans %}</h2>
+                    {% trans %}
+                        accessibility-statement.view.content-cannot-access
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes, an abbr element for LPA, and a link to an external website. Preserve the HTML structure, classes, abbr element and link destination when translating.{% endtrans %}
 
-                    <h2 class="govuk-heading-m">{% trans %}Get help{% endtrans %}</h2>
-
-                    <p class="govuk-body">{% trans %}<a class="govuk-link" href="https://mcmw.abilitynet.org.uk/">AbilityNet</a> has guidance about how to:{% endtrans %}</p>
-
-                    <ul class="govuk-list govuk-list--bullet">
-                        <li><a class="govuk-link" href="https://mcmw.abilitynet.org.uk/impairment/making-your-mouse-easier-to-use">{% trans %}make your mouse easier to use{% endtrans %}</a></li>
-                        <li><a class="govuk-link" href="https://mcmw.abilitynet.org.uk/category/keyboard-shortcuts">{% trans %}use your keyboard instead of a mouse{% endtrans %}</a></li>
-                        <li><a class="govuk-link" href="https://mcmw.abilitynet.org.uk/impairment/talking-to-your-device">{% trans %}talk to your device{% endtrans %}</a></li>
-                        <li><a class="govuk-link" href="https://mcmw.abilitynet.org.uk/impairment/make-your-device-talk-to-you">{% trans %}make your device talk to you{% endtrans %}</a></li>
-                        <li><a class="govuk-link" href="https://mcmw.abilitynet.org.uk/impairment/making-text-larger">{% trans %}make text larger{% endtrans %}</a></li>
-                        <li><a class="govuk-link" href="https://mcmw.abilitynet.org.uk/impairment/changing-your-colours">{% trans %}change your colours{% endtrans %}</a></li>
-                        <li><a class="govuk-link" href="https://mcmw.abilitynet.org.uk/impairment/magnifying-the-screen">{% trans %}magnify the screen{% endtrans %}</a></li>
-                    </ul>
-
-                    <h2 class="govuk-heading-m">{% trans %}What to do if you cannot access parts of this service{% endtrans %}</h2>
-
-                    <p class="govuk-body">
-                        {% trans %}If you cannot use this service, you can ask to see the paper version of the LPA.{% endtrans %}
-                    </p>
-
-                    <p class="govuk-body">
-                        {% trans %}Find out more about <a class="govuk-link" href="https://www.gov.uk/government/publications/lasting-power-of-attorney-valid-examples">checking a paper LPA</a>{% endtrans %}
-                    </p>
-
-                    <h2 class="govuk-heading-m">{% trans %}Reporting accessibility problems with this service{% endtrans %}</h2>
-
-                    <p class="govuk-body">
-                        {% trans %}We’re always looking to improve the accessibility of this service. If you find any problems not listed on this page or think we’re not meeting accessibility requirements, please contact us.{% endtrans %}
-                    </p>
+                    <h2 class="govuk-heading-m">{% trans %}accessibility-statement.heading-reporting-problems{% endtrans %}</h2>
+                    {% trans %}
+                        accessibility-statement.content-reporting-problems
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
 
                     {{ include('@partials/contact-details/email.html.twig') }}
 
                     {{ include('@partials/contact-details/telephone.html.twig') }}
 
-                    <h2 class="govuk-heading-m">{% trans %}Enforcement procedure{% endtrans %}</h2>
+                    <h2 class="govuk-heading-m">{% trans %}accessibility-statement.heading-enforcement-procedure{% endtrans %}</h2>
+                    {% trans %}
+                        accessibility-statement.content-enforcement-procedure
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes, and links to external websites. Preserve the HTML structure, classes and link destinations when translating.{% endtrans %}
 
-                    <p class="govuk-body">
-                        {% trans %}The Equality and Human Rights Commission (EHRC) is responsible for enforcing the Public Sector Bodies (Websites and Mobile Applications)
-                        (No. 2) Accessibility Regulations 2018 (the ‘accessibility regulations’).
-                        If you’re not happy with how we respond to your complaint, <a class="govuk-link" href="https://www.equalityadvisoryservice.com/">contact the Equality Advisory and Support Service (EASS)</a>.{% endtrans %}
-                    </p>
+                    <h2 class="govuk-heading-l govuk-!-margin-top-9">{% trans %}accessibility-statement.heading-technical-information{% endtrans %}</h2>
+                    {% trans %}
+                        accessibility-statement.content-technical-information
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
 
-                    <h2 class="govuk-heading-l govuk-!-margin-top-9">{% trans %}Technical information about this service’s accessibility{% endtrans %}</h2>
+                    <h2 class="govuk-heading-m">{% trans %}accessibility-statement.heading-compliance-status{% endtrans %}</h2>
+                    {% trans %}
+                        accessibility-statement.view.content-compliance-status
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes, and links to external websites. Preserve the HTML structure, classes and link destinations when translating.{% endtrans %}
 
-                    <p class="govuk-body">
-                        {% trans %}The Office of the Public Guardian is committed to making its online services accessible, in accordance with the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018.{% endtrans %}
-                    </p>
-
-                    <h2 class="govuk-heading-m">{% trans %}Compliance status{% endtrans %}</h2>
-
-                    <p class="govuk-body">
-                        {% trans %}This service is fully compliant with the <a class="govuk-link" href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines version 2.1</a> AA standard.{% endtrans %}
-                    </p>
-
-                    <h2 class="govuk-heading-l">{% trans %}Preparation of this accessibility statement{% endtrans %}</h2>
-
-                    <p class="govuk-body">
-                        {% trans with {"%date%": lpa_date('2020-09-23')} %}This statement was prepared on %date%{% endtrans %}
-                    </p>
-
-                    <p class="govuk-body">
-                        {% trans %}This service was last tested on 4 June 2020. The test was carried out by Digital Accessibility Centre (DAC).{% endtrans %}
-                    </p>
-
+                    <h2 class="govuk-heading-l">{% trans %}accessibility-statement.heading-preparation{% endtrans %}</h2>
+                    {% trans with {'%date%': lpa_date('2020-09-23')} %}
+                        accessibility-statement.view.content-preparation
+                    {% context %}html{% notes %}Contains GOV.UK HTML elements and classes, and a %date% placeholder for the date the statement was prepared. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
                 </div>
             </div>
         </main>

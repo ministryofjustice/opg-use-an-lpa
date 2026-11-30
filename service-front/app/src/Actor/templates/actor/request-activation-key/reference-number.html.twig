@@ -27,12 +27,18 @@
                         {% endset %}
                     {% endif %}
 
+                    {% set referenceNumberLabel %}
+                        {% trans %}
+                            request-activation-key.reference-number.field-lpa-reference-number.label
+                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+                    {% endset %}
+
                     {{ govuk_form_open(form) }}
 
                         {{ govuk_form_element(form.get('__csrf')) }}
 
                         {{ govuk_form_element(form.get('opg_reference_number'), {
-                            'label': 'request-activation-key.reference-number.opg_reference_number' | trans,
+                            'label': referenceNumberLabel ~ '',
                             'hint': referenceNumberHint,
                             'label_is_page_heading': true,
                             'attr' : {

@@ -1,6 +1,6 @@
 {% extends '@layout/default.html.twig' %}
 
-{% block html_title %}{% trans %}Cookies{% endtrans %} - {{ serviceName | trans }} - {{ parent() }}{% endblock %}
+{% block html_title %}{% trans %}cookies.home.title{% endtrans %} - {{ serviceName }} - {{ parent() }}{% endblock %}
 
 {% set usageCookies = form.get('usageCookies') %}
 {% set referer = form.get('referer') %}
@@ -8,113 +8,85 @@
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a class="govuk-link govuk-back-link" id="back-link-navigation" href="{{ form.get('referer').getValue() }}">{% trans %}Back{% endtrans %}</a>
+            <a class="govuk-link govuk-back-link" id="back-link-navigation" href="{{ form.get('referer').getValue() }}">{% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
             {{ include('@partials/flash-message.html.twig', {flash_obj: flash, flash_key:'Common\\Handler\\CookiesPageHandler::COOKIES_SET_FLASH_MSG'}) }}
 
-            <h1 class="govuk-heading-xl">{% trans %}Cookies{% endtrans %}</h1>
-            <p class="govuk-body">{% trans %}Cookies are small files saved on your phone, tablet or computer when you visit a website.{% endtrans %}</p>
+            <h1 class="govuk-heading-xl">{% trans %}cookies.home.heading-page{% endtrans %}</h1>
 
-            <p class="govuk-body">
             {% if application == "actor" %}
-                {% trans %}We use cookies to make the Use a lasting power of attorney service work and collect information about how you use our service.{% endtrans %}
+                {% trans %}
+                    cookies.home.content-intro-use
+                {% context %}html{% notes %}Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
             {% elseif application == "viewer" %}
-                {% trans %}We use cookies to make the View a lasting power of attorney service work and collect information about how you use our service.{% endtrans %}
+                {% trans %}
+                    cookies.home.content-intro-view
+                {% context %}html{% notes %}Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
             {% endif %}
-            </p>
 
             {{ govuk_form_open(form) }}
             {{ govuk_form_element(form.get('__csrf')) }}
 
-            <h2 class="govuk-heading-l">{% trans %}Essential cookies{% endtrans %}</h2>
-            <p class="govuk-body">
-                {% trans %}
-                    Essential cookies keep your information secure while you use this service. We do not need to ask permission to use them.
-                {% endtrans %}
-            </p>
+            <h2 class="govuk-heading-l">{% trans %}cookies.home.heading-essential-cookies{% endtrans %}</h2>
+            {% trans %}
+                cookies.home.content-essential-cookies
+            {% context %}html{% notes %}Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
+
             <table class="govuk-table">
                 <caption class="govuk-visually-hidden">Essential cookies</caption>
                 <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                    <th class="govuk-table__header">{% trans %}Name{% endtrans %}</th>
-                    <th class="govuk-table__header">{% trans %}Purpose{% endtrans %}</th>
-                    <th class="govuk-table__header">{% trans %}Expires after{% endtrans %}</th>
+                    <th class="govuk-table__header">{% trans %}cookies.home.column-name{% endtrans %}</th>
+                    <th class="govuk-table__header">{% trans %}cookies.home.column-purpose{% endtrans %}</th>
+                    <th class="govuk-table__header">{% trans %}cookies.home.column-expires-after{% endtrans %}</th>
                 </tr>
                 </thead>
                 <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">{% trans %}cookie_policy{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}Saves your cookie consent settings{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}1 year{% endtrans %}</td>
+                    <td class="govuk-table__cell">cookie_policy</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-cookie-policy-purpose{% endtrans %}</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-cookie-policy-expires{% endtrans %}</td>
                 </tr>
                 <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">{% trans %}__Host-session{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}Used to remember your progress through the service{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}24 hours{% endtrans %}</td>
+                    <td class="govuk-table__cell">__Host-session</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-session-purpose{% endtrans %}</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-session-expires{% endtrans %}</td>
                 </tr>
                 </tbody>
             </table>
 
-            <h2 class="govuk-heading-l">{% trans %}Analytics cookies (optional){% endtrans %}</h2>
-            <p class="govuk-body">
+            <h2 class="govuk-heading-l">{% trans %}cookies.home.heading-analytics-cookies{% endtrans %}</h2>
             {% if application == "actor" %}
                 {% trans %}
-                    With your permission, we use Google Analytics to collect data about how you use the Use a lasting power of attorney service. This information helps us to improve our service.
-                {% endtrans %}
+                    cookies.home.content-analytics-cookies-use
+                {% context %}html{% notes %}Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
             {% elseif application == "viewer" %}
                 {% trans %}
-                    With your permission, we use Google Analytics to collect data about how you use the View a lasting power of attorney service. This information helps us to improve our service.
-                {% endtrans %}
+                    cookies.home.content-analytics-cookies-view
+                {% context %}html{% notes %}Contains GOV.UK HTML elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
             {% endif %}
-            </p>
-
-            <p class="govuk-body">
-                {% trans %}
-                    Google is not allowed to use or share our analytics data with anyone.
-                {% endtrans %}
-            </p>
-            <p class="govuk-body">
-                {% trans %}
-                    No personal details are stored with this information, so you can’t be identified.
-                {% endtrans %}
-            </p>
-            <p class="govuk-body">
-                {% trans %}
-                    Google Analytics stores anonymised information about:
-                {% endtrans %}
-            </p>
-
-            <ul class="govuk-list govuk-list--bullet">
-                {% if application == "actor" %}
-                    <li>{% trans %}how you got to the Use a lasting power of attorney service{% endtrans %}</li>
-                {% elseif application == "viewer" %}
-                    <li>{% trans %}how you got to the View a lasting power of attorney service{% endtrans %}</li>
-                {% endif %}
-                <li>{% trans %}the pages you visit on the service and how long you spend on them{% endtrans %}</li>
-                <li>{% trans %}any errors you see while using the service{% endtrans %}</li>
-            </ul>
 
             <table class="govuk-table">
                 <caption class="govuk-visually-hidden">Analytics cookies</caption>
                 <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                    <th class="govuk-table__header">{% trans %}Name{% endtrans %}</th>
-                    <th class="govuk-table__header">{% trans %}Purpose{% endtrans %}</th>
-                    <th class="govuk-table__header">{% trans %}Expires{% endtrans %}</th>
+                    <th class="govuk-table__header">{% trans %}cookies.home.column-name{% endtrans %}</th>
+                    <th class="govuk-table__header">{% trans %}cookies.home.column-purpose{% endtrans %}</th>
+                    <th class="govuk-table__header">{% trans %}cookies.home.column-expires{% endtrans %}</th>
                 </tr>
                 </thead>
                 <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">{% trans %}_ga{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}Checks if you’ve visited the service before. This helps us count how many people visit the service.{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}2 years{% endtrans %}</td>
+                    <td class="govuk-table__cell">_ga</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-ga-purpose{% endtrans %}</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-ga-expires{% endtrans %}</td>
                 </tr>
                 <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">{% trans %}_gid{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}Tells us how you got to the service and how you use it. This helps us understand how well the service is working.{% endtrans %}</td>
-                    <td class="govuk-table__cell">{% trans %}24 hours{% endtrans %}</td>
+                    <td class="govuk-table__cell">_gid</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-gid-purpose{% endtrans %}</td>
+                    <td class="govuk-table__cell">{% trans %}cookies.home.value-gid-expires{% endtrans %}</td>
                 </tr>
                 </tbody>
             </table>
@@ -122,18 +94,18 @@
             <div class="govuk-form-group">
                 <fieldset class="govuk-fieldset" aria-describedby="changed-name-hint">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-                        <span class="">{% trans %}Do you want to accept analytics cookies?{% endtrans %}</span>
+                        <span class="">{% trans %}cookies.home.field-usage-cookies.legend{% endtrans %}</span>
                     </legend>
 
                     {{ govuk_form_element(form.get('usageCookies'), {'value_options':
                         [
                             {
-                                'label': 'Yes' | trans,
+                                'label': 'cookies.home.field-usage-cookies.label-yes' | trans,
                                 'value': 'yes'
                             },
 
                             {
-                                'label': 'No' | trans,
+                                'label': 'cookies.home.field-usage-cookies.label-no' | trans,
                                 'value': 'no'
                             }
                         ]}
@@ -143,7 +115,7 @@
                 </fieldset>
             </div>
 
-            <button data-prevent-double-click="true" type="submit" class="govuk-button">{% trans %}Save changes{% endtrans %}</button>
+            <button data-prevent-double-click="true" type="submit" class="govuk-button">{% trans %}cookies.home.button-save-changes{% endtrans %}</button>
             {{ govuk_form_close() }}
         </main>
 

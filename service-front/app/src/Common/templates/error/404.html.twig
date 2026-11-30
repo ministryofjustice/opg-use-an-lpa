@@ -1,28 +1,21 @@
 {% extends '@layout/default.html.twig' %}
 
-{% block html_title %}{% trans %}Page not found{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}errors.not-found.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
 <div class="govuk-width-container">
     <main class="govuk-main-wrapper">
         <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-                <h1 class="govuk-heading-xl">{% trans %}Page not found{% endtrans %}</h1>
+                <h1 class="govuk-heading-xl">{% trans %}errors.not-found.heading-page{% endtrans %}</h1>
+
+                {% trans %}
+                    errors.not-found.content-details
+                {% context %}html{% notes %}Contains GOV.UK paragraph elements and classes and a link to GOV.UK. Preserve the HTML structure, classes and link destination when translating.{% endtrans %}
+                <br>
+
                 <p class="govuk-body">
-                    {% trans %}We could not find the page you're looking for.{% endtrans %}
-                </p>
-                <p class="govuk-body">
-                    {% trans %}If you entered a web address, check it's correct.{% endtrans %}
-                </p>
-                <p class="govuk-body">
-                    {% trans %}
-                        You can <a class="govuk-link" href="https://www.gov.uk/">return to GOV.UK</a> or start again.
-                    {% endtrans %}
-                </p><br>
-                <p class="govuk-body">
-                    {%trans with {'%link%': path('home')} %}
-                        <a href="%link%" draggable="false" class="govuk-button">Start again</a>
-                    {% endtrans %}
+                    <a href="{{ path('home') }}" draggable="false" class="govuk-button">{% trans %}errors.not-found.button-start-again{% endtrans %}</a>
                 </p>
             </div>
         </div>

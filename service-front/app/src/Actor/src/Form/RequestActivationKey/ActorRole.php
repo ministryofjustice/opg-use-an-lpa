@@ -46,7 +46,7 @@ class ActorRole extends AbstractForm implements InputFilterProviderInterface
                         'name'    => NotEmpty::class,
                         'options' => [
                             'messages' => [
-                                NotEmpty::IS_EMPTY => 'Select whether you are the donor or an attorney on the LPA',
+                                NotEmpty::IS_EMPTY => 'request-activation-key.actor-role.field-actor-role.error-empty',
                             ],
                         ],
                     ],

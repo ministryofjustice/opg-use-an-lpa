@@ -106,7 +106,7 @@ class AccountContext implements Context
     public function iAmLoggedOutOfTheServiceAndTakenToTheDeletedAccountConfirmationPage(): void
     {
         $this->ui->assertPageAddress('/delete-account');
-        $this->assertPageContainsTranslatedText("We've deleted your account");
+        $this->assertPageContainsTranslatedText('delete-account.confirmation.heading-page');
     }
 
     #[Given('/^I am on the actor privacy notice page$/')]
@@ -220,7 +220,7 @@ class AccountContext implements Context
     public function iAmTakenToTheSessionExpiredPage(): void
     {
         $this->ui->assertPageAddress('/session-expired');
-        $this->assertPageContainsTranslatedText("We've signed you out");
+        $this->assertPageContainsTranslatedText('session.expired-use.heading-page');
     }
 
     #[Then('/^I can see the accessibility statement for the Use service$/')]
@@ -417,7 +417,7 @@ class AccountContext implements Context
     #[When('/^I request to see the actor terms of use$/')]
     public function iRequestToSeeTheActorTermsOfUse(): void
     {
-        $this->ui->clickLink('terms of the Use a lasting power of attorney service.');
+        $this->ui->clickLink('terms of the Use a lasting power of attorney service');
     }
 
     #[When('/^I should be taken to the (.*) page$/')]

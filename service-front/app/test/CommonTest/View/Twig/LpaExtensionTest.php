@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace CommonTest\View\Twig;
 
-use Acpr\I18n\Translator;
+use Acpr\I18n\TranslatorInterface;
 use Common\Entity\Address;
 use Common\Entity\CaseActor;
 use Common\Entity\Lpa;
@@ -18,7 +18,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Twig\TwigFunction;
-use Acpr\I18n\TranslatorInterface;
 
 class LpaExtensionTest extends TestCase
 {
@@ -631,22 +630,22 @@ class LpaExtensionTest extends TestCase
             [
                 '700000000001',
                 'pfa',
-                'Property and finance',
+                'common.value-lpa-type-property-and-finance',
             ],
             [
                 '700000000002',
                 'hw',
-                'Health and welfare',
+                'common.value-lpa-type-health-and-welfare',
             ],
             [
                 'M-123456789',
                 'pfa',
-                'Property and affairs',
+                'common.value-lpa-type-property-and-affairs',
             ],
             [
                 'M-987654321',
                 'hw',
-                'Personal welfare',
+                'common.value-lpa-type-personal-welfare',
             ],
         ];
     }

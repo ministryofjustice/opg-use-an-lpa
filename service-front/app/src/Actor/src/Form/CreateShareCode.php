@@ -46,7 +46,7 @@ class CreateShareCode extends AbstractForm implements InputFilterProviderInterfa
                         'break_chain_on_failure' => true,
                         'options'                => [
                             'messages' => [
-                                NotEmpty::IS_EMPTY => 'Enter an organisation name',
+                                NotEmpty::IS_EMPTY => 'access-codes.create.field-organisation-name.error-empty',
                             ],
                         ],
                     ],

@@ -17,5 +17,5 @@ Feature: View the change details page
 
     Examples:
     | link                                  |
-    | Need to change the donor's details?   |
-    | Need to change an attorney's details? |
+    | Need to change the donor’s details?   |
+    | Need to change an attorney’s details? |

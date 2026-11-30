@@ -87,8 +87,10 @@ class LpaReferenceNumber extends AbstractForm implements InputFilterProviderInte
                             'min'      => 13,
                             'max'      => 16,
                             'messages' => [
-                                StringLength::TOO_LONG  => 'The LPA reference number you entered is too long',
-                                StringLength::TOO_SHORT => 'The LPA reference number you entered is too short',
+                                StringLength::TOO_LONG  =>
+                                    'view-lpa.paper-verification-found-lpa.field-lpa-reference.error-too-long',
+                                StringLength::TOO_SHORT =>
+                                    'view-lpa.paper-verification-found-lpa.field-lpa-reference.error-too-short',
                             ],
                         ],
                     ],

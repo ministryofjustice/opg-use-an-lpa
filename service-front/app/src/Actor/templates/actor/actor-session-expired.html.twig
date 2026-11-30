@@ -1,15 +1,18 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}We’ve signed you out{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}session.expired-use.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <main class="govuk-main-wrapper" id="main-content" role="main">
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
-                    <h1 class="govuk-heading-xl">{% trans %}We've signed you out{% endtrans %}</h1>
-                    <p class="govuk-body">{% trans %}For your security, we've signed you out of this service because you did not use it for 20 minutes.{% endtrans %}</p>
-                    <a href="{{ path('home') }}" draggable="false" class="govuk-button">{% trans %}Sign in{% endtrans %}</a>
+                    <h1 class="govuk-heading-xl">{% trans %}session.expired-use.heading-page{% endtrans %}</h1>
+                    {% trans %}
+                        session.expired-use.content-details
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph element and class. Preserve the HTML structure and class when translating.{% endtrans %}
+
+                    <a href="{{ path('home') }}" draggable="false" class="govuk-button">{% trans %}session.expired-use.button-sign-in{% endtrans %}</a>
                 </div>
             </div>
         </main>

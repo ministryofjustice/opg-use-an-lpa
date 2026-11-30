@@ -1,12 +1,12 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Access codes for this LPA{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}access-codes.check-combined.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
 
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a href="{{ path('lpa.dashboard', {}, {'lpa': actorToken}) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}Back to your LPAs{% endtrans %}</a>
+            <a href="{{ path('lpa.dashboard', {}, {'lpa': actorToken}) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}common.button-back-to-your-lpas{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -20,7 +20,7 @@
                         {{ actor_name(lpa.donor, false) }},
                         {{ lpa_display_type_from_values(lpa.uId, lpa.caseSubtype.value) }}
                     </span>
-                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{% trans %}Check access codes{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{% trans %}access-codes.check-combined.heading-page{% endtrans %}</h1>
                 </div>
 
             </div>
@@ -31,12 +31,17 @@
                 <div class="govuk-grid-column-two-thirds">
 
                     {% if shareCodes is empty  %}
-                        <h2 class="govuk-heading-m">{% trans %}There are no access codes for this LPA.{% endtrans %}</h2>
-                        <p class="govuk-body">{% trans %}When an organisation has been given access you will be able to see the <br>
-                            access codes and details here.{% endtrans %}</p>
+                        <h2 class="govuk-heading-m">
+                            {% trans %}
+                                access-codes.check-combined.heading-no-codes
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+                        </h2>
+                        {% trans %}
+                            access-codes.check-combined.content-no-codes
+                        {% context %}html{% notes %}Contains a GOV.UK paragraph with a line break. Preserve the HTML structure and classes when translating.{% endtrans %}
 
                         <a href="{{ path('lpa.create-code', {}, {'lpa': actorToken }) }}" draggable="false" class="govuk-button">
-                            {% trans %}Give an organisation access{% endtrans %}
+                            {% trans %}access-codes.check-combined.button-give-access{% endtrans %}
                         </a>
                     {% else %}
                         {% set containsActive = false %}
@@ -54,11 +59,13 @@
                         {% endfor %}
 
                         {% if containsActive %}
-                            <h2 class="govuk-heading-m">{% trans %}Active codes{% endtrans %}</h2>
+                            <h2 class="govuk-heading-m">{% trans %}access-codes.check-combined.heading-active-codes{% endtrans %}</h2>
 
-                            <p class="govuk-body">{% trans %}Give an organisation their access code so they can view this LPA. They should go to www.gov.uk/view-lpa to use the code.{% endtrans %}</p>
+                            {% trans %}
+                                access-codes.check-combined.content-active-codes
+                            {% context %}html{% notes %}Contains a GOV.UK paragraph and an abbr element for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
 
-                            <div class="govuk-accordion" data-module="govuk-accordion" id="accordion-default-1" data-opentext="{% trans %}Open all{% notes %}Accordion label{% endtrans%}" data-closetext="{% trans %}Close all{% notes %}Accordion label{% endtrans %}" data-sectiontext="{% trans %}active code details{% notes %}Accordion label{% endtrans %}">
+                            <div class="govuk-accordion" data-module="govuk-accordion" id="accordion-default-1" data-opentext="{% trans %}access-codes.check-combined.accordion-open-all{% notes %}Accordion label{% endtrans %}" data-closetext="{% trans %}access-codes.check-combined.accordion-close-all{% notes %}Accordion label{% endtrans %}" data-sectiontext="{% trans %}access-codes.check-combined.accordion-active-code-details{% notes %}Accordion label{% endtrans %}">
                                 {% for code in shareCodes %}
                                     {% set id_counter = ( id_counter | default(0) ) + 1 %}
                                     {% if not (check_if_code_has_expired(code.Expires) or check_if_code_is_cancelled(code)) %}
@@ -70,13 +77,13 @@
                         {% endif %}
 
                         {% if containsInactive %}
-                            <h2 class="govuk-heading-m">{% trans %}Inactive codes{% endtrans %}</h2>
+                            <h2 class="govuk-heading-m">{% trans %}access-codes.check-combined.heading-inactive-codes{% endtrans %}</h2>
 
-                            <p class="govuk-body">{% trans %}The following codes will no longer work.{% endtrans %}<br>
-                                {%trans with {'%create-code-link%': path('lpa.create-code', {}, {'lpa':  actorToken })} %}If an organisation asks to see this <abbr title="lasting power of attorney">LPA</abbr> again, you can <a href="%create-code-link%" class="govuk-link">make them a new code</a>.{% endtrans %}
-                            </p>
+                            {% trans with {'%create-code-link%': path('lpa.create-code', {}, {'lpa': actorToken })} %}
+                                access-codes.check-combined.content-inactive-codes
+                            {% context %}html-link{% notes %}Contains a GOV.UK paragraph with a line break, an abbr element for LPA and a link to create a new access code using the %create-code-link% placeholder. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
 
-                            <div class="govuk-accordion" data-module="govuk-accordion" id="accordion-default-2" data-opentext="{% trans %}Open all{% notes %}Accordion label{% endtrans%}" data-closetext="{% trans %}Close all{% notes %}Accordion label{% endtrans %}" data-sectiontext="{% trans %}inactive code details{% notes %}Accordion label{% endtrans %}">
+                            <div class="govuk-accordion" data-module="govuk-accordion" id="accordion-default-2" data-opentext="{% trans %}access-codes.check-combined.accordion-open-all{% notes %}Accordion label{% endtrans %}" data-closetext="{% trans %}access-codes.check-combined.accordion-close-all{% notes %}Accordion label{% endtrans %}" data-sectiontext="{% trans %}access-codes.check-combined.accordion-inactive-code-details{% notes %}Accordion label{% endtrans %}">
                                 {% for code in shareCodes %}
                                     {% set id_counter = ( id_counter | default(0) ) + 1 %}
                                     {% if check_if_code_has_expired(code.Expires) or check_if_code_is_cancelled(code) %}

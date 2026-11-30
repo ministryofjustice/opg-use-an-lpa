@@ -68,7 +68,7 @@ class CancelCodeHandler extends AbstractHandler implements UserAware, CsrfGuardA
             $formattedCode = implode('-', $formattedCode);
 
             $message = $this->translator->translate(
-                'You cancelled the access code for %organisation%: %code%',
+                'access-codes.cancel.flash-code-cancelled',
                 [
                     '%code%'         => $formattedCode,
                     '%organisation%' => $validated['organisation'],

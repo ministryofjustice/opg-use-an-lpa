@@ -6,17 +6,19 @@
             <ul class="moj-sub-navigation__list">
                 <li class="moj-sub-navigation__item">
                     <a class="moj-sub-navigation__link govuk-link" {% if path() == path('lpa.create-code') %} aria-current="page" {% endif %} href="{{ path('lpa.create-code', {}, {'lpa':  actorToken }) }}">
-                        {% trans %}Give an organisation access{% endtrans %}
+                        {% trans %}dashboard.lpa-sub-navigation.link-give-organisation-access{% endtrans %}
                     </a>
                 </li>
                 <li class="moj-sub-navigation__item">
                     <a class="moj-sub-navigation__link govuk-link" {% if path() == path('lpa.access-codes') %} aria-current="page" {% endif %} href="{{ path('lpa.access-codes', {}, {'lpa': actorToken }) }}">
-                        {% trans %}Check access codes{% endtrans %}
+                        {% trans %}dashboard.lpa-sub-navigation.link-check-access-codes{% endtrans %}
                     </a>
                 </li>
                 <li class="moj-sub-navigation__item">
                     <a class="moj-sub-navigation__link govuk-link" {% if path() == path('lpa.view') %} aria-current="page" {% endif %} href="{{ path('lpa.view', {}, {'lpa': actorToken }) }}">
-                        {% trans %}View LPA summary{% endtrans %}
+                        {% trans %}
+                            dashboard.lpa-sub-navigation.link-view-lpa-summary
+                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                     </a>
                 </li>
             </ul>

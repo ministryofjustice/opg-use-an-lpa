@@ -17,14 +17,13 @@ class DobValidator extends DateValidator
     protected array $messageTemplates = [
         //  From parent
         self::DATE_INVALID_FORMAT => 'Date of birth value must be provided in an array',
-        self::DATE_EMPTY          => 'Enter your date of birth',
-        self::DATE_INVALID        => 'Date of birth must be a real date',
-        self::DAY_INCOMPLETE      => 'Date of birth must include a day',
-        self::MONTH_INCOMPLETE    => 'Date of birth must include a month',
-        self::YEAR_INCOMPLETE     => 'Date of birth must include a year',
-        self::AGE_NEGATIVE        => 'Date of birth must be in the past',
-        self::AGE_TOO_YOUNG       => 'Check your date of birth is correct - you cannot be an attorney or donor'
-            . ' if you’re under 18',
+        self::DATE_EMPTY          => 'common.field-dob.error-empty',
+        self::DATE_INVALID        => 'common.field-dob.error-invalid',
+        self::DAY_INCOMPLETE      => 'common.field-dob.error-missing-day',
+        self::MONTH_INCOMPLETE    => 'common.field-dob.error-missing-month',
+        self::YEAR_INCOMPLETE     => 'common.field-dob.error-missing-year',
+        self::AGE_NEGATIVE        => 'common.field-dob.error-in-future',
+        self::AGE_TOO_YOUNG       => 'common.field-dob.error-too-young',
     ];
 
     /**

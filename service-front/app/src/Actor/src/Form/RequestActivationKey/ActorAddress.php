@@ -80,7 +80,7 @@ class ActorAddress extends AbstractForm implements InputFilterProviderInterface
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter your address',
+                            'message' => 'request-activation-key.actor-address.field-actor-address-1.error-empty',
                         ],
                     ],
                 ],
@@ -100,7 +100,7 @@ class ActorAddress extends AbstractForm implements InputFilterProviderInterface
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter your town or city',
+                            'message' => 'request-activation-key.actor-address.field-actor-address-3.error-empty',
                         ],
                     ],
                 ],
@@ -119,7 +119,7 @@ class ActorAddress extends AbstractForm implements InputFilterProviderInterface
                         'options' => [
                             'messages' => [
                                 NotEmpty::IS_EMPTY
-                                    => 'Select whether this is the same address as your address on the paper LPA',
+                                    => 'request-activation-key.actor-address.field-actor-address-check.error-empty',
                             ],
                         ],
                     ],
