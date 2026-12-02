@@ -27,6 +27,7 @@ module "eu_west_1" {
   event_reciever_kms_key_arn                       = data.aws_kms_alias.event_receiver.target_key_arn
   extended_support_alerts_enabled                  = local.environment.extended_support_alerts_enabled
   gotenberg_tag                                    = local.gotenberg_tag
+  gotenberg_read_only_root_enabled                 = local.environment.gotenberg_read_only_root_enabled
   google_analytics_id_use                          = local.environment.google_analytics_id_use
   google_analytics_id_view                         = local.environment.google_analytics_id_view
   gov_uk_onelogin_client_id_secret_name            = local.environment.gov_uk_onelogin_client_id_secret_name
@@ -126,6 +127,7 @@ module "eu_west_2" {
   event_reciever_kms_key_arn                       = data.aws_kms_alias.event_receiver.target_key_arn
   extended_support_alerts_enabled                  = local.environment.extended_support_alerts_enabled
   gotenberg_tag                                    = local.gotenberg_tag
+  gotenberg_read_only_root_enabled                 = local.environment.gotenberg_read_only_root_enabled
   google_analytics_id_use                          = local.environment.google_analytics_id_use
   google_analytics_id_view                         = local.environment.google_analytics_id_view
   gov_uk_onelogin_client_id_secret_name            = local.environment.gov_uk_onelogin_client_id_secret_name

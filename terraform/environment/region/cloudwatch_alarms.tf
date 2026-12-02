@@ -424,10 +424,11 @@ resource "aws_cloudwatch_metric_alarm" "memory_usage_anomaly" {
 
 locals {
   ecs_services = {
-    actor  = aws_ecs_service.use.name
-    viewer = aws_ecs_service.viewer.name
-    admin  = aws_ecs_service.admin.name
-    api    = aws_ecs_service.api.name
-    pdf    = aws_ecs_service.pdf.name
+    actor     = aws_ecs_service.use.name
+    viewer    = aws_ecs_service.viewer.name
+    admin     = aws_ecs_service.admin.name
+    api       = aws_ecs_service.api.name
+    pdf       = aws_ecs_service.pdf.name
+    gotenberg = aws_ecs_service.gotenberg.name
   }
 }
