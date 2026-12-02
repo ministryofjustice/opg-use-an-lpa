@@ -77,6 +77,7 @@ variable "environments" {
       extended_support_alerts_enabled                  = bool
       google_analytics_id_use                          = string
       google_analytics_id_view                         = string
+      gotenberg_read_only_root_enabled                 = bool
       gov_uk_onelogin_client_id_secret_name            = string
       gov_uk_onelogin_identity_public_key_secret_name  = string
       gov_uk_onelogin_identity_private_key_secret_name = string

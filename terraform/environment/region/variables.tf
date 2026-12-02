@@ -324,6 +324,11 @@ variable "gotenberg_tag" {
   type        = string
 }
 
+variable "gotenberg_read_only_root_enabled" {
+  description = "Whether to make the Gotenberg container root filesystem read-only."
+  type        = bool
+}
+
 variable "cloudwatch_anomaly_detection_alarms_enabled" {
   type = bool
 }
