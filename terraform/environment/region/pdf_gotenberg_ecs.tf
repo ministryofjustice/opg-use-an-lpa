@@ -90,12 +90,19 @@ resource "aws_ecs_task_definition" "gotenberg" {
 
 locals {
   gotenberg = jsonencode({
-    cpu        = 1,
-    essential  = true,
-    image      = "${data.aws_ecr_repository.gotenberg.repository_url}@${data.aws_ecr_image.gotenberg.image_digest}",
-    name       = "gotenberg",
-    privileged = false,
-    user       = "gotenberg",
+    cpu                    = 1,
+    essential              = true,
+    image                  = "${data.aws_ecr_repository.gotenberg.repository_url}@${data.aws_ecr_image.gotenberg.image_digest}",
+    name                   = "gotenberg",
+    privileged             = false,
+    user                   = "gotenberg",
+    readonlyRootFilesystem = var.gotenberg_read_only_root_enabled,
+    linuxParameters = {
+      tmpfs = var.gotenberg_read_only_root_enabled ? [
+        { containerPath = "/tmp", size = 512 },
+        { containerPath = "/home/gotenberg", size = 64 }
+      ] : []
+    },
     portMappings = [
       {
         containerPort = 8000,
