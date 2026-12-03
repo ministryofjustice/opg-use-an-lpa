@@ -57,7 +57,7 @@ jobs:
           echo "AWS_ACCOUNT_ID=$AWS_ACCOUNT_ID" >> $GITHUB_ENV
 
       - name: configure AWS credentials for terraform
-        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ inputs.dynamodb_seeding_role }}
           aws-region: eu-west-1
@@ -86,7 +86,7 @@ jobs:
           go run -v main.go
 
       - name: configure AWS credentials for lpa-store seeding
-        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           aws-region: eu-west-1
           role-duration-seconds: 1800
@@ -102,7 +102,7 @@ jobs:
           LPA_STORE_SECRET_ARN: arn:aws:secretsmanager:eu-west-1:311462405659:secret:opg-data-lpa-store/development/jwt-key-FLSHtM #pragma: allowlist secret
 
       - name: configure AWS credentials for codes seeding
-        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           aws-region: eu-west-1
           role-duration-seconds: 1800

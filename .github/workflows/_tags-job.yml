@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: Configure AWS credentials
         if: inputs.detect_app_code_changes == 'false'
-        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           aws-region: eu-west-1
           role-to-assume: ${{ inputs.oidc_parameter_store_role }}
