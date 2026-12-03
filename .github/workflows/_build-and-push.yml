@@ -322,6 +322,7 @@ jobs:
           sarif_filepath: test-results
           sarif_filename: ${{ matrix.svc_prefix }}_${{ matrix.svc_suffix }}_snyk.sarif
           snyk_policy_path: ./${{ matrix.snyk_policy_path }}
+          snyk_image_tag: cli-1.1308.3-v0.3.2
           snyk_test_args: >
             --severity-threshold=high
 
