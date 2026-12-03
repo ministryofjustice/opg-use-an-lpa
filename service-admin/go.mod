@@ -15,7 +15,7 @@ require (
 	github.com/ministryofjustice/opg-go-common v1.166.0
 	github.com/pkg/errors v0.9.1
 	github.com/rs/zerolog v1.35.1
-	github.com/sethvargo/go-retry v0.5.0
+	github.com/sethvargo/go-retry v0.7.0
 	github.com/spf13/afero v1.15.0
 	github.com/stretchr/testify v1.12.1
 )
