@@ -37,7 +37,7 @@ jobs:
     steps:
       - name: Set safe branch name
         id: safe_branch_name
-        uses: ministryofjustice/opg-github-actions/actions/branch-name@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/branch-name@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
 
       - name: Set workspace name
         id: set_workspace_name
@@ -57,7 +57,7 @@ jobs:
 
       - name: Set terraform version
         id: set-terraform-version
-        uses: ministryofjustice/opg-github-actions/actions/terraform-version@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/terraform-version@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           terraform_directory: "./terraform/environment"
 
@@ -67,7 +67,7 @@ jobs:
           terraform_version: ${{ steps.set-terraform-version.outputs.version }}
           terraform_wrapper: false
 
-      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           deploy_key: ${{ secrets.OPG_USE_A_LPA_DEPLOY_KEY_PRIVATE_KEY }}
 
