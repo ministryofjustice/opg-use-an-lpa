@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2026-05-11T07:02:41+00:00\n"
 "PO-Revision-Date: 2026-12-04 15:03+0000\n"
-"Last-Translator: Adam Cooper <adam.cooper@publicguardian.gov.uk>\n"
+"Last-Translator: Angharad Watson <Angharad.Watson@justice.gov.uk>\n"
 "Language-Team: Welsh <https://moj.weblate.cloud/projects/opg-use-an-lpa/service-front/cy/>\n"
 "Language: cy\n"
 "MIME-Version: 1.0\n"
@@ -2547,7 +2547,6 @@ msgid "We've got your activation key request"
 msgstr "Rydym wedi derbyn eich cais am god actifadu"
 
 #: src/Actor/templates/actor/activation-key-request-received.html.twig:18
-#, fuzzy
 msgid "Once we've checked all the details, we'll post you a letter with your activation key for this LPA. We send it by post because it's more secure."
 msgstr "Ar ôl i ni wirio’r holl fanylion, byddwn yn anfon llythyr atoch gyda’ch cod actifadu ar gyfer yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> hon. Byddwn yn ei anfon drwy’r post am fod hynny’n fwy diogel."
 
@@ -4936,7 +4935,7 @@ msgctxt "html"
 msgid "dashboard.home.content-intro"
 msgstr ""
 "<p class=\"govuk-body-l\">Bydd unrhyw atwrneiaeth arhosol (LPA) y byddwch yn ei hychwanegu at eich cyfrif yn ymddangos ar y dudalen hon.</p>\n"
-"<p class=\"govuk-body-m\">Dysgwch fwy am <a href=\"https://www.gov.uk/lasting-power-attorney-duties\" class=\"govuk-link\">sut i brofi eich bod yn atwrnai ar <abbr title=\"lasting power of attorney\">LPA</abbr></a> a sut i’w defnyddio.</p>"
+"<p class=\"govuk-body-m\">Dysgwch fwy am <a href=\"https://www.gov.uk/atwrneiaeth-arhosol/profi-eich-atwrneiaeth-arhosol\" class=\"govuk-link\">sut i brofi eich bod yn atwrnai ar <abbr title=\"lasting power of attorney\">LPA</abbr> (yn agor mewn tab newydd)</a> a sut i’w defnyddio.</p>"
 
 #: src/Actor/templates/actor/lpa-dashboard.html.twig:38
 msgid "dashboard.home.reveal-service-title"
