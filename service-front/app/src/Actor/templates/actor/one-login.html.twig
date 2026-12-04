@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block html_title %}
-    {% trans %}Sign in to use your lasting power of attorney{% endtrans %} - {{ parent() }}
+    {% trans %}one-login.sign-in.title{% endtrans %} - {{ parent() }}
 {% endblock %}
 
 {% block content %}
@@ -36,46 +36,27 @@
                             </svg>
                         </div>
                         <div class="moj-alert__content">
-                            {% trans with {
-                                '%link%': 'https://www.gov.uk/power-of-attorney/make-lasting-power'
-                            } %}
-                                To make an LPA online, or to continue to make an LPA you’ve started, go to the
-                                <a href="%link%" class="govuk-link">Make a lasting power of attorney service.</a>
-                            {% endtrans %}
+                            {% trans %}
+                                one-login.sign-in.content-make-lpa
+                            {% context %}html{% notes %}Contains abbr elements for LPA and a link to the GOV.UK Make a lasting power of attorney service. Preserve the HTML and link destination when translating.{% endtrans %}
                         </div>
                     </div>
 
-                    <h1 class="govuk-heading-xl">{% trans %}Sign in to use your lasting power of attorney{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}one-login.sign-in.heading-page{% endtrans %}</h1>
 
-                    <p class="govuk-body">
-                        {% trans %}
-                            You’ll need to sign in to the Use a lasting power of attorney service using GOV.UK One Login.
-                        {% endtrans %}
-                    </p>
-                    <p class="govuk-body">
-                        {% trans %}
-                            If you’ve not used GOV.UK One Login before, you can set up your access on the next page.
-                        {% endtrans %}
-                    </p>
-                    <p class="govuk-body">
-                        {% trans %}
-                            GOV.UK One Login is the new way to sign in to government services in one place, using the same email address and password.
-                        {% endtrans %}
-                    </p>
-                    <h2 class="govuk-heading-l">{% trans %}What if I’ve used this service before?{% endtrans %}</h2>
-                    <p class="govuk-body">
-                        {% trans %}
-                            If you have a Use a lasting power of attorney account from before 13 August 2024, and you use the same email address for GOV.UK One Login, any LPAs you’ve previously added will automatically appear.
-                        {% endtrans %}
-                    </p>
+                    {% trans %}
+                        one-login.sign-in.content-intro
+                    {% context %}html{% notes %}Contains GOV.UK paragraph elements and classes. Preserve the HTML structure and classes when translating.{% endtrans %}
+
+                    <h2 class="govuk-heading-l">{% trans %}one-login.sign-in.heading-used-before{% endtrans %}</h2>
+                    {% trans %}
+                        one-login.sign-in.content-used-before
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph element and class and an abbr element for LPA. Preserve the HTML structure and class when translating.{% endtrans %}
 
                     <div class="govuk-inset-text">
-                        {% trans with {
-                            '%link%': path('terms-of-use')
-                        } %}
-                            By continuing, you are agreeing to the
-                            <a href="%link%" class="govuk-link">terms of the Use a lasting power of attorney service.</a>
-                        {% endtrans %}
+                        {% trans with {'%link%': path('terms-of-use')} %}
+                            one-login.sign-in.content-terms
+                        {% context %}html-link{% notes %}Contains a terms of use link using the %link% placeholder. Preserve the HTML and placeholder when translating.{% endtrans %}
 
                     </div>
 
@@ -84,21 +65,20 @@
                             name="sign-in-one-login"
                             type="submit"
                             class="govuk-button govuk-button--start govuk-!-margin-bottom-1" aria-label="Continue with GOV.UK One Login">
-                        {% trans %}Continue{% endtrans %}
+                        {% trans %}common.button-continue{% endtrans %}
                         <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19"
                              viewBox="0 0 33 40" aria-hidden="true" focusable="false">
                             <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" />
                         </svg>
                     </button>
-                    <p class="govuk-body-s">{% trans %}with GOV.UK One Login{% endtrans %}</p>
+                    {% trans %}
+                        one-login.sign-in.content-with-one-login
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph element and class. Preserve the HTML structure and class when translating.{% endtrans %}
                     <br>
-                    <p class="govuk-body-s">
-                        {% trans %}
-                            If you have any problems signing in to this service, you can
-                            <a href="https://home.account.gov.uk/contact-gov-uk-one-login?lng=en" class="govuk-link">contact the GOV.UK One Login team</a>
-                            to get help.
-                        {% endtrans %}
-                    </p>
+
+                    {% trans %}
+                        one-login.sign-in.content-problems-signing-in
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph element and class and a link to the GOV.UK One Login contact page. Preserve the HTML structure, class and link destination when translating; the Welsh link uses lng=cy.{% endtrans %}
 
                     {{ govuk_form_close() }}
                 </div>

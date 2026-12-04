@@ -17,13 +17,13 @@ trait LpaTypeResolver
 
         if ($caseSubtype === 'hw') {
             return $isDigital
-                ? $this->translator->translate('personal welfare')
-                : $this->translator->translate('health and welfare');
+                ? $this->translator->translate('common.value-lpa-type-personal-welfare-lowercase')
+                : $this->translator->translate('common.value-lpa-type-health-and-welfare-lowercase');
         }
 
         return $isDigital
-            ? $this->translator->translate('property and affairs')
-            : $this->translator->translate('property and finance');
+            ? $this->translator->translate('common.value-lpa-type-property-and-affairs-lowercase')
+            : $this->translator->translate('common.value-lpa-type-property-and-finance-lowercase');
     }
 
     public function resolveEventCode(string $subtype): string

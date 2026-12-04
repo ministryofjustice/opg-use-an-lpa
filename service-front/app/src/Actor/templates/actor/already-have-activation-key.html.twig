@@ -1,17 +1,17 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}We've already sent you an activation key for this LPA{% endtrans %} - {{ parent() }}{% endblock %}
+{% block html_title %}{% trans %}request-activation-key.already-have-key.title{% endtrans %} - {{ parent() }}{% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <main class="govuk-main-wrapper" id="main-content" role="main">
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
-                    <h1 class="govuk-heading-xl">{% trans %}We've already sent you an activation key for this LPA{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}request-activation-key.already-have-key.heading-page{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}</h1>
 
-                    <p class="govuk-body">{% trans %}We posted an activation key to the address we have for you on our records.{% endtrans %}</p>
-                    <p class="govuk-body">{% trans with {'%dueDate%' : lpa_date(dueDate), '%link%': path('contact-us')} %}If the activation key has not arrived by %dueDate%, <a class="govuk-link" href="%link%">contact us</a> to check we have your correct address before you ask for a new key.{% endtrans %}</p>
-                    <p class="govuk-body">{% trans %}If you've lost the letter, you can ask for a new key. This will cancel the key we sent you before.{% endtrans %}</p>
+                    {% trans with {'%dueDate%' : lpa_date(dueDate), '%link%': path('contact-us')} %}
+                        request-activation-key.already-have-key.content-key-sent
+                    {% context %}html-link{% notes %}Contains GOV.UK paragraph elements and classes, a %dueDate% placeholder for the date the key should arrive by and a contact-us link using the %link% placeholder. Preserve the HTML structure, classes and placeholders when translating.{% endtrans %}
 
                     {{ govuk_form_open(form) }}
 
@@ -19,9 +19,9 @@
                     {{ govuk_form_element(form.get('force_activation')) }}
 
 
-                    <a href="{{ path('lpa.dashboard') }}" draggable="false" class="govuk-button">{% trans %}Back to your LPAs{% endtrans %}</a>
+                    <a href="{{ path('lpa.dashboard') }}" draggable="false" class="govuk-button">{% trans %}common.button-back-to-your-lpas{% endtrans %}</a>
                     <button data-prevent-double-click="true" type="submit" class="govuk-button govuk-button--secondary">
-                        {% trans %}Continue and ask for a new key{% endtrans %}
+                        {% trans %}request-activation-key.already-have-key.button-continue-new-key{% endtrans %}
                     </button>
 
                     {{ govuk_form_close() }}

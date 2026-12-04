@@ -40,7 +40,7 @@ class OrganisationName extends AbstractForm implements InputFilterProviderInterf
                         'name'                   => NotEmpty::class,
                         'break_chain_on_failure' => true,
                         'options'                => [
-                            'message' => 'Enter your organisation name',
+                            'message' => 'view-lpa.code-found.field-organisation.error-empty',
                         ],
                     ],
                 ],

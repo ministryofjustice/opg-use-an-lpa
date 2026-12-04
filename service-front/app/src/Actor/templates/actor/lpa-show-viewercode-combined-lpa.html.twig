@@ -1,12 +1,12 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Your new access code{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}access-codes.show-combined.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
             <a href="{{ path('lpa.dashboard') }}" class="govuk-back-link"
-               id="back-link-navigation">{% trans %}Back to your LPAs{% endtrans %}</a>
+               id="back-link-navigation">{% trans %}common.button-back-to-your-lpas{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -17,7 +17,7 @@
                         {{ actor_name(lpa.donor, false) }},
                         {{ lpa_display_type_from_values(lpa.uId, lpa.caseSubtype.value) }}
                     </span>
-                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{% trans %}Your access code{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{% trans %}access-codes.show-combined.heading-page{% endtrans %}</h1>
                 </div>
 
             </div>
@@ -34,16 +34,18 @@
                                            class="js-accesscodecopy-value offscreen" aria-hidden="true" tabindex="-1">
                                 </label>
                                 <button class="js-accesscodecopy-button govuk-button govuk-button__copy">
-                                    <span class="js-accesscodecopy-default govuk-!-margin-0">{% trans %}Copy code{% endtrans %}</span>
-                                    <span class="js-accesscodecopy-success govuk-!-margin-0 hide">{% trans %}Code copied{% endtrans %}</span>
+                                    <span class="js-accesscodecopy-default govuk-!-margin-0">{% trans %}access-codes.show-combined.button-copy-code{% endtrans %}</span>
+                                    <span class="js-accesscodecopy-success govuk-!-margin-0 hide">{% trans %}access-codes.show-combined.button-code-copied{% endtrans %}</span>
                                 </button>
                             </div>
                             <h2 class="govuk-heading-l govuk-!-margin-top-0 govuk-!-margin-bottom-2">
-                                {% trans with {'%organisation%': organisation } %}Give this access code to %organisation%{% endtrans %}
+                                {% trans with {'%organisation%': organisation} %}access-codes.show-combined.heading-give-code{% notes %}Contains an %organisation% placeholder for the organisation name. Preserve the placeholder when translating.{% endtrans %}
                                 <br>
                                 <span class="lpa-access-code">{{ add_hyphen_to_viewer_code_with_spans(code) | raw }}</span>
                             </h2>
-                            <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-3">{% trans with {'%date%': lpa_date(expires)} %}This code expires in 50 days, on %date%.{% endtrans %}</p>
+                            {% trans with {'%date%': lpa_date(expires)} %}
+                                access-codes.show-combined.content-code-expiry
+                            {% context %}html{% notes %}Contains a GOV.UK paragraph and a %date% placeholder for the expiry date. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
                         </div>
                     </div>
                 </div>
@@ -52,74 +54,55 @@
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-three-quarters">
 
-                    <h2 class="govuk-body-l govuk-!-font-weight-bold">{% trans %}What to do next{% endtrans %}</h2>
+                    <h2 class="govuk-body-l govuk-!-font-weight-bold">{% trans %}access-codes.show-combined.heading-what-to-do-next{% endtrans %}</h2>
 
-                    <p class="govuk-body">
-                        {% trans with {
-                            '%organisation%': organisation,
-                            '%link_en%': 'https://www.gov.uk/view-lpa',
-                            '%link_cy%': 'https://www.gov.uk/gweld-atwrneiaeth-arhosol'
-                        } %}
-                            Give %organisation% this access code. They should go to
-                            <a href="%link_en%" class="govuk-link">www.gov.uk/view-lpa</a> to enter the access code and see a summary of the
-                            <abbr title="lasting power of attorney">LPA</abbr>. %organisation% may still ask to see the paper LPA.
-                        {% endtrans %}
-
-                    </p>
+                    {% trans with {'%organisation%': organisation} %}
+                        access-codes.show-combined.content-give-code
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph, a link to GOV.UK, an abbr element for LPA and an %organisation% placeholder for the organisation name. Preserve the HTML structure, classes, link destination and placeholder when translating.{% endtrans %}
 
                         {% if not is_donor_signature_date_too_old(lpa) %}
-                            <p class="govuk-body">
-                                {% if lpa.applicationHasRestrictions and lpa.applicationHasGuidance %}
-                                    {% trans %}
-                                        Scanned copies of the donor’s preferences and instructions will be shown in the LPA summary. You’ll need to show organisations the paper LPA if any part of these cannot be read properly.
-                                    {% endtrans %}
-                                {% elseif lpa.applicationHasGuidance %}
-                                    {% trans %}
-                                        Scanned copies of the donor’s preferences will be shown in the LPA summary. You’ll need to show organisations the paper LPA if any part of these cannot be read properly.
-                                    {% endtrans %}
-                                {% elseif lpa.applicationHasRestrictions %}
-                                    {% trans %}
-                                        Scanned copies of the donor’s instructions will be shown in the LPA summary. You’ll need to show organisations the paper LPA if any part of these cannot be read properly.
-                                    {% endtrans %}
-                                {% endif %}
-                            </p>
+                            {% if lpa.applicationHasRestrictions and lpa.applicationHasGuidance %}
+                                {% trans %}
+                                    access-codes.show-combined.content-scanned-preferences-and-instructions
+                                {% context %}html{% notes %}Contains a GOV.UK paragraph and abbr elements for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
+                            {% elseif lpa.applicationHasGuidance %}
+                                {% trans %}
+                                    access-codes.show-combined.content-scanned-preferences
+                                {% context %}html{% notes %}Contains a GOV.UK paragraph and abbr elements for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
+                            {% elseif lpa.applicationHasRestrictions %}
+                                {% trans %}
+                                    access-codes.show-combined.content-scanned-instructions
+                                {% context %}html{% notes %}Contains a GOV.UK paragraph and abbr elements for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
+                            {% endif %}
                     {% endif %}
 
                     {% if lpa.caseSubtype.value == 'pfa' %}
                         {% if actorRole == 'Attorney' %}
-                            <p class="govuk-body">
-                                {% trans with {'%organisation%': organisation, '%donorFirstName%': lpa.donor.firstname} %}
-                                    %organisation% may ask you for other information, such as %donorFirstName%'s account details, and your name and contact details. They may also ask you to confirm your identity. This is to protect %donorFirstName% and prevent fraud.
-                                {% endtrans %}
-                            </p>
+                            {% trans with {'%organisation%': organisation, '%donorFirstName%': lpa.donor.firstname} %}
+                                access-codes.show-combined.content-other-information-property-and-finance-attorney
+                            {% context %}html{% notes %}Contains a GOV.UK paragraph, an %organisation% placeholder for the organisation name and a %donorFirstName% placeholder for the donor’s first name. Preserve the HTML structure, classes and placeholders when translating.{% endtrans %}
                         {% endif %}
                         {% if actorRole == 'Donor' %}
-                            <p class="govuk-body">
-                                {% trans with {'%organisation%': organisation} %}
-                                    %organisation% may ask you for other information, such as your customer account details, your attorney's contact details and so on.
-                                {% endtrans %}
-                            </p>
+                            {% trans with {'%organisation%': organisation} %}
+                                access-codes.show-combined.content-other-information-property-and-finance-donor
+                            {% context %}html{% notes %}Contains a GOV.UK paragraph and an %organisation% placeholder for the organisation name. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
                         {% endif %}
                     {% elseif lpa.caseSubtype.value == 'hw' %}
                         {% if actorRole == 'Attorney' %}
-                            <p class="govuk-body">
-                                {% trans with {'%organisation%': organisation, '%donorFirstName%': lpa.donor.firstname} %}
-                                    %organisation% may ask you for other information, such as %donorFirstName%'s NHS number, your contact details and so on.
-                                {% endtrans %}
-                            </p>
+                            {% trans with {'%organisation%': organisation, '%donorFirstName%': lpa.donor.firstname} %}
+                                access-codes.show-combined.content-other-information-health-and-welfare-attorney
+                            {% context %}html{% notes %}Contains a GOV.UK paragraph, an %organisation% placeholder for the organisation name and a %donorFirstName% placeholder for the donor’s first name. Preserve the HTML structure, classes and placeholders when translating.{% endtrans %}
                         {% endif %}
                         {% if actorRole == 'Donor' %}
-                            <p class="govuk-body">
-                                {% trans with {'%organisation%': organisation} %}
-                                    %organisation% may ask you for other information, such as your NHS number, your attorney's contact details and so on.
-                                {% endtrans %}
-                            </p>
+                            {% trans with {'%organisation%': organisation} %}
+                                access-codes.show-combined.content-other-information-health-and-welfare-donor
+                            {% context %}html{% notes %}Contains a GOV.UK paragraph and an %organisation% placeholder for the organisation name. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
                         {% endif %}
                     {% endif %}
 
                     <a href="{{ path('lpa.create-code', {}, {'lpa': actorToken }) }}" role="button" draggable="false"
                        class="govuk-button govuk-button">
-                        {% trans %}Give another organisation access{% endtrans %}
+                        {% trans %}access-codes.show-combined.button-give-another-access{% endtrans %}
                     </a>
                 </div>
             </div>

@@ -1,86 +1,86 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Check your answers{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}request-activation-key.check-answers.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
 
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
             <a href="{{ path(back) }}" class="govuk-back-link"  id="back-link-navigation">
-                {% trans %}Back{% endtrans %}
+                {% trans %}common.back-link{% endtrans %}
             </a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
-                    <h1 class="govuk-heading-xl">{% trans %}Check your answers{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}request-activation-key.check-answers.heading-page{% endtrans %}</h1>
 
                     <dl class="govuk-summary-list govuk-summary-list">
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}LPA reference number{% endtrans %}
+                                {% trans %}request-activation-key.check-answers.label-lpa-reference-number{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ data.reference_number }}
                             </dd>
                             <dd class="govuk-summary-list__actions">
                                 <a class="govuk-link" id="change-reference-number" href="{{ path('lpa.add-by-paper') }}">
-                                    {% trans %}Change<span class="govuk-visually-hidden"> reference number</span>{% endtrans %}
+                                    {% trans %}request-activation-key.check-answers.link-change-reference-number{% context %}html{% notes %}Visible link text “Change” followed by visually hidden text, read by screen readers, describing the LPA reference number being changed. Preserve the span and its class when translating.{% endtrans %}
                                 </a>
                             </dd>
                         </div>
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Name{% endtrans %}
+                                {% trans %}request-activation-key.check-answers.label-name{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ data.first_names ~ ' ' ~  data.last_name }}
                             </dd>
                             <dd class="govuk-summary-list__actions">
                                 <a class="govuk-link" id="change-name" href="{{ path('lpa.your-name') }}">
-                                    {% trans %}Change<span class="govuk-visually-hidden"> name</span>{% endtrans %}
+                                    {% trans %}request-activation-key.check-answers.link-change-name{% context %}html{% notes %}Visible link text “Change” followed by visually hidden text, read by screen readers, describing the name being changed. Preserve the span and its class when translating.{% endtrans %}
                                 </a>
                             </dd>
                         </div>
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Date of birth{% endtrans %}
+                                {% trans %}request-activation-key.check-answers.label-dob{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ code_date(data.dob) }}
                             </dd>
                             <dd class="govuk-summary-list__actions">
                                 <a class="govuk-link" id="change-date-of-birth" href="{{ path('lpa.date-of-birth') }}">
-                                    {% trans %}Change<span class="govuk-visually-hidden"> dob</span>{% endtrans %}
+                                    {% trans %}request-activation-key.check-answers.link-change-dob{% context %}html{% notes %}Visible link text “Change” followed by visually hidden text, read by screen readers, describing the date of birth being changed. Preserve the span and its class when translating.{% endtrans %}
                                 </a>
                             </dd>
                         </div>
                         {% if data.live_in_uk == 'Yes' %}
                             <div class="govuk-summary-list__row">
                                 <dt class="govuk-summary-list__key">
-                                    {% trans %}Postcode{% endtrans %}
+                                    {% trans %}request-activation-key.check-answers.label-postcode{% endtrans %}
                                 </dt>
                                 <dd class="govuk-summary-list__value">
                                     {{ data.postcode }}
                                 </dd>
                                 <dd class="govuk-summary-list__actions">
                                     <a class="govuk-link" id="change-postcode" href="{{ path('lpa.postcode') }}">
-                                        {% trans %}Change<span class="govuk-visually-hidden"> postcode</span>{% endtrans %}
+                                        {% trans %}request-activation-key.check-answers.link-change-postcode{% context %}html{% notes %}Visible link text “Change” followed by visually hidden text, read by screen readers, describing the postcode being changed. Preserve the span and its class when translating.{% endtrans %}
                                     </a>
                                 </dd>
                             </div>
                         {% else %}
                             <div class="govuk-summary-list__row">
                                 <dt class="govuk-summary-list__key">
-                                    {% trans %}Do you live in the UK?{% endtrans %}
+                                    {% trans %}request-activation-key.check-answers.label-live-in-uk{% endtrans %}
                                 </dt>
                                 <dd class="govuk-summary-list__value">
-                                    {% trans %}No{% endtrans %}
+                                    {% trans %}request-activation-key.check-answers.value-live-in-uk-no{% endtrans %}
                                 </dd>
                                 <dd class="govuk-summary-list__actions">
                                     <a class="govuk-link" id="change-postcode" href="{{ path('lpa.postcode') }}">
-                                        {% trans %}Change<span class="govuk-visually-hidden"> postcode</span>{% endtrans %}
+                                        {% trans %}request-activation-key.check-answers.link-change-postcode{% context %}html{% notes %}Visible link text “Change” followed by visually hidden text, read by screen readers, describing the postcode being changed. Preserve the span and its class when translating.{% endtrans %}
                                     </a>
                                 </dd>
                             </div>
@@ -92,11 +92,11 @@
                         {{ govuk_form_element(form.get('__csrf')) }}
 
                         <button data-prevent-double-click="true" type="submit" class="govuk-button govuk-!-margin-right-1">
-                            {% trans %}Continue{% endtrans %}
+                            {% trans %}common.button-continue{% endtrans %}
                         </button>
 
                         <a href="{{ path("lpa.dashboard") }}" class="govuk-button govuk-button--secondary">
-                            {% trans %}Cancel{% endtrans %}
+                            {% trans %}common.button-cancel{% endtrans %}
                         </a>
 
                     {{ govuk_form_close() }}

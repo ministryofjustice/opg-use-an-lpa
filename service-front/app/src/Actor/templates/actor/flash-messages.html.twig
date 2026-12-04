@@ -1,7 +1,10 @@
 {# Interim solution until PHP extraction works. List of flash messages the actor forms might put out. #}
 
 {# Flash message on adding an LPA #}
-{% trans %}You've added %donor%'s %lpaType% LPA{% context %}flashMessage{% notes %}Add LPA{% endtrans %}
+{% trans %}add-lpa.check-lpa.flash-lpa-added{% context %}flashMessage{% notes %}Add LPA. Plain text. Preserve the %donor% (donor’s full name) and %lpaType% (lowercase LPA type, for example “property and finance”) placeholders.{% endtrans %}
 
 {# Flash message on cancelling a viewer code #}
-{% trans %}You cancelled the access code for %organisation%: %code%{% context %}flashMessage{% notes %}Cancelling viewer code{% endtrans %}
+{% trans %}access-codes.cancel.flash-code-cancelled{% context %}flashMessage{% notes %}Cancelling viewer code. Plain text. Preserve the %organisation% (organisation name the code was given to) and %code% (the access code) placeholders.{% endtrans %}
+
+{# Flash message on removing an LPA #}
+{% trans %}remove-lpa.confirm.flash-lpa-removed{% context %}flashMessage{% notes %}Remove LPA. Plain text. Preserve the %donor% (donor’s full name) and %lpaType% (lowercase LPA type, for example “property and finance”) placeholders.{% endtrans %}

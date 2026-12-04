@@ -22,21 +22,21 @@ class RequestPostcode extends AbstractForm implements InputFilterProviderInterfa
 
         $this->add(
             [
-               'name' => 'postcode',
-               'type' => 'Text',
+                'name' => 'postcode',
+                'type' => 'Text',
             ]
         );
 
         $this->add(
             [
-               'name'    => 'live_in_uk',
-               'type'    => 'Radio',
-               'options' => [
-                   'value_options' => [
-                       'Yes' => 'Yes',
-                       'No'  => 'No',
-                   ],
-               ],
+                'name'    => 'live_in_uk',
+                'type'    => 'Radio',
+                'options' => [
+                    'value_options' => [
+                        'Yes' => 'Yes',
+                        'No'  => 'No',
+                    ],
+                ],
             ]
         );
     }
@@ -50,7 +50,7 @@ class RequestPostcode extends AbstractForm implements InputFilterProviderInterfa
         $emptyValidator = [
             'name'    => NotEmpty::class,
             'options' => [
-                'message' => 'Enter your postcode',
+                'message' => 'request-activation-key.postcode.field-postcode.error-empty',
             ],
         ];
         return [
@@ -62,7 +62,7 @@ class RequestPostcode extends AbstractForm implements InputFilterProviderInterfa
                         'break_chain_on_failure' => true,
                         'options'                => [
                             'messages' => [
-                                NotEmpty::IS_EMPTY => 'Select if you live in the UK or do not live in the UK',
+                                NotEmpty::IS_EMPTY => 'request-activation-key.postcode.field-live-in-uk.error-empty',
                             ],
                         ],
                     ],
@@ -77,7 +77,7 @@ class RequestPostcode extends AbstractForm implements InputFilterProviderInterfa
                     [
                         'name'    => NotEmptyConditional::class,
                         'options' => [
-                            'message'         => 'Enter your postcode',
+                            'message'         => 'request-activation-key.postcode.field-postcode.error-empty',
                             'dependant'       => 'live_in_uk',
                             'dependant_value' => 'No',
                         ],

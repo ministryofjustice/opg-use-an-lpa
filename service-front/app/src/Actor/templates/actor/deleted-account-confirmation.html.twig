@@ -1,6 +1,6 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}We've deleted your account{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}delete-account.confirmation.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
@@ -10,12 +10,14 @@
 
                 <div class="govuk-grid-column-two-thirds">
 
-                    <h1 class="govuk-heading-xl">{% trans %}We've deleted your account{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}delete-account.confirmation.heading-page{% endtrans %}</h1>
 
-                    <p class="govuk-body">{% trans with {'%link%': path('home')} %}To use a lasting power of attorney online in future, you’ll need to create a new account.{% endtrans %}</p>
+                    {% trans %}
+                        delete-account.confirmation.content-details
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph element and class. Preserve the HTML structure and class when translating.{% endtrans %}
 
                     <a href="https://www.gov.uk/" draggable="false" class="govuk-button govuk-!-margin-top-4">
-                        {% trans %}Back to GOV.UK{% endtrans %}
+                        {% trans %}delete-account.confirmation.button-back-to-govuk{% endtrans %}
                     </a>
                 </div>
             </div>

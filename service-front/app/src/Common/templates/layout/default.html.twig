@@ -2,7 +2,7 @@
 <html lang="{{ currentLocale }}" class="govuk-template">
 <head>
     <meta charset="utf-8" />
-    <title>{% block html_title %}{% trans %}GOV.UK{% endtrans %}{% endblock %}</title>
+    <title>{% block html_title %}{% trans %}layout.default.title{% endtrans %}{% endblock %}</title>
     <link rel="preload" href="{{ asset('stylesheets/main.css') }}" as="style" />
     <link rel="preload" href="{{ asset('index.js') }}" as="script" crossorigin />
     <link rel="preconnect" href="//www.google-analytics.com" />
@@ -41,7 +41,7 @@
 
 <body class="govuk-template__body ">
 
-<a href="#main-content" class="govuk-skip-link">{% trans %}Skip to main content{% endtrans %}</a>
+<a href="#main-content" class="govuk-skip-link">{% trans %}layout.default.link-skip-to-main-content{% endtrans %}</a>
 {% if application == 'actor' %}
     {{ include('@actor/partials/use-session-dialog.html.twig') }}
 {% endif %}

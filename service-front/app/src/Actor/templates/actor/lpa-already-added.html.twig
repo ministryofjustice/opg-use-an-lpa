@@ -1,11 +1,11 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}You've already added this LPA to your account{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}add-lpa.already-added.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a href="{{ path('lpa.add') }}" class="govuk-back-link" id="back-link-navigation">{% trans %}Back{% endtrans %}</a>
+            <a href="{{ path('lpa.add') }}" class="govuk-back-link" id="back-link-navigation">{% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -13,12 +13,12 @@
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
 
-                    <h1 class="govuk-heading-xl">{% trans %}You've already added this <abbr title="lasting power of attorney">LPA</abbr> to your account{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}add-lpa.already-added.heading-page{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}</h1>
 
                     <dl class="govuk-summary-list govuk-summary-list">
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Donor name{% endtrans %}
+                                {% trans %}common.label-donor-name{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ actor_name(donor) }}
@@ -26,19 +26,17 @@
                         </div>
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Type of LPA{% endtrans %}
+                                {% trans %}common.label-lpa-type{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
-                                {{ lpa_display_type_from_values(lpaUid, lpaType)|trans }}
+                                {{ lpa_display_type_from_values(lpaUid, lpaType) }}
                             </dd>
                         </div>
                     </dl>
 
-                    <p class="govuk-body">
-                        {% trans with {'%view-lpa%': path('lpa.view', {}, {'lpa': actorToken }), '%add-lpa%': path('lpa.add')} %}
-                            You can <a href="%view-lpa%" class="govuk-link">see this LPA</a> now or <a href="%add-lpa%" class="govuk-link">add another LPA</a> to your account.
-                        {% endtrans %}
-                    </p>
+                    {% trans with {'%view-lpa%': path('lpa.view', {}, {'lpa': actorToken }), '%add-lpa%': path('lpa.add')} %}
+                        add-lpa.already-added.content-next-steps
+                    {% context %}html-link{% notes %}Contains a GOV.UK paragraph element and class, abbr elements for LPA, a link to view this LPA using the %view-lpa% placeholder and a link to add another LPA using the %add-lpa% placeholder. Preserve the HTML structure, classes and placeholders when translating.{% endtrans %}
                 </div>
             </div>
         </main>

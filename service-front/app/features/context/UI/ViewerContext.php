@@ -136,7 +136,7 @@ class ViewerContext implements Context
     public function iAmTakenToTheSessionExpiredPage(): void
     {
         $this->ui->assertPageAddress('/session-expired');
-        $this->ui->assertPageContainsText("You'll have to start again");
+        $this->assertPageContainsTranslatedText('session.expired-view.heading-page');
     }
 
     #[Then('/^I am taken to the viewer cookies page$/')]

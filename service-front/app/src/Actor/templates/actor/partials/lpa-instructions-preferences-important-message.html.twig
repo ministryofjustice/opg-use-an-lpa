@@ -2,63 +2,63 @@
     {% if lpa.restrictionsAndConditions is not empty or lpa.restrictionsAndConditionsImages is not empty %}
             <p class="govuk-body govuk-!-margin-bottom-1">
                 {% trans %}
-                    This LPA has restrictions and conditions.<br>
-                {% endtrans %}
+                    dashboard.instructions-preferences-message.content-restrictions-and-conditions
+                {% context %}html{% notes %}Contains an abbr element for LPA and a line break. Preserve the HTML when translating.{% endtrans %}
             </p>
     {% endif %}
 {% else %}
     {% if not is_donor_signature_date_too_old(lpa) and actorActive and lpa.applicationHasRestrictions and not lpa.applicationHasGuidance %}
         <p class="govuk-body govuk-!-margin-bottom-1">
                 {% trans %}
-                    This LPA has instructions.<br>
-                {% endtrans %}
+                    dashboard.instructions-preferences-message.content-instructions
+                {% context %}html{% notes %}Contains an abbr element for LPA and a line break. Preserve the HTML when translating.{% endtrans %}
             {% if is_sirius_lpa(lpa.Uid) %}
                 <a class="govuk-link" href="{{ path('lpa.instructions-preferences') }}"
                    data-gaEventType="onClick"
                    data-gaAction="Clicked Link"
                    data-gaCategory="Read More"
                    data-gaLabel="Read More - instructions and preferences"
-                > {% trans %}Read more{% endtrans %}</a>
+                > {% trans %}dashboard.instructions-preferences-message.link-read-more{% endtrans %}</a>
             {% endif %}
         </p>
     {% endif %}
     {% if not is_donor_signature_date_too_old(lpa) and actorActive and lpa.applicationHasGuidance and not lpa.applicationHasRestrictions %}
         <p class="govuk-body govuk-!-margin-bottom-1">
             {% trans %}
-                This LPA has preferences.<br>
-            {% endtrans %}
+                dashboard.instructions-preferences-message.content-preferences
+            {% context %}html{% notes %}Contains an abbr element for LPA and a line break. Preserve the HTML when translating.{% endtrans %}
             <a class="govuk-link" href="{{ path('lpa.instructions-preferences') }}"
                data-gaEventType="onClick"
                data-gaAction="Clicked Link"
                data-gaCategory="Read More"
                data-gaLabel="Read More - instructions and preferences"
-            > {% trans %}Read more{% endtrans %}</a>
+            > {% trans %}dashboard.instructions-preferences-message.link-read-more{% endtrans %}</a>
         </p>
     {% endif %}
     {% if not is_donor_signature_date_too_old(lpa) and actorActive and lpa.applicationHasRestrictions and lpa.applicationHasGuidance %}
         <p class="govuk-body govuk-!-margin-bottom-1">
             {% trans %}
-                This LPA has preferences and instructions.<br>
-            {% endtrans %}
+                dashboard.instructions-preferences-message.content-preferences-and-instructions
+            {% context %}html{% notes %}Contains an abbr element for LPA and a line break. Preserve the HTML when translating.{% endtrans %}
             <a class="govuk-link" href="{{ path('lpa.instructions-preferences') }}"
                data-gaEventType="onClick"
                data-gaAction="Clicked Link"
                data-gaCategory="Read More"
                data-gaLabel="Read More - instructions and preferences"
-            > {% trans %}Read more{% endtrans %}</a>
+            > {% trans %}dashboard.instructions-preferences-message.link-read-more{% endtrans %}</a>
         </p>
     {% endif %}
     {% if actorActive and is_donor_signature_date_too_old(lpa) and (lpa.applicationHasRestrictions or lpa.applicationHasGuidance) %}
         <p class="govuk-body govuk-!-margin-bottom-1">
             {% trans %}
-                This LPA has preferences and/or instructions.<br>
-            {% endtrans %}
+                dashboard.instructions-preferences-message.content-preferences-and-or-instructions
+            {% context %}html{% notes %}Contains an abbr element for LPA and a line break. Preserve the HTML when translating.{% endtrans %}
             <a class="govuk-link" href="{{ path('lpa.instructions-preferences') }}"
                data-gaEventType="onClick"
                data-gaAction="Clicked Link"
                data-gaCategory="Read More"
                data-gaLabel="Read More - instructions and preferences"
-            > {% trans %}Read more{% endtrans %}</a>
+            > {% trans %}dashboard.instructions-preferences-message.link-read-more{% endtrans %}</a>
         </p>
     {% endif %}
 {% endif %}

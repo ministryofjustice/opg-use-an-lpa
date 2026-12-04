@@ -1,6 +1,6 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Cancel LPA access code{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}access-codes.confirm-cancel.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
 
@@ -9,10 +9,11 @@
 
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
-                    <h1 class="govuk-heading-xl">{% trans %}Are you sure you want to cancel this code?{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}access-codes.confirm-cancel.heading-page{% endtrans %}</h1>
 
-                    <p class="govuk-body">{% trans %}You're about to cancel the access code for{% endtrans %} {{ form.get('organisation').getValue() }}</p><br>
-                    <p class="govuk-body">{% trans %}Doing this will stop the organisation from accessing the <abbr title="lasting power of attorney">LPA</abbr> summary. You can give access again by creating a new code.{% endtrans %}</p>
+                    {% trans with {'%organisation%': form.get('organisation').getValue()|e} %}
+                        access-codes.confirm-cancel.content-intro
+                    {% context %}html{% notes %}Contains GOV.UK paragraphs separated by a line break, an abbr element for LPA and an %organisation% placeholder for the organisation name. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
 
                     {{ govuk_form_open(form) }}
 
@@ -22,9 +23,9 @@
                     {{ govuk_form_element(form.get('organisation')) }}
 
                     <a href="{{ path('lpa.access-codes', {}, {'lpa': form.get('lpa_token').getValue() }) }}" role="button" draggable="false" class="govuk-button govuk-button govuk-button--secondary govuk-!-margin-right-1">
-                        {% trans %}No, return to access codes{% endtrans %}
+                        {% trans %}access-codes.confirm-cancel.button-return-to-access-codes{% endtrans %}
                     </a>
-                    <button data-prevent-double-click="true" type="submit" class="govuk-button govuk-button--warning">{% trans %}Yes, cancel code{% endtrans %}</button>
+                    <button data-prevent-double-click="true" type="submit" class="govuk-button govuk-button--warning">{% trans %}access-codes.confirm-cancel.button-cancel-code{% endtrans %}</button>
 
                     {{ govuk_form_close() }}
 

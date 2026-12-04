@@ -1,7 +1,7 @@
 {% macro img(url) %}
     <div class="opg-lpa__document-extract">
         <img class="opg-ip__image" src="{{ url }}"
-             alt="{% trans %}A scanned copy of the donor’s preferences and/or instructions - the text cannot be digitised at present{% endtrans %}">
+             alt="{% trans %}lpa-summary.iap.alt-scanned-preferences-instructions{% endtrans %}">
     </div>
 {% endmacro %}
 
@@ -17,7 +17,7 @@
     <div class="govuk-warning-text">
         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
         <strong class="govuk-warning-text__text">
-            <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
+            <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
             {{ text|raw }}
         </strong>
     </div>
@@ -27,7 +27,7 @@
     <div class="govuk-warning-text iap-wait">
         <strong class="govuk-warning-text__text">
             <div class="iap-loader"></div>
-            <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
+            <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
             {{ text|raw }}
         </strong>
     </div>
@@ -36,7 +36,7 @@
 {% macro unknown_section() %}
     <dl class="govuk-summary-list govuk-summary-list--no-border">
         <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">{% trans %}Additional Information{% endtrans %}</dt>
+            <dt class="govuk-summary-list__key">{% trans %}lpa-summary.iap.label-additional-information{% endtrans %}</dt>
             <dd class="govuk-summary-list__value"></dd>
         </div>
     </dl>
@@ -44,58 +44,52 @@
 
 {% macro preferences_error() %}
     {% if application is same as('actor') %}
-        {{ _self.images_error(
-            'We are unable to show the words entered in this part of this <abbr title="lasting power of attorney">LPA</abbr>.
-            You’ll need to show the paper <abbr title="lasting power of attorney">LPA</abbr>
-            to anyone who needs to see them.' | trans
-        ) }}
+        {% set message %}
+            {% trans %}
+                lpa-summary.iap.warning-words-not-shown
+            {% context %}html{% notes %}Contains abbr elements for LPA. Preserve the HTML when translating.{% endtrans %}
+        {% endset %}
+        {{ _self.images_error(message) }}
     {% elseif application is same as('viewer') %}
-        {{ _self.images_error(
-            'We cannot show the preferences for this LPA. Until we can fix this problem, if you need to see these you’ll need to ask the person who gave you the access code to show you the paper LPA.'| trans
-        ) }}
+        {% set message %}
+            {% trans %}
+                lpa-summary.iap.warning-preferences-not-shown
+            {% context %}html{% notes %}Contains abbr elements for LPA. Preserve the HTML when translating.{% endtrans %}
+        {% endset %}
+        {{ _self.images_error(message) }}
     {% endif %}
 {% endmacro %}
 
 {% macro preferences_dynamic_wait() %}
-    {{ _self.images_wait(
-        'A scanned image of the donor’s preferences will appear here soon.
-        The first time may take up to 10 minutes.
-        You do not need to stay on the page or refresh it whilst you wait.' | trans
-    ) }}
+    {{ _self.images_wait('lpa-summary.iap.warning-preferences-loading-dynamic' | trans) }}
 {% endmacro %}
 
 {% macro preferences_static_wait() %}
-    {{ _self.images_wait(
-        'A scanned image of the donor’s preferences will appear here soon. The first time may
-        take up to 10 minutes. Please refresh this page.' | trans
-    ) }}
+    {{ _self.images_wait('lpa-summary.iap.warning-preferences-loading-static' | trans) }}
 {% endmacro %}
 
 {% macro instructions_error() %}
     {% if application is same as('actor') %}
-        {{ _self.images_error(
-            'We are unable to show the words entered in this part of this <abbr title="lasting power of attorney">LPA</abbr>.
-            You’ll need to show the paper <abbr title="lasting power of attorney">LPA</abbr>
-            to anyone who needs to see them.' | trans
-        ) }}
+        {% set message %}
+            {% trans %}
+                lpa-summary.iap.warning-words-not-shown
+            {% context %}html{% notes %}Contains abbr elements for LPA. Preserve the HTML when translating.{% endtrans %}
+        {% endset %}
+        {{ _self.images_error(message) }}
     {% elseif application is same as('viewer') %}
-        {{ _self.images_error(
-            'We cannot show the instructions for this LPA. Until we can fix this problem, if you need to see these you"ll need to ask the person who gave you the access code to show you the paper LPA.'| trans
-        ) }}
+        {% set message %}
+            {% trans %}
+                lpa-summary.iap.warning-instructions-not-shown
+            {% context %}html{% notes %}Contains abbr elements for LPA. Preserve the HTML when translating.{% endtrans %}
+        {% endset %}
+        {{ _self.images_error(message) }}
     {% endif %}
 {% endmacro %}
 
 {% macro instructions_static_wait() %}
-    {{ _self.images_wait(
-        'A scanned image of the donor’s instructions will appear here soon. The first time may
-        take up to 10 minutes. Please refresh this page.' | trans
-    ) }}
+    {{ _self.images_wait('lpa-summary.iap.warning-instructions-loading-static' | trans) }}
 {% endmacro %}
 
 {% macro instructions_dynamic_wait() %}
-    {{ _self.images_wait(
-        'A scanned image of the donor’s instructions will appear here soon.
-        The first time may take up to 10 minutes.
-        You do not need to stay on the page or refresh it whilst you wait.' | trans
-    ) }}
+    {{ _self.images_wait('lpa-summary.iap.warning-instructions-loading-dynamic' | trans) }}
 {% endmacro %}

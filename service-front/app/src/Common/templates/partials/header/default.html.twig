@@ -17,7 +17,7 @@
         </div>
         <div class="govuk-header__content">
             <a href="{{ path('home') }}" class="govuk-header__homepage-link">
-                {{ serviceName | trans }}
+                {{ serviceName }}
             </a>
         </div>
     </div>
@@ -28,17 +28,17 @@
         {% if application == "actor" and user() %}
             <nav class="signin js-signed-in" role="navigation" aria-labelledby="account-bar-navigation">
                 <p class="govuk-body-s">
-                    {% trans %}Last signed in:{% endtrans %}
+                    {% trans %}layout.header.label-last-signed-in{% endtrans %}
                     {{ user().getDetail('LastLogin') is empty
-                    ? "Never" | trans
+                    ? "layout.header.value-never-signed-in" | trans
                     : lpa_date(user().getDetail('LastLogin'))
                     }}
                 </p>
                 <div class="govuk-body-s" id="account-bar-navigation">
                     <ul>
-                        <li><a href="{{ path('settings') }}" class="govuk-link">{% trans %}Settings{% endtrans %}</a></li>
-                        <li><a href="{{ path('lpa.dashboard') }}" class="govuk-link">{% trans %}Your LPAs{% endtrans %}</a></li>
-                        <li><a href="{{ path('logout') }}" class="govuk-link">{% trans %}Sign out{% endtrans %}</a></li>
+                        <li><a href="{{ path('settings') }}" class="govuk-link">{% trans %}layout.header.link-settings{% endtrans %}</a></li>
+                        <li><a href="{{ path('lpa.dashboard') }}" class="govuk-link">{% trans %}layout.header.link-your-lpas{% context %}html{% notes %}Contains an abbr element for LPAs. Preserve the HTML when translating.{% endtrans %}</a></li>
+                        <li><a href="{{ path('logout') }}" class="govuk-link">{% trans %}common.link-sign-out{% endtrans %}</a></li>
                     </ul>
                 </div>
             </nav>

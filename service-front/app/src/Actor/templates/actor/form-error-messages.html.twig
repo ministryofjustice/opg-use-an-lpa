@@ -1,52 +1,74 @@
 {# List of the error messages the actor forms might put out. #}
 
-{# actor __csrf token #}
-{% trans %}As you have not used this service for over 20 minutes, the page has timed out{% context %}error{% notes %}Global{% endtrans %}
+{# Common - CSRF token, date of birth and LPA reference number validators #}
+{% trans %}common.error-csrf-timeout{% context %}error{% notes %}Global{% endtrans %}
+{% trans %}common.field-dob.error-empty{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-invalid{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-missing-day{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-missing-month{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-missing-year{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-in-future{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-too-young{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-reference-number.error-invalid{% context %}error{% notes %}LPA reference number. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
 
-{# Add lpa #}
-{% trans %}Enter your activation key{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Enter an activation key in the correct format{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}The activation key you entered is too long. Check that you only entered the 12 letters and numbers that follow the C-{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}The activation key you entered is too long{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}The activation key you entered is too short{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Enter the LPA reference number{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}The LPA reference number you entered is too short{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}The LPA reference number you entered is too long{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Enter the LPA reference number in the correct format{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Enter your date of birth{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Date of birth must be a real date{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Date of birth must include a day{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Date of birth must include a month{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Date of birth must include a year{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Date of birth must be in the past{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Check your date of birth is correct - you cannot be an attorney or donor if you’re under 18{% context %}error{% notes %}Add LPA{% endtrans %}
-{% trans %}Select if you have an activation key to add an LPA{% context %}error{% notes %}Triage page{% endtrans %}
-{% trans %}The LPA reference number provided is not correct{% context %}error{% notes %}Add LPA{% endtrans %}
+{# Add LPA - triage #}
+{% trans %}add-lpa.triage.field-activation-key-triage.error-empty{% context %}error{% notes %}Add LPA triage page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
 
-{# Add older lpa #}
-{% trans %}Enter the LPA reference number{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}The LPA reference number you entered is too long{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}The LPA reference number you entered is too short{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter the 12 numbers of the LPA reference number. Do not include letters or other characters{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter your first names{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter your first name{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter your last name{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter your postcode{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Select if you live in the UK or do not live in the UK{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter your address{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter your town or city{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Select whether you are the donor or an attorney on the LPA{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Either enter your phone number or check the box to say you cannot take calls{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter the donor's first names{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter the donor's last name{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter the donor's date of birth{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter your address on the paper LPA{% context %}error{% notes %}Additional information{% endtrans %}
-{% trans %}Enter the attorney's first names{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter the attorney's last name{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Enter the attorney's date of birth{% context %}error{% notes %}Add Older LPA{% endtrans %}
-{% trans %}Select whether this is the same address as your address on the paper LPA{% context %}error{% notes %}Add Older LPA{% endtrans %}
+{# Add LPA - activation key #}
+{% trans %}add-lpa.activation-key.field-activation-key.error-empty{% context %}error{% notes %}Add LPA - activation key page{% endtrans %}
+{% trans %}add-lpa.activation-key.field-activation-key.error-too-long-with-prefix{% context %}error{% notes %}Add LPA - activation key page. Shown when the key entered includes the C- prefix.{% endtrans %}
+{% trans %}add-lpa.activation-key.field-activation-key.error-too-long{% context %}error{% notes %}Add LPA - activation key page{% endtrans %}
+{% trans %}add-lpa.activation-key.field-activation-key.error-too-short{% context %}error{% notes %}Add LPA - activation key page{% endtrans %}
+{% trans %}add-lpa.activation-key.field-activation-key.error-invalid-format{% context %}error{% notes %}Add LPA - activation key page{% endtrans %}
 
-{# Create viewer code #}
-{% trans %}Enter an organisation name{% context %}error{% notes %}Create viewer code{% endtrans %}
+{# Add LPA - LPA reference number #}
+{% trans %}add-lpa.lpa-reference-number.field-reference-number.error-empty{% context %}error{% notes %}Add LPA - LPA reference number page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}add-lpa.lpa-reference-number.field-reference-number.error-too-long{% context %}error{% notes %}Add LPA - LPA reference number page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}add-lpa.lpa-reference-number.field-reference-number.error-too-short{% context %}error{% notes %}Add LPA - LPA reference number page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}add-lpa.lpa-reference-number.field-reference-number.error-invalid-format{% context %}error{% notes %}Add LPA - LPA reference number page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+
+{# Request activation key - LPA reference number #}
+{% trans %}request-activation-key.reference-number.field-lpa-reference-number.error-empty{% context %}error{% notes %}Request activation key - LPA reference number page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}request-activation-key.reference-number.field-lpa-reference-number.error-not-digits{% context %}error{% notes %}Request activation key - LPA reference number page. Shown when the reference number contains letters or other characters. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}request-activation-key.reference-number.field-lpa-reference-number.error-too-long{% context %}error{% notes %}Request activation key - LPA reference number page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}request-activation-key.reference-number.field-lpa-reference-number.error-too-short{% context %}error{% notes %}Request activation key - LPA reference number page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}request-activation-key.reference-number.field-lpa-reference-number.error-invalid-format{% context %}error{% notes %}Request activation key - LPA reference number page (paper verification). Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+
+{# Request activation key - your name #}
+{% trans %}request-activation-key.your-name.field-first-names.error-empty{% context %}error{% notes %}Request activation key - your name page{% endtrans %}
+{% trans %}request-activation-key.your-name.field-first-names.error-empty-single{% context %}error{% notes %}Request activation key - your name page, when a single first name is asked for{% endtrans %}
+{% trans %}request-activation-key.your-name.field-last-name.error-empty{% context %}error{% notes %}Request activation key - your name page{% endtrans %}
+
+{# Request activation key - postcode #}
+{% trans %}request-activation-key.postcode.field-live-in-uk.error-empty{% context %}error{% notes %}Request activation key - postcode page{% endtrans %}
+{% trans %}request-activation-key.postcode.field-postcode.error-empty{% context %}error{% notes %}Request activation key - postcode page{% endtrans %}
+
+{# Request activation key - actor address #}
+{% trans %}request-activation-key.actor-address.field-actor-address-1.error-empty{% context %}error{% notes %}Request activation key - your address page (UK address){% endtrans %}
+{% trans %}request-activation-key.actor-address.field-actor-address-3.error-empty{% context %}error{% notes %}Request activation key - your address page (UK address, town or city){% endtrans %}
+{% trans %}request-activation-key.actor-address.field-actor-abroad-address.error-empty{% context %}error{% notes %}Request activation key - your address page (address outside the UK){% endtrans %}
+{% trans %}request-activation-key.actor-address.field-actor-address-check.error-empty{% context %}error{% notes %}Request activation key - your address page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+
+{# Request activation key - address on paper LPA #}
+{% trans %}request-activation-key.address-on-paper.field-address-on-paper.error-empty{% context %}error{% notes %}Request activation key - address on paper LPA page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+
+{# Request activation key - actor role #}
+{% trans %}request-activation-key.actor-role.field-actor-role.error-empty{% context %}error{% notes %}Request activation key - donor or attorney page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+
+{# Request activation key - donor details #}
+{% trans %}request-activation-key.donor-details.field-donor-first-names.error-empty{% context %}error{% notes %}Request activation key - donor details page{% endtrans %}
+{% trans %}request-activation-key.donor-details.field-donor-last-name.error-empty{% context %}error{% notes %}Request activation key - donor details page{% endtrans %}
+{% trans %}request-activation-key.donor-details.field-donor-dob.error-empty{% context %}error{% notes %}Request activation key - donor details page{% endtrans %}
+
+{# Request activation key - attorney details #}
+{% trans %}request-activation-key.attorney-details.field-attorney-first-names.error-empty{% context %}error{% notes %}Request activation key - attorney details page{% endtrans %}
+{% trans %}request-activation-key.attorney-details.field-attorney-last-name.error-empty{% context %}error{% notes %}Request activation key - attorney details page{% endtrans %}
+{% trans %}request-activation-key.attorney-details.field-attorney-dob.error-empty{% context %}error{% notes %}Request activation key - attorney details page{% endtrans %}
+
+{# Request activation key - contact details #}
+{% trans %}request-activation-key.contact-details.field-telephone-option.error-empty{% context %}error{% notes %}Request activation key - contact details page{% endtrans %}
+
+{# Create access code #}
+{% trans %}access-codes.create.field-organisation-name.error-empty{% context %}error{% notes %}Create access code page{% endtrans %}
 
 {# Cookies (messages already listed in file) #}

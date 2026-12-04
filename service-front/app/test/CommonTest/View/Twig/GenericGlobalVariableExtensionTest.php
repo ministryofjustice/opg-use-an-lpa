@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace CommonTest\View\Twig;
 
-use PHPUnit\Framework\Attributes\Test;
 use Acpr\I18n\TranslatorInterface;
 use Common\View\Twig\GenericGlobalVariableExtension;
-use PHPUnit\Framework\TestCase;
 use Locale;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 class GenericGlobalVariableExtensionTest extends TestCase
 {
@@ -29,7 +29,7 @@ class GenericGlobalVariableExtensionTest extends TestCase
 
         $expectedConfig = [
             'application'   => 'actor',
-            'serviceName'   => 'Use a lasting power of attorney',
+            'serviceName'   => 'common.service-name-use',
             'currentLocale' => 'cy-gb',
         ];
 
@@ -50,7 +50,7 @@ class GenericGlobalVariableExtensionTest extends TestCase
         $extension     = new GenericGlobalVariableExtension($application, $translatorInterface);
         $genericConfig = $extension->getGlobals();
 
-        $this->assertEquals('View a lasting power of attorney', $genericConfig['serviceName']);
+        $this->assertEquals('common.service-name-view', $genericConfig['serviceName']);
     }
 
     protected function tearDown(): void

@@ -1,22 +1,26 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}LPA summary{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}dashboard.lpa-summary.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
 
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
             <a href="{{ path('lpa.dashboard') }}" class="govuk-back-link" id="back-link-navigation">
-                {% trans %}Back to your <abbr title="lasting power of attorney">LPAs</abbr>{% endtrans %}
+                {% trans %}
+                    dashboard.lpa-summary.link-back-to-your-lpas
+                {% context %}html{% notes %}Contains an abbr element for LPAs. Preserve the HTML when translating.{% endtrans %}
             </a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
             <div class="govuk-grid-row govuk-!-margin-top-0 govuk-!-padding-bottom-0">
                 <div class="govuk-grid-column-two-thirds">
-                    <span class="govuk-caption-xl govuk-!-margin-bottom-3 govuk-!-margin-top-0">{{ actor_name(lpa.donor, false) }}, {{ lpa.caseSubtype == 'pfa' ? 'Property and finance' | trans : 'Health and welfare' | trans }}</span>
+                    <span class="govuk-caption-xl govuk-!-margin-bottom-3 govuk-!-margin-top-0">{{ actor_name(lpa.donor, false) }}, {{ lpa.caseSubtype == 'pfa' ? 'common.value-lpa-type-property-and-finance' | trans : 'common.value-lpa-type-health-and-welfare' | trans }}</span>
                     <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">
-                        {% trans %}<abbr title="lasting power of attorney">LPA</abbr> summary{% endtrans %}
+                        {% trans %}
+                            dashboard.lpa-summary.heading-page
+                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                     </h1>
                 </div>
             </div>
@@ -27,8 +31,9 @@
                 <div class="govuk-grid-row lpa-cancelled-border">
                     <div class="govuk-grid-column-full column-full-alt-1">
                         <h2 class="govuk-heading-m heading-m-alt-1">
-                            {% trans %}This <abbr
-                                    title="lasting power of attorney">LPA</abbr> has been cancelled{% endtrans %}
+                            {% trans %}
+                                dashboard.lpa-summary.heading-cancelled
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                         </h2>
                     </div>
                 </div>
@@ -37,13 +42,15 @@
                     <div class="govuk-grid-column-full column-full-alt-1">
                         {% if lpa.caseSubtype == "pfa" and lpa.attorneyActDecisions|lower == 'when registered' %}
                             <h2 class="govuk-heading-m heading-m-alt-1">
-                                {% trans %}This <abbr
-                                        title="lasting power of attorney">LPA</abbr> is registered and can be used now{% endtrans %}
+                                {% trans %}
+                                    dashboard.lpa-summary.heading-registered-can-be-used-now
+                                {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </h2>
                         {% else %}
                             <h2 class="govuk-heading-m heading-m-alt-1">
-                                {% trans %}This <abbr
-                                        title="lasting power of attorney">LPA</abbr> is registered{% endtrans %}
+                                {% trans %}
+                                    dashboard.lpa-summary.heading-registered
+                                {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </h2>
                         {% endif %}
 
@@ -51,24 +58,28 @@
                             {% if lpa.caseSubtype == "pfa" %}
                                 {% if lpa.attorneyActDecisions|lower == 'when registered' %}
                                     {% if actor.type == 'donor' %}
-                                        {% trans %}While you have mental capacity, your attorneys must get your permission to use this
-                                            <abbr title="lasting power of attorney">LPA</abbr>.{% endtrans %}
+                                        {% trans %}
+                                            dashboard.lpa-summary.content-when-has-capacity-donor
+                                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                                     {% else %}
-                                        {% trans %}While the donor has mental capacity, you must get their permission to use this
-                                            <abbr title="lasting power of attorney">LPA</abbr>.{% endtrans %}
+                                        {% trans %}
+                                            dashboard.lpa-summary.content-when-has-capacity-attorney
+                                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                                     {% endif %}
                                 {% elseif lpa.attorneyActDecisions|lower == 'loss of capacity' %}
-                                    {% trans %}This <abbr
-                                            title="lasting power of attorney">LPA</abbr> can only be used when the donor has lost capacity.{% endtrans %}
+                                    {% trans %}
+                                        dashboard.lpa-summary.content-when-lost-capacity
+                                    {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                                 {% elseif lpa.attorneyActDecisions == null %}
-                                    {% trans %}This <abbr
-                                            title="lasting power of attorney">LPA</abbr> can be used as soon as it's registered unless instructions say otherwise.{% endtrans %}
+                                    {% trans %}
+                                        dashboard.lpa-summary.content-when-registered
+                                    {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                                 {% endif %}
                             {% else %}
                                 {% if lpa.lifeSustainingTreatment|lower == 'option a' %}
-                                    {% trans %}The attorneys have the authority to make decisions about life-sustaining treatment{% endtrans %}
+                                    {% trans %}dashboard.lpa-summary.content-life-sustaining-treatment-yes{% endtrans %}
                                 {% elseif lpa.lifeSustainingTreatment|lower == 'option b' %}
-                                    {% trans %}The attorneys do NOT have the authority to make decisions about life-sustaining treatment{% endtrans %}
+                                    {% trans %}dashboard.lpa-summary.content-life-sustaining-treatment-no{% endtrans %}
                                 {% endif %}
                             {% endif %}
                         </p>
@@ -81,7 +92,7 @@
                     {% include '@partials/lpa-summary-details/lpa-donor-details.html.twig' %}
                     <p class="govuk-body">
                         <a class="govuk-link" href="{{ path('lpa.change-details', {}, {'lpa':  actorToken }) }}">
-                            {% trans %}Need to change the donor's details?{% endtrans %}
+                            {% trans %}dashboard.lpa-summary.link-change-donor-details{% endtrans %}
                         </a>
                     </p>
                 </div>
@@ -94,7 +105,7 @@
                     {% include '@partials/lpa-summary-details/lpa-attorney-details.html.twig' %}
                     <p class="govuk-body">
                         <a class="govuk-link" href="{{ path('lpa.change-details', {}, {'lpa':  actorToken }) }}">
-                            {% trans %}Need to change an attorney's details?{% endtrans %}
+                            {% trans %}dashboard.lpa-summary.link-change-attorney-details{% endtrans %}
                         </a>
                     </p>
                 </div>
@@ -105,7 +116,9 @@
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-full">
                     <h2 class="govuk-heading-l">
-                        {% trans %}<abbr title="lasting power of attorney">LPA</abbr> details{% endtrans %}
+                        {% trans %}
+                            dashboard.lpa-summary.heading-lpa-details
+                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                     </h2>
 
                     {% include '@partials/lpa-summary-details/iap-images-components.html.twig' %}
@@ -123,8 +136,9 @@
                     {% if iap_images is defined %}
                         {% if iap_images.status is not constant('\\Common\\Entity\\InstructionsAndPreferences\\ImagesStatus::COLLECTION_ERROR') %}
                             <div id="images-guidance" class="govuk-inset-text">
-                                {% trans %}If any scanned images are not readable, organisations may ask to see the paper LPA so that
-                                they can find out what the preferences or instructions are.{% endtrans %}
+                                {% trans %}
+                                    dashboard.lpa-summary.content-images-guidance
+                                {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </div>
                         {% endif %}
                     {% endif %}
@@ -133,7 +147,9 @@
 
                     <p class="govuk-body">
                         <a class="govuk-link" href="{{ path('lpa.change-lpa-details', {}, {'lpa':  actorToken }) }}">
-                            {% trans %}Seen something incorrect in the LPA details?{% endtrans %}
+                            {% trans %}
+                                dashboard.lpa-summary.link-incorrect-lpa-details
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                         </a>
                     </p>
                 </div>
@@ -145,7 +161,7 @@
                 <div class="govuk-grid-column-full">
                     <dl class="govuk-summary-list govuk-summary-list--no-border">
                         <div class="govuk-summary-list__row">
-                            <dt class="govuk-summary-list__key">{% trans %}Date summary viewed{% endtrans %}</dt>
+                            <dt class="govuk-summary-list__key">{% trans %}dashboard.lpa-summary.label-date-summary-viewed{% endtrans %}</dt>
                             <dd class="govuk-summary-list__value">{{ lpa_date('today') }}</dd>
                         </div>
                     </dl>
@@ -157,8 +173,8 @@
             <div class="govuk-warning-text">
                 <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
                 <strong class="govuk-warning-text__text">
-                    <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
-                    {% trans %}You cannot use a download or printout of this page instead of giving someone an access code.{% endtrans %}
+                    <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
+                    {% trans %}dashboard.lpa-summary.warning-download-or-printout{% endtrans %}
                 </strong>
             </div>
             </p>

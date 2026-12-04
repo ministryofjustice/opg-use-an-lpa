@@ -1,11 +1,8 @@
 {{ include('@partials/section-break.html.twig') }}
 <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-            <p class="govuk-body">
-                {% trans with {'{link}': 'https://www.smartsurvey.co.uk/s/ViewALastingPowerOfAttorney/'} %}
-                    Your <a class="govuk-link" href="{link}" target="_blank">feedback<span class="govuk-visually-hidden">(opens in new tab)</span></a> will help us to improve
-                {% endtrans %}
-            </p>
+            {% trans %}
+                layout.footer.content-feedback-view
+            {% context %}html{% notes %}Contains a GOV.UK paragraph element and class and a link to the feedback survey that opens in a new tab, with visually hidden text. Preserve the HTML structure, classes and link destination when translating.{% endtrans %}
         </div>
 </div>
-

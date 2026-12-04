@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace ActorTest\Handler\Traits;
 
+use Acpr\I18n\TranslatorInterface;
 use Actor\Handler\ResolveLpaTypeTrait\LpaTypeResolver;
 use Common\Service\Log\EventCodes;
-use PHPUnit\Framework\TestCase;
-use Acpr\I18n\TranslatorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
 class LpaTypeResolverTest extends TestCase
 {
@@ -32,12 +32,13 @@ class LpaTypeResolverTest extends TestCase
     public function testResolveLabel(
         string $subtype,
         string $uid,
+        string $expectedKey,
         string $expectedTranslation,
     ): void {
         $this->translator
             ->expects($this->once())
             ->method('translate')
-            ->with($expectedTranslation)
+            ->with($expectedKey)
             ->willReturn($expectedTranslation);
 
         $result = $this->resolver->resolveLabel($subtype, $uid);
@@ -51,26 +52,31 @@ class LpaTypeResolverTest extends TestCase
             [
                 'hw',
                 'M-123456789',
+                'common.value-lpa-type-personal-welfare-lowercase',
                 'personal welfare',
             ],
             [
                 'hw',
                 '7700000000001',
+                'common.value-lpa-type-health-and-welfare-lowercase',
                 'health and welfare',
             ],
             [
                 'pfa',
                 'M-987654321',
+                'common.value-lpa-type-property-and-affairs-lowercase',
                 'property and affairs',
             ],
             [
                 'pfa',
                 '700000000002',
+                'common.value-lpa-type-property-and-finance-lowercase',
                 'property and finance',
             ],
             [
                 'HW',
                 'M-123456789',
+                'common.value-lpa-type-personal-welfare-lowercase',
                 'personal welfare',
             ],
         ];

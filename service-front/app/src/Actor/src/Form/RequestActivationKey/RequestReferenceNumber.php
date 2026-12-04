@@ -40,7 +40,7 @@ class RequestReferenceNumber extends AbstractForm implements InputFilterProvider
                 'name'                   => NotEmpty::class,
                 'break_chain_on_failure' => true,
                 'options'                => [
-                    'message' => 'Enter the LPA reference number',
+                    'message' => 'request-activation-key.reference-number.field-lpa-reference-number.error-empty',
                 ],
             ],
             [
@@ -48,8 +48,7 @@ class RequestReferenceNumber extends AbstractForm implements InputFilterProvider
                 'break_chain_on_failure' => true,
                 'options'                => [
                     'message'
-                        => 'Enter the 12 numbers of the LPA reference number. ' .
-                        'Do not include letters or other characters',
+                        => 'request-activation-key.reference-number.field-lpa-reference-number.error-not-digits',
                 ],
             ],
             [
@@ -68,8 +67,10 @@ class RequestReferenceNumber extends AbstractForm implements InputFilterProvider
                 'min'      => 12,
                 'max'      => 12,
                 'messages' => [
-                    StringLength::TOO_LONG  => 'The LPA reference number you entered is too long',
-                    StringLength::TOO_SHORT => 'The LPA reference number you entered is too short',
+                    StringLength::TOO_LONG  =>
+                        'request-activation-key.reference-number.field-lpa-reference-number.error-too-long',
+                    StringLength::TOO_SHORT =>
+                        'request-activation-key.reference-number.field-lpa-reference-number.error-too-short',
                 ],
             ],
         ];
@@ -89,7 +90,7 @@ class RequestReferenceNumber extends AbstractForm implements InputFilterProvider
                     'name'                   => NotEmpty::class,
                     'break_chain_on_failure' => true,
                     'options'                => [
-                        'message' => 'Enter the LPA reference number',
+                        'message' => 'request-activation-key.reference-number.field-lpa-reference-number.error-empty',
                     ],
                 ],
                 [
@@ -99,7 +100,8 @@ class RequestReferenceNumber extends AbstractForm implements InputFilterProvider
                         'pattern' => $this->merisEntryEnabled
                             ? '/^(7\d{11}|(M|m)(-\d{4}){3}|(2|3)\d{6})$/'
                             : '/^(7\d{11}|(M|m)(-\d{4}){3})$/i',
-                        'message' => 'Enter the LPA reference number in the correct format',
+                        'message' =>
+                            'request-activation-key.reference-number.field-lpa-reference-number.error-invalid-format',
                     ],
                 ],
                 [

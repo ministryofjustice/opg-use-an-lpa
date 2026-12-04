@@ -1,17 +1,17 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Confirm this is the correct LPA{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}add-lpa.check-lpa-combined.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
             <a href="{{ path('lpa.add-by-key') }}" class="govuk-back-link" id="back-link-navigation">
-                {% trans %}Back{% endtrans %}</a>
+                {% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
 
-            <h1 class="govuk-heading-xl">{% trans %}Confirm this is the correct LPA{% endtrans %}</h1>
+            <h1 class="govuk-heading-xl">{% trans %}add-lpa.check-lpa-combined.heading-page{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}</h1>
 
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
@@ -19,7 +19,7 @@
                     <dl class="govuk-summary-list govuk-summary-list">
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Type of LPA{% endtrans %}
+                                {% trans %}common.label-lpa-type{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ lpa_display_type_from_values(lpa.uId, lpa.caseSubtype.value) }}
@@ -27,7 +27,7 @@
                         </div>
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Donor name{% endtrans %}
+                                {% trans %}common.label-donor-name{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ actor_name(lpa.donor) }}
@@ -35,11 +35,11 @@
                         </div>
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key" data-content-id="dt.your-name">
-                                {% trans %}Your name{% endtrans %}
+                                {% trans %}add-lpa.check-lpa-combined.label-your-name{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {% if userRole == "Trust corporation" %}
-                                    {{ actor.companyName }} {% trans %}(Trust corporation){% endtrans %}
+                                    {{ actor.companyName }} {% trans %}common.value-trust-corporation{% endtrans %}
                                 {% else %}
                                     {{ actor_name(actor) }}
                                 {% endif %}
@@ -47,13 +47,13 @@
                         </div>
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key" data-content-id="dt.your-role-on-lpa">
-                                {% trans %}Your role on this LPA{% endtrans %}
+                                {% trans %}add-lpa.check-lpa-combined.label-your-role{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {% if userRole == "Attorney" or userRole == "Trust corporation" %}
-                                    {% trans %}Attorney{% endtrans %}
+                                    {% trans %}common.value-attorney{% endtrans %}
                                 {% elseif userRole == "Donor" %}
-                                    {% trans %}Donor{% endtrans %}
+                                    {% trans %}common.value-donor{% endtrans %}
                                 {% endif %}
                             </dd>
                         </div>
@@ -62,8 +62,8 @@
                     <div class="govuk-warning-text">
                         <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
                         <strong class="govuk-warning-text__text">
-                            <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
-                            {% trans %}Check that these details are correct before continuing{% endtrans %}
+                            <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% notes %}Visually hidden prefix read out by screen readers before GOV.UK warning text, shown alongside a “!” icon. It is not visible on screen.{% endtrans %}</span>
+                            {% trans %}add-lpa.check-lpa-combined.warning-check-details{% endtrans %}
                         </strong>
                     </div>
 
@@ -72,13 +72,13 @@
                              data-gaLabel="What to do if the details are wrong">
                         <summary class="govuk-details__summary">
                             <span class="govuk-details__summary-text">
-                                {% trans %}What to do if the details are wrong{% endtrans %}
+                                {% trans %}add-lpa.check-lpa-combined.reveal-wrong-details-title{% endtrans %}
                             </span>
                         </summary>
                         <div class="govuk-details__text">
-                            <p>
-                                {% trans %}If the information is wrong, or if a name is misspelt, please call us:{% endtrans %}
-                            </p>
+                            {% trans %}
+                                add-lpa.check-lpa-combined.reveal-wrong-details-content
+                            {% context %}html{% notes %}Contains a paragraph element introducing the telephone contact details that follow it. Preserve the HTML when translating.{% endtrans %}
                             {{ include('@partials/contact-details/telephone.html.twig', {heading_level: 2 }) }}
                         </div>
                     </details>
@@ -90,13 +90,13 @@
                     <div class="moj-button-menu">
                         <button role="button" data-prevent-double-click="true" type="submit" draggable="false"
                                 class="govuk-button moj-button-menu__item  " data-module="govuk-button">
-                            {% trans %}Confirm{% endtrans %}</button>
+                            {% trans %}add-lpa.check-lpa-combined.button-confirm{% endtrans %}</button>
                         </button>
 
                         <a href="{{ path('lpa.dashboard') }}" role="button" draggable="false"
                            class="govuk-button moj-button-menu__item govuk-button--secondary "
                            data-module="govuk-button">
-                            {% trans %}Cancel{% endtrans %}
+                            {% trans %}common.button-cancel{% endtrans %}
                         </a>
                     </div>
 

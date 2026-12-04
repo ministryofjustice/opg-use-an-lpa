@@ -39,7 +39,7 @@
       <div class="govuk-service-navigation__container">
         <span class="govuk-service-navigation__service-name">
           <a href="{{ path('home') }}" class="govuk-service-navigation__link">
-            {{ serviceName | trans }}
+            {{ serviceName }}
           </a>
         </span>
       </div>
@@ -47,7 +47,7 @@
   </section>
 
   {% if not forDownload|default(false) %}
-    <section class="govuk-width-container ancillary-nav" aria-label="{% trans %}Ancillary navigation{% endtrans %}">
+    <section class="govuk-width-container ancillary-nav" aria-label="{% trans %}layout.header.label-ancillary-navigation{% endtrans %}">
       <div class="govuk-clearfix">
         {{ include('@partials/header/welsh-switch.html.twig') }}
       </div>

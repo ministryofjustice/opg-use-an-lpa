@@ -40,7 +40,10 @@ class RequestActivationKeyContext implements Context
     private function iAmToldThatIHaveAlreadyRequestedAnActivationKeyForThisLPA(): void
     {
         $this->ui->assertPageAddress('/lpa/request-code/check-answers');
-        $this->ui->assertElementContainsText('h1', "You've already asked for an activation key for this LPA");
+        $this->ui->assertElementContainsText(
+            'h1',
+            $this->translatedText('request-activation-key.already-requested.heading-page', [], 'html'),
+        );
     }
 
     #[Then('/^a letter is requested containing a one time use code$/')]
@@ -401,7 +404,10 @@ class RequestActivationKeyContext implements Context
     public function iAmToldThatIHaveAnActivationKeyForThisLpaAndWhereToFindIt(): void
     {
         $this->ui->assertPageAddress('/lpa/request-code/check-answers');
-        $this->ui->assertElementContainsText('h1', "We've already sent you an activation key for this LPA");
+        $this->ui->assertElementContainsText(
+            'h1',
+            $this->translatedText('request-activation-key.already-have-key.heading-page', [], 'html'),
+        );
     }
 
     #[Then('/^I am told that I must enter a phone number or select that I cannot take calls$/')]
@@ -1589,7 +1595,9 @@ class RequestActivationKeyContext implements Context
     {
         $this->ui->assertPageAddress('/lpa/request-code/check-answers');
         $this->ui->assertPageContainsText('Is this the LPA you need an activation key for?');
-        $this->ui->assertPageNotContainsText("The donor's name");
+        $this->ui->assertPageNotContainsText(
+            $this->translatedText('request-activation-key.confirm-lpa.label-donor-name')
+        );
     }
 
     #[When('/^I realise this is not the correct LPA$/')]
@@ -1857,7 +1865,7 @@ class RequestActivationKeyContext implements Context
             );
         } else {
             $date = (new DateTime())->modify('+2 weeks')->format('j F Y');
-            $this->ui->assertPageContainsText("We're posting you an activation key");
+            $this->assertPageContainsTranslatedText('request-activation-key.send-confirmation.heading-page');
             $this->ui->assertPageContainsText('You should get the letter by ' . $date);
         }
     }

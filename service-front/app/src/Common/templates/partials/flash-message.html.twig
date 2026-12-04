@@ -2,14 +2,13 @@
     <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
         <div class="govuk-notification-banner__header">
             <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
-                {% trans %}Success{% endtrans %}
+                {% trans %}cookies.flash-message.heading-success{% endtrans %}
             </h2>
         </div>
         <div class="govuk-notification-banner__content">
-            <p class="govuk-notification-banner__heading">
-                {% trans %}You’ve set your cookie preferences.{% endtrans %}
-                <a class="govuk-notification-banner__link" href="{{ flash.getFlash(constant(flash_key)) }}">{% trans %}Go back to the page you were looking at{% endtrans %}</a>.
-            </p>
+            {% trans with {'%link%': flash.getFlash(constant(flash_key)) | e('html_attr')} %}
+                cookies.flash-message.content-preferences-set
+            {% context %}html-link{% notes %}Contains a GOV.UK notification banner heading paragraph and a link back to the previous page using the %link% placeholder. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
         </div>
     </div>
 {% endif %}
