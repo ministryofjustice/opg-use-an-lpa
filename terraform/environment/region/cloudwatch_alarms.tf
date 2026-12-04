@@ -333,14 +333,14 @@ resource "aws_cloudwatch_metric_alarm" "dynamodb_read_capacity_anomaly" {
 
   metric_query {
     id          = "checked_reads"
-    expression  = each.key == "user_lpa_actor_map" ? "IF(HOUR(reads) == 3 AND MINUTE(reads) < 10, 0, reads)" : "reads"
+    expression  = "IF((HOUR(reads) == 3 AND MINUTE(reads) < 10) OR (DAY(reads) == 1 AND HOUR(reads) == 9 AND MINUTE(reads) >= 10 AND MINUTE(reads) <= 30), 0, reads)"
     label       = "DynamoDB read consumption"
     return_data = true
   }
 
   metric_query {
     id          = "expected"
-    expression  = "ANOMALY_DETECTION_BAND(reads, 4)"
+    expression  = "ANOMALY_DETECTION_BAND(checked_reads, 4)"
     label       = "Expected DynamoDB read consumption"
     return_data = true
   }
