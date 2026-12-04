@@ -38,18 +38,18 @@ jobs:
 
       - name: Set safe branch name
         id: safe_branch_name
-        uses: ministryofjustice/opg-github-actions/actions/branch-name@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/branch-name@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
 
       - name: get changed files in the admin folder
         id: changed-files-admin
-        uses: ministryofjustice/opg-github-actions/actions/detect-changes@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/detect-changes@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           paths: |
             service-admin/**
 
       - name: get changed files in app code
         id: changed-files-app
-        uses: ministryofjustice/opg-github-actions/actions/detect-changes@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/detect-changes@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           paths: |
             service-admin/**
@@ -60,14 +60,14 @@ jobs:
 
       - name: get changed files in the terraform folder
         id: changed-files-terraform
-        uses: ministryofjustice/opg-github-actions/actions/detect-changes@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/detect-changes@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           paths: |
             terraform/**
 
       - name: get changed docs files in any folder
         id: changed-files-docs
-        uses: ministryofjustice/opg-github-actions/actions/detect-changes@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/detect-changes@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           paths: |
             **/*.md
