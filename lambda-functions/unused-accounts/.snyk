@@ -2,10 +2,6 @@
 version: v1.25.1
 # ignores vulnerabilities until expiry date; change duration by modifying expiry date
 ignore:
-  CVE-2026-95619:
-    - '*':
-        reason: Ignored as per requirements
-        expires: 2026-11-05T00:00:00.000Z
   SNYK-DEBIAN13-ATTR-17678182:
     - '*':
         reason: Base image vuln in attr/libattr1 - very new CVE with no available fix, acceptable risk for Lambda function
@@ -24,36 +20,36 @@ ignore:
   SNYK-DEBIAN13-GCC14-20386241:
     - '*':
         reason: Base image vuln in gcc - new CVE with no available fix, acceptable risk for Lambda function
-        expires: 2027-11-2T23:59:59.000Z
-        created: 2026-10-2T00:00:00.000Z
+        expires: 2027-11-02T23:59:59.000Z
+        created: 2026-10-02T00:00:00.000Z
   SNYK-DEBIAN13-ZLIB-19520500:
     - '*':
         reason: Base image vuln in zlib/zlib1g - very new CVE with no available fix, acceptable risk for Lambda function
-        expires: 2026-12-06T23:59:59.000Z
-        created: 2026-09-04T00:00:00.000Z
+        expires: 2027-01-18T23:59:59.000Z
+        created: 2026-12-07T00:00:00.000Z
   SNYK-DEBIAN13-SQLITE3-22119065:
     - '*':
         reason: Base image vuln in sqlite3/libsqlite3-0 - new CVE with no available fix, acceptable risk for Lambda function
-        expires: 2026-12-02T23:59:59.000Z
-        created: 2026-11-02T00:00:00.000Z
+        expires: 2027-01-18T23:59:59.000Z
+        created: 2026-12-07T00:00:00.000Z
   SNYK-DEBIAN13-SQLITE3-22119091:
     - '*':
         reason: Base image vuln in sqlite3/libsqlite3-0 - new CVE with no available fix, acceptable risk for Lambda function
-        expires: 2026-12-02T23:59:59.000Z
-        created: 2026-11-02T00:00:00.000Z
+        expires: 2027-01-18T23:59:59.000Z
+        created: 2026-12-07T00:00:00.000Z
   SNYK-DEBIAN13-SQLITE3-22119092:
     - '*':
         reason: Base image vuln in sqlite3/libsqlite3-0 - new CVE with no available fix, acceptable risk for Lambda function
-        expires: 2026-12-02T23:59:59.000Z
-        created: 2026-11-02T00:00:00.000Z
+        expires: 2027-01-18T23:59:59.000Z
+        created: 2026-12-07T00:00:00.000Z
   SNYK-DEBIAN13-SQLITE3-22119098:
     - '*':
         reason: Base image vuln in sqlite3/libsqlite3-0 - new CVE with no available fix, acceptable risk for Lambda function
-        expires: 2026-12-02T23:59:59.000Z
-        created: 2026-11-02T00:00:00.000Z
+        expires: 2027-01-18T23:59:59.000Z
+        created: 2026-12-07T00:00:00.000Z
   SNYK-DEBIAN13-ZLIB-22249554:
       - '*':
           reason: Base image vuln in zlib1g - no fix currently available, acceptable risk for Lambda function
-          expires: 2026-12-06T23:59:59.000Z
-          created: 2026-11-06T00:00:00.000Z
+          expires: 2027-01-18T23:59:59.000Z
+          created: 2026-12-07T00:00:00.000Z
 patch: {}
