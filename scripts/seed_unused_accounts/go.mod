@@ -6,7 +6,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/config v1.33.23
 	github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue v1.21.25
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.74.3
-	github.com/go-faker/faker/v4 v4.12.0
+	github.com/go-faker/faker/v4 v4.12.1
 	github.com/google/uuid v1.6.0
 )
 
