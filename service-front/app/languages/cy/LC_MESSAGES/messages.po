@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2026-05-11T07:02:41+00:00\n"
-"PO-Revision-Date: 2026-12-07 10:57+0000\n"
+"PO-Revision-Date: 2026-12-07 11:15+0000\n"
 "Last-Translator: Angharad Watson <Angharad.Watson@justice.gov.uk>\n"
 "Language-Team: Welsh <https://moj.weblate.cloud/projects/opg-use-an-lpa/service-front/cy/>\n"
 "Language: cy\n"
@@ -1103,7 +1103,6 @@ msgid "Are you sure you want to cancel this code?"
 msgstr "Ydych chi’n siŵr eich bod eisiau canslo’r cod hwn?"
 
 #: src/Actor/templates/actor/confirm-cancel-code.html.twig:14
-#, fuzzy
 msgid "You're about to cancel the access code for"
 msgstr "Rydych ar fin canslo cod mynediad"
 
@@ -5009,7 +5008,6 @@ msgstr "Nid oeddem yn gallu dod o hyd i’r atwrneiaeth arhosol (LPA)"
 #. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
 #. classes when translating.
 #: src/Actor/templates/actor/cannot-find-lpa.html.twig:16
-#, fuzzy
 msgctxt "html"
 msgid "request-activation-key.lpa-not-found.content-reasons"
 msgstr ""
@@ -5017,7 +5015,8 @@ msgstr ""
 "<ul class=\"govuk-list govuk-list--bullet\">\n"
 "<li>mae cyfeirnod yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> rydych wedi’i roi yn anghywir</li>\n"
 "<li>nid yw rhai o’r manylion rydych chi wedi’u rhoi yn cyfateb i’n cofnodion</li>\n"
-"</ul>"
+"</ul>\n"
+"<p>Os ydych wedi symud cartref a bod y cyfeiriad yn ein cofnodion bellach yn anghywir, rhaid i chi ddweud wrthym. Byddwn yn anfon eich cod actifadu i’r cyfeiriad yn ein cofnodion. Os nad yw’r cyfeiriad hwnnw’n gyfoes, bydd eich cod actifadu yn cael ei anfon i’ch hen gyfeiriad.</p>"
 
 #: src/Actor/templates/actor/cannot-find-lpa.html.twig:20
 msgid "request-activation-key.lpa-not-found.heading-your-answers"
@@ -5052,10 +5051,9 @@ msgstr "Nac ydw"
 #. Contains a GOV.UK paragraph element and class. Preserve the HTML structure
 #. and classes when translating.
 #: src/Actor/templates/actor/cannot-find-lpa.html.twig:69
-#, fuzzy
 msgctxt "html"
 msgid "request-activation-key.lpa-not-found.content-contact-us"
-msgstr "<p class=\"govuk-body\">Os ydych chi’n siŵr bod yr wybodaeth rydych wedi’i rhoi yn gywir, cysylltwch â ni.</p>"
+msgstr "<p class=\"govuk-body\">Os ydych chi’n siŵr bod yr wybodaeth rydych wedi’i rhoi uchod yn gywir, cysylltwch â ni.</p>"
 
 #: src/Actor/templates/actor/cannot-find-lpa.html.twig:81
 msgid "request-activation-key.lpa-not-found.button-try-again"
@@ -5078,19 +5076,18 @@ msgstr "Ni chewch wneud cais am god actifadu os ydych yn atwrnai wrth gefn"
 #. Contains GOV.UK HTML elements and classes, and links to GOV.UK guidance.
 #. Preserve the HTML structure, classes and link destinations when translating.
 #: src/Actor/templates/actor/request-activation-key/stop-replacement-attorney.html.twig:20
-#, fuzzy
 msgctxt "html"
 msgid "request-activation-key.replacement-attorney.content-becoming-active"
 msgstr ""
 "<p class=\"govuk-body\">Dim ond y rhoddwr neu atwrnai gweithredol gaiff ofyn am god actifadu.</p>\n"
-"<p class=\"govuk-body\">Byddwch yn atwrnai gweithredol os bydd un o’r atwrneiod yn rhoi’r gorau i gyflawni ei rôl. Bydd hyn yn digwydd os yw:</p>\n"
+"<p class=\"govuk-body\">Byddwch yn atwrnai gweithredol dim ond os bydd un o’r atwrneiod yn rhoi’r gorau i gyflawni ei rôl (oni bai bod y rhoddwr wedi nodi fel arall yn yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>. Ni chaiff atwrneiod weithredu ar ran y rhoddwr mwyach os yw:</p>\n"
 "<ul class=\"govuk-list govuk-list--bullet\">\n"
-"<li>wedi marw</li>\n"
-"<li>wedi <a href=\"https://www.gov.uk/lasting-power-attorney-duties/stop-attorney\" class=\"govuk-link\">cam i lawr yn ffurfiol</a> (‘ymwrthod â'i benodiad’)</li>\n"
+"<li>wedi <a href=\"https://www.gov.uk/lasting-power-attorney-duties/stop-attorney\" class=\"govuk-link\">camu i lawr yn ffurfiol</a> (‘ymwrthod â'i benodiad’)</li>\n"
 "<li>wedi cael ei <a href=\"https://www.gov.uk/power-of-attorney/change-your-lasting-power-of-attorney\" class=\"govuk-link\">dynnu o’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> gan y rhoddwr</a></li>\n"
 "<li>wedi colli galluedd meddyliol</li>\n"
 "<li>wedi’i ddatgan yn fethdalwr neu fod ganddo orchymyn rhyddhau o ddyled (atwrneiod eiddo a materion ariannol yn unig)</li>\n"
 "<li>wedi bod yn briod â’r rhoddwr neu mewn partneriaeth sifil â’r rhoddwr, ac mae’r berthynas wedi dod i ben yn gyfreithiol (oni bai bod y rhoddwr wedi dweud fel arall yn y cyfarwyddiadau a roesant ar yr <abbr title=\"atwrneiaeth arhosol\">LPA</abbr>)</li>\n"
+"<li>wedi marw</li>\n"
 "</ul>\n"
 "<p class=\"govuk-body\">Rhaid i chi <a href=\"https://www.gov.uk/lasting-power-attorney-duties/changes-you-need-to-report\" class=\"govuk-link\">roi gwybod i ni os ydych yn credu bod angen i chi gamu i mewn fel atwrnai gweithredol</a>. Ar ôl i ni ddiweddaru ein cofnodion i ddangos eich bod yn atwrnai gweithredol, byddwch yn gallu gofyn am god actifadu.</p>"
 
@@ -8115,13 +8112,12 @@ msgstr "<p class=\"govuk-body\">Mae’n bwysig bod yr wybodaeth ar y crynodeb o�
 
 #. Contains GOV.UK paragraph elements, a bulleted list and classes and abbr elements for LPA. Preserve the HTML structure and classes when translating.
 #: src/Actor/templates/actor/change-lpa-details.html.twig:28
-#, fuzzy
 msgctxt "html"
 msgid "change-lpa-details.home.content-contact-us-if"
 msgstr ""
 "<p class=\"govuk-body\">Dylech gysylltu â ni os:</p>\n"
 "<ul class=\"govuk-list govuk-list--bullet\">\n"
-"<li>ydym ni’n dweud eich bod wedi ychwanegu cyfyngiadau ac amodau (neu ‘ddymuniadau a chyfarwyddiadau’ fel y’u gelwir weithiau) ond nid ydych chi wedi gwneud hynny</li>\n"
+"<li>ydym ni’n dweud eich bod wedi ychwanegu cyfyngiadau ac amodau (neu ddymuniadau a chyfarwyddiadau fel y’u gelwir weithiau) ond nid ydych chi wedi gwneud hynny</li>\n"
 "<li>ydym ni’n dweud na wnaethoch chi ychwanegu cyfyngiadau ac amodau ond rydych chi wedi gwneud hynny</li>\n"
 "<li>yw’r wybodaeth am driniaeth cynnal bywyd yn anghywir</li>\n"
 "<li>yw’r dyddiad cofrestru neu’r dyddiad y gwnaeth y rhoddwr lofnodi’r <abbr title=\"atwrneiaeth arhosol\">LPA</abbr> yn anghywir</li>\n"
