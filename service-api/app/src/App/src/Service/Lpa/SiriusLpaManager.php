@@ -24,8 +24,11 @@ use App\DataAccess\Repository\{InstructionsAndPreferencesImagesInterface,
     ViewerCodesInterface};
 use App\Exception\GoneException;
 use App\Service\Equals;
+use App\Service\ViewerCodes\ViewerCodeService;
 use App\Value\LpaUid;
 use DateTime;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\Utils;
 use Psr\Log\LoggerInterface;
 
 class SiriusLpaManager implements LpaManagerInterface
@@ -42,6 +45,7 @@ class SiriusLpaManager implements LpaManagerInterface
         private RejectInvalidLpa $rejectInvalidLpa,
         private LoggerInterface $logger,
         private readonly SessionLpaCacheInterface $sessionLpaCache,
+        private readonly ViewerCodeService $viewerCodeService,
     ) {
     }
 
@@ -104,8 +108,11 @@ class SiriusLpaManager implements LpaManagerInterface
         return null;
     }
 
-    public function getAllActiveForUser(string $userId, ?string $sessionId = null): array
-    {
+    public function getAllActiveForUser(
+        string $userId,
+        ?string $sessionId = null,
+        bool $withViewerCodes = false,
+    ): array {
         // Returns an array of all the LPAs Ids (plus other metadata) in the user's account.
         $lpaActorMaps = $this->userLpaActorMapRepository->getByUserId($userId);
 
@@ -113,7 +120,7 @@ class SiriusLpaManager implements LpaManagerInterface
             return !array_key_exists('ActivateBy', $item);
         });
 
-        return $this->lookupAndFormatLpas($lpaActorMaps, $sessionId);
+        return $this->lookupAndFormatLpas($lpaActorMaps, $sessionId, $withViewerCodes);
     }
 
     public function getAllForUser(string $userId): array
@@ -179,20 +186,32 @@ class SiriusLpaManager implements LpaManagerInterface
      * @param $lpaActorMaps array Map of LPAs from Dynamo
      * @return array an array with formatted LPA results
      */
-    private function lookupAndFormatLpas(array $lpaActorMaps, ?string $sessionId = null): array
-    {
+    private function lookupAndFormatLpas(
+        array $lpaActorMaps,
+        ?string $sessionId = null,
+        bool $withViewerCodes = false,
+    ): array {
         $lpaUids = array_column($lpaActorMaps, 'SiriusUid');
 
         if (empty($lpaUids)) {
             return [];
         }
 
+        // Viewer codes are fetched as each LPA arrives, once per LPA uid
+        $viewerCodes = [];
+        $onLpa       = $withViewerCodes ? $this->viewerCodeFetcher($viewerCodes) : null;
+
         // Return all the LPA details based on the Sirius Ids.
-        $lpas = $this->sessionLpaCache->lookup(
-            $lpaUids,
-            $sessionId,
-            $this->lpaRepository->lookup(...),
-        );
+        $lpas = $this->sessionLpaCache
+            ->lookupAsync(
+                $lpaUids,
+                $sessionId,
+                $this->lpaRepository->lookupAsync(...),
+                $onLpa,
+            )
+            ->wait();
+
+        $viewerCodes = Utils::all($viewerCodes)->wait();
 
         $result = [];
 
@@ -223,9 +242,33 @@ class SiriusLpaManager implements LpaManagerInterface
                     'lpa'                  => $lpaData,
                     'added'                => $added,
                 ];
+
+                if ($withViewerCodes) {
+                    $result[$item['Id']] += $viewerCodes[$item['SiriusUid']];
+                }
             }
         }
 
         return $result;
+    }
+
+    /**
+     * Creates an LPA lookup callback that starts fetching the viewer codes of each valid LPA, once per LPA uid.
+     *
+     * @param array<array-key, PromiseInterface> $viewerCodes Populated with the viewer code promises, keyed by LPA uid
+     * @psalm-param-out array<array-key, PromiseInterface> $viewerCodes
+     */
+    private function viewerCodeFetcher(array &$viewerCodes): callable
+    {
+        return function (LpaInterface $lpa, string $uid) use (&$viewerCodes): ?PromiseInterface {
+            /** @var IsValidInterface $lpaData */
+            $lpaData = $lpa->getData();
+
+            if (!($this->isValidLpa)($lpaData)) {
+                return null;
+            }
+
+            return $viewerCodes[$uid] ??= $this->viewerCodeService->getCodesForLpaAsync(new LpaUid($uid));
+        };
     }
 }

@@ -13,8 +13,12 @@ use App\DataAccess\Repository\{KeyCollisionException,
     ViewerCodesInterface};
 use App\Value\LpaUid;
 use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\Utils;
+use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -22,6 +26,10 @@ use Psr\Log\LoggerInterface;
  * @psalm-import-type ViewerCode from ViewerCodesInterface
  * @psalm-import-type ViewerCodeActivity from ViewerCodeActivityInterface
  * @psalm-import-type ViewerCodeWithActivity from ViewerCodeActivityInterface
+ * @psalm-type LpaViewerCodes = array{
+ *     viewerCodes: ViewerCodeWithActivity[],
+ *     activeCodeCount: int,
+ * }
  */
 class ViewerCodeService
 {
@@ -31,6 +39,7 @@ class ViewerCodeService
         private UserLpaActorMapInterface $userLpaActorMapRepository,
         private PaperVerificationCodesInterface $paperVerificationCodesRepository,
         private LoggerInterface $logger,
+        private ClockInterface $clock,
     ) {
     }
 
@@ -162,27 +171,102 @@ class ViewerCodeService
         );
     }
 
+    /**
+     * Gets the viewer codes, with their statuses and creators, for an LPA along with a count of those that
+     * are active. The status and creator lookups for the codes are made concurrently.
+     *
+     * Unlike {@see ViewerCodeService::getCodes()} no ownership check is made, so callers must have already
+     * established that the user has access to the LPA.
+     *
+     * @param LpaUid $lpaUid
+     * @return PromiseInterface Fulfilled with LpaViewerCodes
+     */
+    public function getCodesForLpaAsync(LpaUid $lpaUid): PromiseInterface
+    {
+        return $this->viewerCodesRepository
+            ->getCodesByLpaIdAsync($lpaUid)
+            ->then(
+                fn (array $codes): array|PromiseInterface => $codes === []
+                    ? []
+                    : $this->populateCodeStatusesAsync($codes),
+            )
+            ->then(
+                fn (array $codes): array => [
+                    'viewerCodes'     => $codes,
+                    'activeCodeCount' => $this->countActiveCodes($codes),
+                ],
+            );
+    }
+
     private function populateCodeStatuses(array $codes): array
     {
-        $viewerCodesAndStatuses = $this->viewerCodeActivityRepository->getStatusesForViewerCodes($codes);
+        return $this->assignCodeOwners(
+            $this->viewerCodeActivityRepository->getStatusesForViewerCodes($codes),
+            $this->getCodeOwner(...),
+        );
+    }
 
-        // Get the actor id for the respective viewer code from either CreatedBy or using UserLpaActor
-        // A viewer record will have either UserLpaActor data or CreatedBy data.
-        // Around 49 viewer code records missing both and will not be able to show the code creator name on UI
+    private function populateCodeStatusesAsync(array $codes): PromiseInterface
+    {
+        $owners = [];
+        foreach (array_unique(array_filter(array_column($codes, 'UserLpaActor'))) as $userLpaActor) {
+            $owners[$userLpaActor] = $this->userLpaActorMapRepository
+                ->getAsync($userLpaActor)
+                ->then(fn (?array $codeOwner): ?array => $this->logMissingCodeOwner($userLpaActor, $codeOwner));
+        }
+
+        return Utils::all([
+            $this->viewerCodeActivityRepository->getStatusesForViewerCodesAsync($codes),
+            Utils::all($owners),
+        ])->then(
+            fn (array $results): array => $this->assignCodeOwners(
+                $results[0],
+                fn (string $userLpaActor): ?array => $results[1][$userLpaActor] ?? null,
+            ),
+        );
+    }
+
+    /**
+     * Get the actor id for the respective viewer code from either CreatedBy or using UserLpaActor
+     * A viewer record will have either UserLpaActor data or CreatedBy data.
+     * Around 49 viewer code records missing both and will not be able to show the code creator name on UI
+     *
+     * @param array $viewerCodesAndStatuses
+     * @param callable(string): ?array $codeOwner Fetches the UserLpaActorMap that created a code
+     * @return array
+     */
+    private function assignCodeOwners(array $viewerCodesAndStatuses, callable $codeOwner): array
+    {
         foreach ($viewerCodesAndStatuses as $key => $viewerCode) {
             if (empty($viewerCode['UserLpaActor'])) {
                 if (!empty($viewerCode['CreatedBy'])) {
                     $viewerCodesAndStatuses[$key]['ActorId'] = $viewerCode['CreatedBy'];
                 }
             } else {
-                $codeOwner = $this->getCodeOwner($viewerCode['UserLpaActor']);
-                if ($codeOwner !== null) {
-                    $viewerCodesAndStatuses[$key]['ActorId'] = $codeOwner['ActorId'];
+                $owner = $codeOwner($viewerCode['UserLpaActor']);
+                if ($owner !== null) {
+                    $viewerCodesAndStatuses[$key]['ActorId'] = $owner['ActorId'];
                 }
             }
         }
 
         return $viewerCodesAndStatuses;
+    }
+
+    /**
+     * Codes that have not been cancelled and expire at the end of today or later
+     */
+    private function countActiveCodes(array $codes): int
+    {
+        $endOfToday = $this->clock->now()->setTime(23, 59, 59);
+
+        return count(
+            array_filter(
+                $codes,
+                fn (array $code): bool => !array_key_exists('Cancelled', $code)
+                    && new DateTimeImmutable($code['Expires']) >= $endOfToday,
+            ),
+        );
     }
 
     /**
@@ -192,8 +276,15 @@ class ViewerCodeService
      */
     private function getCodeOwner(string $userLpaActor): ?array
     {
-        $codeOwner = $this->userLpaActorMapRepository->get($userLpaActor);
+        return $this->logMissingCodeOwner($userLpaActor, $this->userLpaActorMapRepository->get($userLpaActor));
+    }
 
+    /**
+     * @psalm-param ?UserLpaActorMap $codeOwner
+     * @psalm-return ?UserLpaActorMap
+     */
+    private function logMissingCodeOwner(string $userLpaActor, ?array $codeOwner): ?array
+    {
         if ($codeOwner === null) {
             $this->logger->error(
                 'Code owner was not fetched for LPA with UserActorLpaToken {token}',

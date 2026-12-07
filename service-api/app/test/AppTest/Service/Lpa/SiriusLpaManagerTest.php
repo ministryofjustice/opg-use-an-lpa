@@ -26,10 +26,16 @@ use App\Service\Lpa\ResolveActor\LpaActor;
 use App\Service\Lpa\SiriusLpa;
 use App\Service\Lpa\SiriusLpaManager;
 use App\Service\Lpa\SiriusPerson;
+use App\Service\ViewerCodes\ViewerCodeService;
 use App\Value\LpaUid;
 use DateInterval;
 use DateTime;
+use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\Utils;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
@@ -39,6 +45,7 @@ use Psr\Log\LoggerInterface;
 use RuntimeException;
 use stdClass;
 
+#[CoversClass(SiriusLpaManager::class)]
 class SiriusLpaManagerTest extends TestCase
 {
     use ProphecyTrait;
@@ -55,6 +62,7 @@ class SiriusLpaManagerTest extends TestCase
     private RejectInvalidLpa|ObjectProphecy $rejectInvalidLpaProphecy;
     private LoggerInterface|ObjectProphecy $loggerProphecy;
     private SessionLpaCacheInterface&Stub $sessionLpaCache;
+    private ViewerCodeService&MockObject $viewerCodeService;
 
     public function setUp(): void
     {
@@ -71,8 +79,14 @@ class SiriusLpaManagerTest extends TestCase
         $this->rejectInvalidLpaProphecy            = $this->prophesize(RejectInvalidLpa::class);
         $this->loggerProphecy                      = $this->prophesize(LoggerInterface::class);
         $this->sessionLpaCache                     = $this->createStub(SessionLpaCacheInterface::class);
-        $this->sessionLpaCache->method('lookup')->willReturnCallback(
-            static fn (array $uids, ?string $sessionId, callable $lookup): array => $lookup(array_values($uids)),
+        $this->viewerCodeService                   = $this->createMock(ViewerCodeService::class);
+        $this->sessionLpaCache->method('lookupAsync')->willReturnCallback(
+            static fn (
+                array $uids,
+                ?string $sessionId,
+                callable $lookup,
+                ?callable $onLpa = null,
+            ): PromiseInterface => $lookup(array_values($uids), $onLpa),
         );
     }
 
@@ -90,6 +104,7 @@ class SiriusLpaManagerTest extends TestCase
             $this->rejectInvalidLpaProphecy->reveal(),
             $this->loggerProphecy->reveal(),
             $this->sessionLpaCache,
+            $this->viewerCodeService,
         );
     }
 
@@ -530,7 +545,9 @@ class SiriusLpaManagerTest extends TestCase
 
         $this->userLpaActorMapInterfaceProphecy->getByUserId($t->UserId)->willReturn($t->mapResults);
 
-        $this->lpasInterfaceProphecy->lookup(['uid-1', 'uid-2'])->willReturn($t->lpaResults);
+        $this->lpasInterfaceProphecy
+            ->lookupAsync(['uid-1', 'uid-2'], null)
+            ->willReturn(Create::promiseFor($t->lpaResults));
 
         // check valid lpa
         $this->isValidLpaProphecy->__invoke(
@@ -553,7 +570,9 @@ class SiriusLpaManagerTest extends TestCase
                 ),
                 new DateTime(),
             );
-            $this->lpasInterfaceProphecy->lookup(['uid-1', 'uid-2', 'uid-3'])->willReturn($t->lpaResults);
+            $this->lpasInterfaceProphecy
+                ->lookupAsync(['uid-1', 'uid-2', 'uid-3'], null)
+                ->willReturn(Create::promiseFor($t->lpaResults));
 
             // check valid lpa
             $this->isValidLpaProphecy->__invoke(
@@ -885,5 +904,86 @@ class SiriusLpaManagerTest extends TestCase
 
         $this->expectException(NotFoundException::class);
         $service->getByUserLpaActorToken($t->Token, $t->SiriusUid);
+    }
+
+    #[Test]
+    public function it_should_fetch_viewer_codes_once_for_each_valid_lpa(): void
+    {
+        $validLpa    = new Lpa(
+            new SiriusLpa(['uId' => 'uid-1', 'status' => 'Registered'], $this->loggerProphecy->reveal()),
+            new DateTime(),
+        );
+        $invalidLpa  = new Lpa(
+            new SiriusLpa(['uId' => 'uid-2', 'status' => 'Pending'], $this->loggerProphecy->reveal()),
+            new DateTime(),
+        );
+        $viewerCodes = [
+            'viewerCodes'     => [['ViewerCode' => 'code']],
+            'activeCodeCount' => 1,
+        ];
+
+        $this->userLpaActorMapInterfaceProphecy
+            ->getByUserId('user-id')
+            ->willReturn([
+                [
+                    'Id'        => 'token-1',
+                    'SiriusUid' => 'uid-1',
+                    'ActorId'   => 1,
+                    'Added'     => new DateTime(),
+                ],
+                [
+                    'Id'        => 'token-2',
+                    'SiriusUid' => 'uid-1',
+                    'ActorId'   => 2,
+                    'Added'     => new DateTime(),
+                ],
+                [
+                    'Id'        => 'token-3',
+                    'SiriusUid' => 'uid-2',
+                    'ActorId'   => 3,
+                    'Added'     => new DateTime(),
+                ],
+            ]);
+        $this->isValidLpaProphecy->__invoke($validLpa->getData())->willReturn(true);
+        $this->isValidLpaProphecy->__invoke($invalidLpa->getData())->willReturn(false);
+
+        // Behaves as a session cache hit for every uid, invoking the callback for each
+        $this->sessionLpaCache = $this->createStub(SessionLpaCacheInterface::class);
+        $this->sessionLpaCache
+            ->method('lookupAsync')
+            ->willReturnCallback(
+                static function (
+                    array $uids,
+                    ?string $sessionId,
+                    callable $lookup,
+                    callable $onLpa,
+                ) use (
+                    $validLpa,
+                    $invalidLpa,
+                ): PromiseInterface {
+                    $callbacks = [
+                        $onLpa($validLpa, 'uid-1'),
+                        $onLpa($validLpa, 'uid-1'),
+                        $onLpa($invalidLpa, 'uid-2'),
+                    ];
+
+                    return Utils::all($callbacks)
+                        ->then(fn (): array => ['uid-1' => $validLpa, 'uid-2' => $invalidLpa]);
+                },
+            );
+
+        $this->viewerCodeService
+            ->expects($this->once())
+            ->method('getCodesForLpaAsync')
+            ->with(new LpaUid('uid-1'))
+            ->willReturn(Create::promiseFor($viewerCodes));
+
+        $result = $this->getLpaService()->getAllActiveForUser('user-id', 'session-id', true);
+
+        $this->assertSame(['token-1', 'token-2'], array_keys($result));
+        $this->assertSame($viewerCodes['viewerCodes'], $result['token-1']['viewerCodes']);
+        $this->assertSame(1, $result['token-1']['activeCodeCount']);
+        $this->assertSame($viewerCodes['viewerCodes'], $result['token-2']['viewerCodes']);
+        $this->assertSame(1, $result['token-2']['activeCodeCount']);
     }
 }

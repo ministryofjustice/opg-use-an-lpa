@@ -7,7 +7,10 @@ namespace App\DataAccess\DynamoDb;
 use App\DataAccess\Repository\ViewerCodeActivityInterface;
 use Aws\DynamoDb\DynamoDbClient;
 use Aws\DynamoDb\Marshaler;
+use Aws\Result;
 use DateTime;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\Utils;
 
 class ViewerCodeActivity implements ViewerCodeActivityInterface
 {
@@ -40,25 +43,45 @@ class ViewerCodeActivity implements ViewerCodeActivityInterface
      */
     public function getStatusesForViewerCodes(array $viewerCodes): array
     {
-        $marshaler = new Marshaler();
-
         foreach ($viewerCodes as $key => $code) {
-            $result = $this->client->query([
-                'TableName'                 => $this->viewerActivityTable,
-                'KeyConditionExpression'    => 'ViewerCode = :code',
-                'ExpressionAttributeValues' => $marshaler->marshalItem([
-                    ':code' => $code['ViewerCode'],
-                ]),
-            ]);
-
-            if ($result['Count'] === 0) {
-                $viewerCodes[$key]['Viewed'] = false;
-            } else {
-                $viewerActivityDetails       = $this->getDataCollection($result);
-                $viewerCodes[$key]['Viewed'] = $viewerActivityDetails;
-            }
+            $viewerCodes[$key] = $this->withStatus($code, $this->client->query($this->statusQuery($code)));
         }
 
         return $viewerCodes;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getStatusesForViewerCodesAsync(array $viewerCodes): PromiseInterface
+    {
+        return Utils::all(
+            array_map(
+                fn (array $code): PromiseInterface => $this->client
+                    ->queryAsync($this->statusQuery($code))
+                    ->then(fn (Result $result): array => $this->withStatus($code, $result)),
+                $viewerCodes,
+            ),
+        );
+    }
+
+    private function statusQuery(array $viewerCode): array
+    {
+        $marshaler = new Marshaler();
+
+        return [
+            'TableName'                 => $this->viewerActivityTable,
+            'KeyConditionExpression'    => 'ViewerCode = :code',
+            'ExpressionAttributeValues' => $marshaler->marshalItem([
+                ':code' => $viewerCode['ViewerCode'],
+            ]),
+        ];
+    }
+
+    private function withStatus(array $viewerCode, Result $result): array
+    {
+        $viewerCode['Viewed'] = $result['Count'] === 0 ? false : $this->getDataCollection($result);
+
+        return $viewerCode;
     }
 }

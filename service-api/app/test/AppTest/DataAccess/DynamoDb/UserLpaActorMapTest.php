@@ -8,9 +8,12 @@ use App\DataAccess\DynamoDb\UserLpaActorMap;
 use Aws\CommandInterface;
 use Aws\DynamoDb\DynamoDbClient;
 use Aws\DynamoDb\Exception\DynamoDbException;
+use Aws\MockHandler;
+use Aws\Result;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -19,9 +22,11 @@ use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
 use Psr\Log\LoggerInterface;
 
+#[CoversClass(UserLpaActorMap::class)]
 class UserLpaActorMapTest extends TestCase
 {
     use GenerateAwsResultTrait;
+    use MockedDynamoDbClientTrait;
     use ProphecyTrait;
 
     public const TABLE_NAME = 'test-table-name';
@@ -851,5 +856,58 @@ class UserLpaActorMapTest extends TestCase
 
         $removeActorMap = $userLpaActorMapRepo->removePaperVerificationCodeTag($testToken);
         $this->assertEquals($testToken, $removeActorMap['Id']);
+    }
+
+    #[Test]
+    public function it_should_get_a_map_asynchronously(): void
+    {
+        $handler = new MockHandler([
+            function (CommandInterface $command): Result {
+                $this->assertSame('GetItem', $command->getName());
+                $this->assertSame(self::TABLE_NAME, $command['TableName']);
+                $this->assertSame(['Id' => ['S' => 'test-token']], $command['Key']);
+
+                return new Result([
+                    'Item' => [
+                        'Id'      => ['S' => 'test-token'],
+                        'ActorId' => ['N' => '1'],
+                        'Added'   => ['S' => '2026-01-15T10:00:00+00:00'],
+                    ],
+                ]);
+            },
+        ]);
+
+        $repo = new UserLpaActorMap(
+            $this->createMockedDynamoDbClient($handler),
+            self::TABLE_NAME,
+            $this->createStub(LoggerInterface::class),
+        );
+
+        $result = $repo->getAsync('test-token')->wait();
+
+        $this->assertEquals(
+            [
+                'Id'      => 'test-token',
+                'ActorId' => 1,
+                'Added'   => new DateTime('2026-01-15T10:00:00+00:00'),
+            ],
+            $result,
+        );
+    }
+
+    #[Test]
+    public function it_should_log_and_return_null_when_a_map_is_not_found_asynchronously(): void
+    {
+        $handler = new MockHandler([new Result([])]);
+
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger
+            ->expects($this->once())
+            ->method('notice')
+            ->with($this->anything(), $this->callback(fn (array $context): bool => $context['token'] === 'test-token'));
+
+        $repo = new UserLpaActorMap($this->createMockedDynamoDbClient($handler), self::TABLE_NAME, $logger);
+
+        $this->assertNull($repo->getAsync('test-token')->wait());
     }
 }

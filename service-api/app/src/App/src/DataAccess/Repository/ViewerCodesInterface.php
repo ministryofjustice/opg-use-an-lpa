@@ -7,6 +7,7 @@ namespace App\DataAccess\Repository;
 use App\Value\LpaUid;
 use DateTime;
 use DateTimeInterface;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * Interface for Data relating to Viewer Codes
@@ -42,6 +43,14 @@ interface ViewerCodesInterface
      * @return array
      */
     public function getCodesByLpaId(LpaUid $lpaUid): ?array;
+
+    /**
+     * Asynchronous version of {@see ViewerCodesInterface::getCodesByLpaId()}
+     *
+     * @param LpaUid $lpaUid
+     * @return PromiseInterface Fulfilled with a list of ViewerCode arrays
+     */
+    public function getCodesByLpaIdAsync(LpaUid $lpaUid): PromiseInterface;
 
     /**
      * Adds a code to the database.

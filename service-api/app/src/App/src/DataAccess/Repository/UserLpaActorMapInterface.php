@@ -6,6 +6,7 @@ namespace App\DataAccess\Repository;
 
 use App\DataAccess\DynamoDb\UserLpaActorMap;
 use DateInterval;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * Represents access to mappings between a User Account, an LPA, and the associated Actor on the LPA.
@@ -56,6 +57,13 @@ interface UserLpaActorMapInterface
      * @psalm-return UserLpaActorMap|null
      */
     public function get(string $lpaActorToken): ?array;
+
+    /**
+     * Asynchronous version of {@see UserLpaActorMapInterface::get()}
+     *
+     * @return PromiseInterface Fulfilled with the UserLpaActorMap record, or null if it was not found
+     */
+    public function getAsync(string $lpaActorToken): PromiseInterface;
 
     /**
      * Returns LPA relation records for the given user_id.

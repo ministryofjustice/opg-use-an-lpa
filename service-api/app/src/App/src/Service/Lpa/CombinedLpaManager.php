@@ -20,6 +20,7 @@ use App\Service\Lpa\Combined\{FilterActiveActors, RejectInvalidLpa, ResolveLpaTy
     UserLpaActorToken as UserLpaActorTokenResponse};
 use App\Service\Lpa\IsValid\IsValidInterface;
 use App\Service\Lpa\ResolveActor\HasActorInterface;
+use App\Service\ViewerCodes\ViewerCodeService;
 use App\Value\LpaUid;
 use DateTimeInterface;
 use GuzzleHttp\Promise\PromiseInterface;
@@ -45,6 +46,7 @@ class CombinedLpaManager implements LpaManagerInterface
         private readonly RejectInvalidLpa $rejectInvalidLpa,
         private readonly LoggerInterface $logger,
         private readonly SessionLpaCacheInterface $sessionLpaCache,
+        private readonly ViewerCodeService $viewerCodeService,
     ) {
     }
 
@@ -117,8 +119,11 @@ class CombinedLpaManager implements LpaManagerInterface
         return null;
     }
 
-    public function getAllActiveForUser(string $userId, ?string $sessionId = null): array
-    {
+    public function getAllActiveForUser(
+        string $userId,
+        ?string $sessionId = null,
+        bool $withViewerCodes = false,
+    ): array {
         // Returns an array of all the LPAs Ids (plus other metadata) in the user's account.
         $lpaActorMaps = $this->userLpaActorMap->getByUserId($userId);
 
@@ -126,7 +131,7 @@ class CombinedLpaManager implements LpaManagerInterface
             return !array_key_exists('ActivateBy', $item);
         });
 
-        return $this->lookupAndFormatLpas($lpaActorMaps, $userId, $sessionId);
+        return $this->lookupAndFormatLpas($lpaActorMaps, $userId, $sessionId, $withViewerCodes);
     }
 
     public function getAllForUser(string $userId): array
@@ -199,10 +204,19 @@ class CombinedLpaManager implements LpaManagerInterface
      * @return array an array with formatted LPA results
      * @throws ApiException
      */
-    private function lookupAndFormatLpas(array $lpaActorMaps, string $userId, ?string $sessionId = null): array
-    {
-        $lpas   = $this->lookupLpas($lpaActorMaps, $userId, $sessionId);
-        $result = [];
+    private function lookupAndFormatLpas(
+        array $lpaActorMaps,
+        string $userId,
+        ?string $sessionId = null,
+        bool $withViewerCodes = false,
+    ): array {
+        // Viewer codes are fetched as each LPA arrives, once per LPA uid
+        $viewerCodes = [];
+        $onLpa       = $withViewerCodes ? $this->viewerCodeFetcher($viewerCodes) : null;
+
+        $lpas        = $this->lookupLpas($lpaActorMaps, $userId, $sessionId, $onLpa);
+        $viewerCodes = Utils::all($viewerCodes)->wait();
+        $result      = [];
 
         foreach ($lpaActorMaps as $item) {
             $lpaId = $item['LpaUid'] ?? $item['SiriusUid'];
@@ -231,6 +245,10 @@ class CombinedLpaManager implements LpaManagerInterface
                     'lpa'                  => $lpaData,
                     'added'                => $item['Added']->format(DateTimeInterface::ATOM),
                 ];
+
+                if ($withViewerCodes) {
+                    $result[$item['Id']] += $viewerCodes[$lpaId];
+                }
             }
         }
 
@@ -260,11 +278,17 @@ class CombinedLpaManager implements LpaManagerInterface
      * @param array $lpaActorMaps
      * @psalm-param $lpaActorMaps UserLpaActorMap[]
      * @param string $originatorId
+     * @param ?string $sessionId
+     * @param (callable(LpaInterface, string): (PromiseInterface|null))|null $onLpa
      * @return LpaInterface[]
      * @throws ApiException
      */
-    private function lookupLpas(array $lpaActorMaps, string $originatorId, ?string $sessionId): array
-    {
+    private function lookupLpas(
+        array $lpaActorMaps,
+        string $originatorId,
+        ?string $sessionId,
+        ?callable $onLpa = null,
+    ): array {
         [
             $siriusUids,
             $dataStoreUids,
@@ -279,6 +303,7 @@ class CombinedLpaManager implements LpaManagerInterface
                 $siriusUids,
                 $sessionId,
                 $this->siriusLpas->lookupAsync(...),
+                $onLpa,
             ),
             $this->sessionLpaCache->lookupAsync(
                 $dataStoreUids,
@@ -286,6 +311,7 @@ class CombinedLpaManager implements LpaManagerInterface
                 fn (array $uids, ?callable $onLpa): PromiseInterface => $this->dataStoreLpas
                     ->setOriginatorId($originatorId)
                     ->lookupAsync($uids, $onLpa),
+                $onLpa,
             ),
         ])->wait();
 
@@ -307,5 +333,25 @@ class CombinedLpaManager implements LpaManagerInterface
 
         // unusual combination operation in order to preserve potential numeric keys
         return $keyedDataStoreLpas + $siriusLpas;
+    }
+
+    /**
+     * Creates an LPA lookup callback that starts fetching the viewer codes of each valid LPA, once per LPA uid.
+     *
+     * @param array<array-key, PromiseInterface> $viewerCodes Populated with the viewer code promises, keyed by LPA uid
+     * @psalm-param-out array<array-key, PromiseInterface> $viewerCodes
+     */
+    private function viewerCodeFetcher(array &$viewerCodes): callable
+    {
+        return function (LpaInterface $lpa, string $uid) use (&$viewerCodes): ?PromiseInterface {
+            /** @var IsValidInterface $lpaData */
+            $lpaData = $lpa->getData();
+
+            if (!($this->isValidLpa)($lpaData)) {
+                return null;
+            }
+
+            return $viewerCodes[$uid] ??= $this->viewerCodeService->getCodesForLpaAsync(new LpaUid($uid));
+        };
     }
 }

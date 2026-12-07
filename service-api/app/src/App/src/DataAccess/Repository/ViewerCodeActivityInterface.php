@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\DataAccess\Repository;
 
+use GuzzleHttp\Promise\PromiseInterface;
+
 /**
  * Interface for recording activity around the Viewer Code.
  *
@@ -45,4 +47,14 @@ interface ViewerCodeActivityInterface
      * @return array
      */
     public function getStatusesForViewerCodes(array $viewerCodes): array;
+
+    /**
+     * Asynchronous version of {@see ViewerCodeActivityInterface::getStatusesForViewerCodes()}. The status of each
+     * code is queried concurrently.
+     *
+     * @param array $viewerCodes
+     * @psalm-param ViewerCode[] $viewerCodes
+     * @return PromiseInterface Fulfilled with ViewerCodeWithActivity arrays, preserving the given keys
+     */
+    public function getStatusesForViewerCodesAsync(array $viewerCodes): PromiseInterface;
 }
