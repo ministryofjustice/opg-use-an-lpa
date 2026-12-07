@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2026-05-11T07:02:41+00:00\n"
-"PO-Revision-Date: 2026-12-04 15:03+0000\n"
+"PO-Revision-Date: 2026-12-07 10:57+0000\n"
 "Last-Translator: Angharad Watson <Angharad.Watson@justice.gov.uk>\n"
 "Language-Team: Welsh <https://moj.weblate.cloud/projects/opg-use-an-lpa/service-front/cy/>\n"
 "Language: cy\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0) ? 0 : (n==1) ? 1 : (n==2) ? 2 : (n==3) ? 3 :(n==6) ? 4 : 5;\n"
-"X-Generator: Weblate 2026.12\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: src/Actor/templates/actor/partials/lpa-instructions-preferences-important-message.html.twig:4
 msgid "This LPA has restrictions and conditions.<br>"
@@ -1103,6 +1103,7 @@ msgid "Are you sure you want to cancel this code?"
 msgstr "Ydych chi’n siŵr eich bod eisiau canslo’r cod hwn?"
 
 #: src/Actor/templates/actor/confirm-cancel-code.html.twig:14
+#, fuzzy
 msgid "You're about to cancel the access code for"
 msgstr "Rydych ar fin canslo cod mynediad"
 
@@ -5008,6 +5009,7 @@ msgstr "Nid oeddem yn gallu dod o hyd i’r atwrneiaeth arhosol (LPA)"
 #. Contains GOV.UK HTML elements and classes. Preserve the HTML structure and
 #. classes when translating.
 #: src/Actor/templates/actor/cannot-find-lpa.html.twig:16
+#, fuzzy
 msgctxt "html"
 msgid "request-activation-key.lpa-not-found.content-reasons"
 msgstr ""
@@ -5050,6 +5052,7 @@ msgstr "Nac ydw"
 #. Contains a GOV.UK paragraph element and class. Preserve the HTML structure
 #. and classes when translating.
 #: src/Actor/templates/actor/cannot-find-lpa.html.twig:69
+#, fuzzy
 msgctxt "html"
 msgid "request-activation-key.lpa-not-found.content-contact-us"
 msgstr "<p class=\"govuk-body\">Os ydych chi’n siŵr bod yr wybodaeth rydych wedi’i rhoi yn gywir, cysylltwch â ni.</p>"
@@ -5075,6 +5078,7 @@ msgstr "Ni chewch wneud cais am god actifadu os ydych yn atwrnai wrth gefn"
 #. Contains GOV.UK HTML elements and classes, and links to GOV.UK guidance.
 #. Preserve the HTML structure, classes and link destinations when translating.
 #: src/Actor/templates/actor/request-activation-key/stop-replacement-attorney.html.twig:20
+#, fuzzy
 msgctxt "html"
 msgid "request-activation-key.replacement-attorney.content-becoming-active"
 msgstr ""
@@ -8111,6 +8115,7 @@ msgstr "<p class=\"govuk-body\">Mae’n bwysig bod yr wybodaeth ar y crynodeb o�
 
 #. Contains GOV.UK paragraph elements, a bulleted list and classes and abbr elements for LPA. Preserve the HTML structure and classes when translating.
 #: src/Actor/templates/actor/change-lpa-details.html.twig:28
+#, fuzzy
 msgctxt "html"
 msgid "change-lpa-details.home.content-contact-us-if"
 msgstr ""
