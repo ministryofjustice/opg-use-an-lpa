@@ -8,6 +8,7 @@ use App\DataAccess\Cache\SessionLpaCacheInterface;
 use App\DataAccess\Repository\{InstructionsAndPreferencesImagesInterface,
     Response\InstructionsAndPreferencesImages,
     Response\Lpa,
+    Response\LpaInterface,
     UserLpaActorMapInterface,
     ViewerCodeActivityInterface,
     ViewerCodesInterface};
@@ -23,12 +24,14 @@ use App\Service\Lpa\{Combined\FilterActiveActors,
     IsValidLpa,
     LpaDataFormatter,
     ResolveActor};
+use App\Service\ViewerCodes\ViewerCodeService;
 use App\Value\LpaUid;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\Utils;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -52,6 +55,7 @@ class CombinedLpaManagerTest extends TestCase
     private ViewerCodeActivityInterface&MockObject $viewerCodesActivityMock;
     private ViewerCodesInterface&MockObject $viewerCodesMock;
     private SessionLpaCacheInterface&MockObject $sessionLpaCacheMock;
+    private ViewerCodeService&MockObject $viewerCodeServiceMock;
 
     public function setUp(): void
     {
@@ -69,6 +73,7 @@ class CombinedLpaManagerTest extends TestCase
         $this->rejectInvalidLpaMock   = $this->createMock(RejectInvalidLpa::class);
         $this->loggerMock             = $this->createMock(LoggerInterface::class);
         $this->sessionLpaCacheMock    = $this->createMock(SessionLpaCacheInterface::class);
+        $this->viewerCodeServiceMock  = $this->createMock(ViewerCodeService::class);
         $this->sessionLpaCacheMock->method('lookupAsync')->willReturnCallback(
             static function (
                 array $uids,
@@ -149,6 +154,9 @@ class CombinedLpaManagerTest extends TestCase
             ->method('__invoke')
             ->with($dataStoreLpaResponse->getData())
             ->willReturn(true);
+        $this->viewerCodeServiceMock
+            ->expects($this->never())
+            ->method('getCodesForLpaAsync');
 
         $service = $this->getLpaService();
         $result  = $service->getAllActiveForUser($testUserId);
@@ -156,6 +164,7 @@ class CombinedLpaManagerTest extends TestCase
         $this->assertCount(1, $result);
         $this->assertArrayHasKey('token-2', $result);
         $this->assertArrayNotHasKey('token-3', $result);
+        $this->assertArrayNotHasKey('viewerCodes', $result['token-2']);
         $this->assertSame($result['token-2']['user-lpa-actor-token'], 'token-2');
         $this->assertEquals($dataStoreLpaResponse->getData(), $result['token-2']['lpa']);
     }
@@ -1222,6 +1231,95 @@ class CombinedLpaManagerTest extends TestCase
             : $service->getAllActiveForUser('user', $sessionId));
     }
 
+    #[Test]
+    public function it_should_fetch_viewer_codes_once_for_each_valid_lpa(): void
+    {
+        $siriusUid    = '700000000047';
+        $dataStoreUid = 'M-7890-0400-4000';
+        $siriusLpa    = new Lpa($this->loadTestSiriusLpaFixture(), new DateTimeImmutable('now'));
+        $dataStoreLpa = new Lpa($this->loadTestLpaStoreLpaFixture(), new DateTimeImmutable('now'));
+        $viewerCodes  = [
+            'viewerCodes'     => [['ViewerCode' => 'code']],
+            'activeCodeCount' => 1,
+        ];
+
+        $userLpaActorMapResponse = [
+            [
+                'Id'        => 'token-1',
+                'SiriusUid' => $siriusUid,
+                'ActorId'   => 1,
+                'Added'     => new DateTimeImmutable(),
+            ],
+            [
+                'Id'        => 'token-2',
+                'SiriusUid' => $siriusUid,
+                'ActorId'   => 2,
+                'Added'     => new DateTimeImmutable(),
+            ],
+            [
+                'Id'      => 'token-3',
+                'LpaUid'  => $dataStoreUid,
+                'ActorId' => 3,
+                'Added'   => new DateTimeImmutable(),
+            ],
+        ];
+
+        $this->userLpaActorMapInterfaceMock
+            ->method('getByUserId')
+            ->willReturn($userLpaActorMapResponse);
+        $this->resolveLpaTypesMock
+            ->method('__invoke')
+            ->willReturn([[$siriusUid, $siriusUid], [$dataStoreUid]]);
+        $this->siriusLpasMock
+            ->method('lookupAsync')
+            ->willReturnCallback(
+                fn (array $uids, ?callable $onLpa): PromiseInterface => $this->fulfilLookup(
+                    $uids,
+                    $siriusLpa,
+                    $onLpa,
+                ),
+            );
+        $this->dataStoreLpasMock
+            ->method('setOriginatorId')
+            ->willReturnSelf();
+        $this->dataStoreLpasMock
+            ->method('lookupAsync')
+            ->willReturnCallback(
+                fn (array $uids, ?callable $onLpa): PromiseInterface => $this->fulfilLookup(
+                    $uids,
+                    $dataStoreLpa,
+                    $onLpa,
+                ),
+            );
+        $this->isValidLpaMock
+            ->method('__invoke')
+            ->willReturnCallback(fn (object $lpaData): bool => $lpaData === $siriusLpa->getData());
+        $this->viewerCodeServiceMock
+            ->expects($this->once())
+            ->method('getCodesForLpaAsync')
+            ->with(new LpaUid($siriusUid))
+            ->willReturn(Create::promiseFor($viewerCodes));
+
+        $result = $this->getLpaService()->getAllActiveForUser('user-id', null, true);
+
+        $this->assertSame(['token-1', 'token-2'], array_keys($result));
+        $this->assertSame($viewerCodes['viewerCodes'], $result['token-1']['viewerCodes']);
+        $this->assertSame(1, $result['token-1']['activeCodeCount']);
+        $this->assertSame($viewerCodes['viewerCodes'], $result['token-2']['viewerCodes']);
+        $this->assertSame(1, $result['token-2']['activeCodeCount']);
+    }
+
+    /**
+     * Mimics a lookup that invokes the callback for every requested uid, and waits on what it returns
+     */
+    private function fulfilLookup(array $uids, LpaInterface $lpa, ?callable $onLpa): PromiseInterface
+    {
+        $callbacks = array_map(fn (string $uid): mixed => $onLpa !== null ? $onLpa($lpa, $uid) : null, $uids);
+
+        return Utils::all($callbacks)
+            ->then(fn (): array => [$uids[0] => $lpa]);
+    }
+
     private function getLpaService(): CombinedLpaManager
     {
         return new CombinedLpaManager(
@@ -1238,6 +1336,7 @@ class CombinedLpaManagerTest extends TestCase
             $this->rejectInvalidLpaMock,
             $this->loggerMock,
             $this->sessionLpaCacheMock,
+            $this->viewerCodeServiceMock,
         );
     }
 

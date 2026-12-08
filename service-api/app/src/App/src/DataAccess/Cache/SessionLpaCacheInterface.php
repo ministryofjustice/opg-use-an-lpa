@@ -12,14 +12,8 @@ use GuzzleHttp\Promise\PromiseInterface;
 interface SessionLpaCacheInterface
 {
     /**
-     * @param string[] $uids
-     * @param callable(list<string>): array<LpaInterface<LpaData>|LpaInterface<SiriusLpa>> $lookup
-     * @return array<LpaInterface<LpaData>|LpaInterface<SiriusLpa>>
-     */
-    public function lookup(array $uids, ?string $sessionId, callable $lookup): array;
-
-    /**
-     * Asynchronous version of {@see SessionLpaCacheInterface::lookup()}.
+     * Looks up LPAs from the session cache, using the lookup to fetch any that are missing. Without a session the
+     * cache is bypassed.
      *
      * The callback is invoked for each LPA, whether it was found in the cache or fetched using the lookup, and
      * LPAs fetched using the lookup are stored as each one becomes available.

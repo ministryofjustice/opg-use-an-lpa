@@ -16,12 +16,16 @@ use App\Value\LpaUid;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use GuzzleHttp\Promise\Create;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
+use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 
+#[CoversClass(ViewerCodeService::class)]
 class ViewerCodeServiceTest extends TestCase
 {
     use ProphecyTrait;
@@ -41,6 +45,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $this->assertInstanceOf(ViewerCodeService::class, $service);
@@ -91,6 +96,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $result = $service->addCode('user_actor_lpa_token', 'user_id', 'token name');
@@ -147,6 +153,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $result = $service->addCode('user_actor_lpa_token', 'user_id', 'token name');
@@ -185,6 +192,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $result = $service->addCode('user_actor_lpa_token', 'user_id', 'token name');
@@ -240,6 +248,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $result = $service->addCode('user_actor_lpa_token', 'user_id', 'token name');
@@ -317,6 +326,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $result = $service->addCode('user_actor_lpa_token', 'user_id', 'token name');
@@ -448,6 +458,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $codes = $service->getCodes('3f0455d4-611f-11ed-9b6a-0242ac120002', 'user_id');
@@ -501,6 +512,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $codes = $service->getCodes('user_actor_lpa_token', 'user_id');
@@ -543,6 +555,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $service->cancelCode('user_actor_lpa_token', 'user_id', '123412341234');
@@ -579,6 +592,7 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $service->cancelCode('user_actor_lpa_token', 'user_id', '123412341234');
@@ -619,8 +633,159 @@ class ViewerCodeServiceTest extends TestCase
             $userActorLpaRepoProphecy->reveal(),
             $paperVerificationCodesProphecy->reveal(),
             $loggerProphecy->reveal(),
+            $this->createStub(ClockInterface::class),
         );
 
         $service->cancelCode('user_actor_lpa_token', 'user_id', '123412341234');
+    }
+
+    #[Test]
+    public function it_should_fetch_lpa_codes_with_statuses_owners_and_active_count(): void
+    {
+        $lpaUid            = new LpaUid('700000000047');
+        $codes             = [
+            [
+                'ViewerCode'   => 'active-code',
+                'UserLpaActor' => 'token-1',
+                'Expires'      => '2026-01-16T23:59:59+00:00',
+            ],
+            [
+                'ViewerCode'   => 'expired-code',
+                'UserLpaActor' => 'token-1',
+                'Expires'      => '2026-01-14T23:59:59+00:00',
+            ],
+            [
+                'ViewerCode'   => 'cancelled-code',
+                'UserLpaActor' => '',
+                'CreatedBy'    => '9',
+                'Expires'      => '2026-01-16T23:59:59+00:00',
+                'Cancelled'    => '2026-01-10T12:00:00+00:00',
+            ],
+            [
+                'ViewerCode'   => 'expires-today-code',
+                'UserLpaActor' => 'token-1',
+                'Expires'      => '2026-01-15T23:59:59+00:00',
+            ],
+        ];
+        $codesWithStatuses = array_map(fn (array $code): array => $code + ['Viewed' => false], $codes);
+
+        $viewerCodes = $this->createMock(ViewerCodesInterface::class);
+        $viewerCodes
+            ->expects($this->once())
+            ->method('getCodesByLpaIdAsync')
+            ->with($lpaUid)
+            ->willReturn(Create::promiseFor($codes));
+
+        $viewerCodeActivity = $this->createMock(ViewerCodeActivityInterface::class);
+        $viewerCodeActivity
+            ->expects($this->once())
+            ->method('getStatusesForViewerCodesAsync')
+            ->with($codes)
+            ->willReturn(Create::promiseFor($codesWithStatuses));
+
+        $userLpaActorMap = $this->createMock(UserLpaActorMapInterface::class);
+        $userLpaActorMap
+            ->expects($this->once())
+            ->method('getAsync')
+            ->with('token-1')
+            ->willReturn(Create::promiseFor(['Id' => 'token-1', 'ActorId' => 1]));
+
+        $clock = $this->createStub(ClockInterface::class);
+        $clock->method('now')->willReturn(new DateTimeImmutable('2026-01-15T10:00:00+00:00'));
+
+        $service = new ViewerCodeService(
+            $viewerCodes,
+            $viewerCodeActivity,
+            $userLpaActorMap,
+            $this->createStub(PaperVerificationCodesInterface::class),
+            $this->createStub(LoggerInterface::class),
+            $clock,
+        );
+
+        $result = $service->getCodesForLpaAsync($lpaUid)->wait();
+
+        $this->assertSame(
+            [
+                'viewerCodes'     => [
+                    $codesWithStatuses[0] +
+            ['ActorId' => 1],
+                    $codesWithStatuses[1] +
+            ['ActorId' => 1],
+                    $codesWithStatuses[2] +
+            ['ActorId' => '9'],
+                    $codesWithStatuses[3] +
+            ['ActorId' => 1],
+                ],
+                'activeCodeCount' => 2,
+            ],
+            $result,
+        );
+    }
+
+    #[Test]
+    public function it_should_log_when_a_code_owner_cannot_be_found(): void
+    {
+        $codes = [
+            [
+                'ViewerCode'   => 'code',
+                'UserLpaActor' => 'missing-token',
+                'Expires'      => '2026-01-16T23:59:59+00:00',
+                'Viewed'       => false,
+            ],
+        ];
+
+        $viewerCodes = $this->createStub(ViewerCodesInterface::class);
+        $viewerCodes->method('getCodesByLpaIdAsync')->willReturn(Create::promiseFor($codes));
+
+        $viewerCodeActivity = $this->createStub(ViewerCodeActivityInterface::class);
+        $viewerCodeActivity->method('getStatusesForViewerCodesAsync')->willReturn(Create::promiseFor($codes));
+
+        $userLpaActorMap = $this->createStub(UserLpaActorMapInterface::class);
+        $userLpaActorMap->method('getAsync')->willReturn(Create::promiseFor(null));
+
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger
+            ->expects($this->once())
+            ->method('error')
+            ->with($this->anything(), ['token' => 'missing-token']);
+
+        $clock = $this->createStub(ClockInterface::class);
+        $clock->method('now')->willReturn(new DateTimeImmutable('2026-01-15T10:00:00+00:00'));
+
+        $service = new ViewerCodeService(
+            $viewerCodes,
+            $viewerCodeActivity,
+            $userLpaActorMap,
+            $this->createStub(PaperVerificationCodesInterface::class),
+            $logger,
+            $clock,
+        );
+
+        $result = $service->getCodesForLpaAsync(new LpaUid('700000000047'))->wait();
+
+        $this->assertSame(['viewerCodes' => $codes, 'activeCodeCount' => 1], $result);
+    }
+
+    #[Test]
+    public function it_should_not_fetch_statuses_when_an_lpa_has_no_codes(): void
+    {
+        $viewerCodes = $this->createStub(ViewerCodesInterface::class);
+        $viewerCodes->method('getCodesByLpaIdAsync')->willReturn(Create::promiseFor([]));
+
+        $viewerCodeActivity = $this->createMock(ViewerCodeActivityInterface::class);
+        $viewerCodeActivity->expects($this->never())->method('getStatusesForViewerCodesAsync');
+
+        $service = new ViewerCodeService(
+            $viewerCodes,
+            $viewerCodeActivity,
+            $this->createStub(UserLpaActorMapInterface::class),
+            $this->createStub(PaperVerificationCodesInterface::class),
+            $this->createStub(LoggerInterface::class),
+            $this->createStub(ClockInterface::class),
+        );
+
+        $result = $service->getCodesForLpaAsync(new LpaUid('700000000047'))->wait();
+
+        $this->assertSame(['viewerCodes' => [], 'activeCodeCount' => 0], $result);
     }
 }
