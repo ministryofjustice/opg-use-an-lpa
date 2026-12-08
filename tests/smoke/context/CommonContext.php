@@ -109,10 +109,10 @@ class CommonContext implements Context
         $this->ui->assertPageContainsText('atwrneiaeth arhosol');
     }
 
-    #[Given('I fetch the healthcheck endpoint')]
-    public function iFetchTheHealthcheckEndpoint(): void
+    #[Given('I fetch the health check endpoint :path')]
+    public function iFetchTheHealthCheckEndpoint(string $path): void
     {
-        $this->ui->visit('/healthcheck');
+        $this->ui->visit($path);
     }
 
     #[Then('/^I receive headers that describe a content security policy$/')]
@@ -204,6 +204,13 @@ class CommonContext implements Context
         $this->assertExactUrl($startpage);
     }
 
+    #[Then('the container is declared healthy')]
+    public function theContainerIsDeclaredHealthy(): void
+    {
+        Assert::assertSame(StatusCodeInterface::STATUS_OK, $this->ui->getSession()->getStatusCode());
+        $this->ui->assertPageContainsText('pong');
+    }
+
     #[Then('I see JSON output')]
     public function iSeeJsonOutput(): void
     {
@@ -215,8 +222,8 @@ class CommonContext implements Context
     {
         $this->responseJson = $this->assertJsonResponse();
 
-        $this->itContainsAKeyValuePair('overall_healthy');
-        Assert::assertTrue($this->responseJson['overall_healthy']);
+        $this->itContainsAKeyValuePair('healthy');
+        Assert::assertTrue($this->responseJson['healthy']);
     }
 
     #[Then('it contains a :key key\/value pair')]

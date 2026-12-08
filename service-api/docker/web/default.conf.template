@@ -51,6 +51,18 @@ server {
         try_files $uri /index.php$is_args$args;
     }
 
+    # Container health check (OPG ADR-007). Answered by PHP-FPM's built-in ping so that it proves nginx and
+    # PHP-FPM are running and connected, without executing application code or touching external services.
+    location = /health-check {
+        access_log off;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_NAME     /ping;
+        fastcgi_param SCRIPT_FILENAME /ping;
+        fastcgi_connect_timeout 2s;
+        fastcgi_read_timeout    2s;
+        fastcgi_pass  ${APP_HOST}:${APP_PORT};
+    }
+
     # redirect server error pages to the static page /50x.html
     #
     error_page   500 502 503 504  /50x.html;

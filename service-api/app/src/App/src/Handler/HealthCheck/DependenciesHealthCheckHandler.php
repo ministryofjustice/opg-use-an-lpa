@@ -2,11 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Handler;
+namespace App\Handler\HealthCheck;
 
 use App\DataAccess\ApiGateway\RequestSignerFactory;
 use App\DataAccess\ApiGateway\SignatureType;
-use App\DataAccess\Repository\ActorUsersInterface;
 use App\Exception\RequestSigningException;
 use Fig\Http\Message\StatusCodeInterface;
 use Laminas\Diactoros\Response\JsonResponse;
@@ -18,13 +17,17 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Throwable;
 
-final class HealthcheckHandler implements RequestHandlerInterface
+/**
+ * Dependency health check as defined by OPG ADR-007.
+ *
+ * Reports the status of services outside the Use a Lasting Power of Attorney service boundary.
+ */
+final class DependenciesHealthCheckHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly ClientInterface $httpClient,
         private readonly RequestFactoryInterface $requestFactory,
         private readonly RequestSignerFactory $requestSignerFactory,
-        private readonly ActorUsersInterface $actorUsers,
         private readonly string $version,
         private readonly string $siriusApiUrl,
         private readonly string $lpaStoreApiUrl,
@@ -35,27 +38,28 @@ final class HealthcheckHandler implements RequestHandlerInterface
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        $data = [
-            'version'        => $this->version,
+        $dependencies = [
             'sirius_api'     => $this->stopwatch($this->checkSiriusEndpoint(...)),
             'lpa_store_api'  => $this->stopwatch($this->checkLpaStoreEndpoint(...)),
-            'dynamo'         => $this->stopwatch($this->checkDynamoEndpoint(...)),
             'lpa_codes_api'  => $this->stopwatch($this->checkCodesApiEndpoint(...)),
             'iap_images_api' => $this->stopwatch($this->checkIapImagesApi(...)),
         ];
 
-        $data['healthy'] = $this->isHealthy($data);
+        $healthy = array_reduce(
+            $dependencies,
+            fn (bool $carry, array $dependency): bool => $carry && $dependency['healthy'],
+            true,
+        );
 
-        return new JsonResponse($data);
-    }
-
-    private function isHealthy(array $data): bool
-    {
-        return $data['sirius_api']['healthy']
-            && $data['dynamo']['healthy']
-            && $data['lpa_store_api']['healthy']
-            && $data['lpa_codes_api']['healthy']
-            && $data['iap_images_api']['healthy'];
+        return new JsonResponse(
+            [
+                'version' => $this->version, ...$dependencies,
+                'healthy' => $healthy,
+            ],
+            $healthy
+                ? StatusCodeInterface::STATUS_OK
+                : StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE,
+        );
     }
 
     /**
@@ -117,52 +121,23 @@ final class HealthcheckHandler implements RequestHandlerInterface
         return $this->apiCall($request);
     }
 
-    private function checkDynamoEndpoint(): array
-    {
-        $data = [];
-
-        try {
-            $this->actorUsers->get('XXXXXXXXXXXX');
-
-            $data['healthy'] = true;
-        } catch (Throwable $e) {
-            if ($e->getMessage() === 'User not found') {
-                $data['healthy'] = true;
-            } else {
-                $data['healthy'] = false;
-                $data['message'] = $e->getMessage();
-            }
-        }
-
-        return $data;
-    }
-
     /**
-     * @param RequestInterface $signedRequest
      * @return array{healthy: bool}
      */
     private function apiCall(RequestInterface $signedRequest): array
     {
-        $data = [];
-
         try {
             $response = $this->httpClient->sendRequest($signedRequest);
 
-            if ($response->getStatusCode() === StatusCodeInterface::STATUS_OK) {
-                $data['healthy'] = true;
-            } else {
-                $data['healthy'] = false;
-            }
+            return ['healthy' => $response->getStatusCode() === StatusCodeInterface::STATUS_OK];
         } catch (Throwable) {
-            $data['healthy'] = false;
+            return ['healthy' => false];
         }
-
-        return $data;
     }
 
     /**
-     * @param callable $functionToTime
-     * @return array{response_time: float}
+     * @param callable(): array{healthy: bool} $functionToTime
+     * @return array{healthy: bool, response_time: float}
      */
     private function stopwatch(callable $functionToTime): array
     {
