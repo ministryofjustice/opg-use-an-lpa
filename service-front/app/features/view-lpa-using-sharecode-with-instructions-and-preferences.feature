@@ -34,8 +34,8 @@ Feature: View an LPA via sharecode with instructions and preferences
     Given the LPA does not have instructions or preferences
     When I enter an organisation name and confirm the LPA is correct
     Then I can see the full details of the valid LPA
-    And preferences will show “no”
-    And instructions will show “no”
+    And preferences will show no
+    And instructions will show no
 
   @ui
   Scenario: The viewer can see waiting message and image for instructions and preferences images that aren't ready yet
