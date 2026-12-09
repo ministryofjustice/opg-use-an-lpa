@@ -424,7 +424,7 @@ resource "aws_cloudwatch_metric_alarm" "memory_usage_anomaly" {
 
 resource "aws_cloudwatch_metric_alarm" "download_summary_anomaly" {
   count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
-  actions_enabled     = false
+  actions_enabled     = true
   alarm_description   = "Anomaly detection for LPA summary downloads"
   alarm_name          = "${var.environment_name}-download-summary-anomaly"
   datapoints_to_alarm = 2
@@ -458,7 +458,7 @@ resource "aws_cloudwatch_metric_alarm" "download_summary_anomaly" {
 
 resource "aws_cloudwatch_metric_alarm" "account_deleted_anomaly" {
   count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
-  actions_enabled     = false
+  actions_enabled     = true
   alarm_description   = "Anomaly detection for deleted accounts"
   alarm_name          = "${var.environment_name}-account-deleted-anomaly"
   datapoints_to_alarm = 2
@@ -492,7 +492,7 @@ resource "aws_cloudwatch_metric_alarm" "account_deleted_anomaly" {
 
 resource "aws_cloudwatch_metric_alarm" "viewer_share_code_not_found_anomaly" {
   count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
-  actions_enabled     = false
+  actions_enabled     = true
   alarm_description   = "Anomaly detection for share codes not found by viewer users"
   alarm_name          = "${var.environment_name}-viewer-share-code-not-found-anomaly"
   datapoints_to_alarm = 2
@@ -525,7 +525,7 @@ resource "aws_cloudwatch_metric_alarm" "viewer_share_code_not_found_anomaly" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "viewer_code_failure_rate_limit" {
-  actions_enabled     = false
+  actions_enabled     = true
   alarm_name          = "${var.environment_name}_viewer_code_failure_rate_limit"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
   alarm_description   = "Viewer users rate limited after repeated failed share code attempts"
