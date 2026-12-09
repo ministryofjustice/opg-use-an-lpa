@@ -456,37 +456,22 @@ resource "aws_cloudwatch_metric_alarm" "download_summary_anomaly" {
   provider = aws.region
 }
 
-resource "aws_cloudwatch_metric_alarm" "account_deleted_anomaly" {
+resource "aws_cloudwatch_metric_alarm" "account_deleted" {
   count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
   actions_enabled     = true
-  alarm_description   = "Anomaly detection for deleted accounts"
-  alarm_name          = "${var.environment_name}-account-deleted-anomaly"
-  datapoints_to_alarm = 2
-  evaluation_periods  = 3
-  threshold_metric_id = "ad1"
-  comparison_operator = "GreaterThanUpperThreshold"
+  alarm_name          = "${var.environment_name}_account_deleted"
+  alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  alarm_description   = "High number of accounts deleted"
+  metric_name         = "account_deleted_event"
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  period              = 300
+  evaluation_periods  = 1
+  datapoints_to_alarm = 1
+  statistic           = "Sum"
+  threshold           = 5
+  namespace           = "${var.environment_name}_events"
+  treat_missing_data  = "notBreaching"
 
-  insufficient_data_actions = []
-  treat_missing_data        = "notBreaching"
-
-  alarm_actions = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  ok_actions    = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  metric_query {
-    id          = "ad1"
-    expression  = "ANOMALY_DETECTION_BAND(m1, 4)"
-    label       = "Account deleted anomaly detection band"
-    return_data = true
-  }
-  metric_query {
-    id          = "m1"
-    return_data = true
-    metric {
-      metric_name = "account_deleted_event"
-      namespace   = "${var.environment_name}_events"
-      period      = 300
-      stat        = "Sum"
-    }
-  }
   provider = aws.region
 }
 
