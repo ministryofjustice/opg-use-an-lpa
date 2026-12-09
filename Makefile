@@ -212,6 +212,11 @@ playwright-test: ##@playright Runs playwright tests suite.
 	$(COMPOSE) run --rm playwright-tests test
 .PHONY: playwright-test
 
+playwright-test-use-an-lpa: ##@playwright Runs Use an LPA playwright tests against the local stack.
+	$(COMPOSE) build playwright-tests
+	$(COMPOSE) run --rm playwright-tests test:use-an-lpa
+.PHONY: playwright-test-use-an-lpa
+
 playwright-report: ##@playwright Shows report of last run in the browser.
 	$(COMPOSE) build playwright-tests
 	$(COMPOSE) run --rm -p 9323:9323 playwright-tests show-report

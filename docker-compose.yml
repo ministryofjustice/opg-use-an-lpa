@@ -269,6 +269,8 @@ services:
       ADMIN_URL: http://admin-webserver:8080
       API_URL: http://api-webserver:8080
       ADMIN_API_CLIENT_SECRET: "api-admin-key"
+      ACTOR_URL: https://localhost:9042
+      CHROMIUM_HOST_RESOLVER_RULES: "MAP localhost:9042 proxy:9042, MAP localhost:4013 mock-one-login:8080"
     image: playwright-check
     container_name: playwright-report
     restart: "no"
