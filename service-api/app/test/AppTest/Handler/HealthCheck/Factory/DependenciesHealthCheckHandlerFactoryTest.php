@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
+use Psr\Log\LoggerInterface;
 
 #[CoversClass(DependenciesHealthCheckHandlerFactory::class)]
 class DependenciesHealthCheckHandlerFactoryTest extends TestCase
@@ -33,6 +34,7 @@ class DependenciesHealthCheckHandlerFactoryTest extends TestCase
                             'codes_api'          => ['endpoint' => 'localhost'],
                             'iap_images_api'     => ['endpoint' => 'localhost'],
                             'lpa_data_store_api' => ['endpoint' => 'localhost'],
+                            'one_login'          => ['discovery_url' => 'localhost'],
                         ],
                     ],
                     [
@@ -46,6 +48,10 @@ class DependenciesHealthCheckHandlerFactoryTest extends TestCase
                     [
                         RequestSignerFactory::class,
                         $this->createStub(RequestSignerFactory::class),
+                    ],
+                    [
+                        LoggerInterface::class,
+                        $this->createStub(LoggerInterface::class),
                     ],
                 ]
             );

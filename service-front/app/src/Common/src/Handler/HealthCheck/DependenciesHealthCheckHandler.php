@@ -26,15 +26,15 @@ final class DependenciesHealthCheckHandler implements RequestHandlerInterface
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        $dependencies = $this->apiHealthCheck->check('/health-check/dependencies');
+        $dependencies = $this->apiHealthCheck->check('/health-check/dependencies', 'ok');
 
         return new JsonResponse(
             [
-                'healthy'      => $dependencies['healthy'],
+                'ok'           => $dependencies['ok'],
                 'version'      => $this->version,
                 'dependencies' => $dependencies,
             ],
-            $dependencies['healthy']
+            $dependencies['ok']
                 ? StatusCodeInterface::STATUS_OK
                 : StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE,
             [],

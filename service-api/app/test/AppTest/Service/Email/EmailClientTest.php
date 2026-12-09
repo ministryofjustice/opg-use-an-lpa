@@ -9,6 +9,7 @@ use App\Service\Email\EmailClient;
 use DateTime;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
 
@@ -141,5 +142,21 @@ class EmailClientTest extends TestCase
             $referenceNumber,
             $letterExpectedDate
         );
+    }
+
+    #[Test]
+    public function health_check_fetches_a_template_without_sending_an_email(): void
+    {
+        $this->notifyClientProphecy
+            ->getTemplate(EmailClient::TEMPLATE_ID_ACTIVATION_KEY_REQUEST_CONFIRMATION[EmailClient::EN_LOCALE])
+            ->shouldBeCalledOnce()
+            ->willReturn([]);
+        $this->notifyClientProphecy
+            ->sendEmail(Argument::cetera())
+            ->shouldNotBeCalled();
+
+        $emailClient = new EmailClient($this->notifyClientProphecy->reveal());
+
+        $emailClient->healthCheck();
     }
 }

@@ -226,6 +226,15 @@ class CommonContext implements Context
         Assert::assertTrue($this->responseJson['healthy']);
     }
 
+    #[Then('the service dependencies are declared ok')]
+    public function theServiceDependenciesAreDeclaredOk(): void
+    {
+        $this->responseJson = $this->assertJsonResponse();
+
+        $this->itContainsAKeyValuePair('ok');
+        Assert::assertTrue($this->responseJson['ok']);
+    }
+
     #[Then('it contains a :key key\/value pair')]
     public function itContainsAKeyValuePair(string $key): void
     {

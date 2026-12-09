@@ -16,10 +16,15 @@ Feature: Check status of the service
     And the service is declared healthy
 
     Examples:
-      | path                       |
-      | /health-check/service      |
-      | /health-check/dependencies |
-      | /healthcheck               |
+      | path                  |
+      | /health-check/service |
+      | /healthcheck          |
+
+  @smoke
+  Scenario: I want to check the health of the service dependencies
+    Given I fetch the health check endpoint "/health-check/dependencies"
+    Then I see JSON output
+    And the service dependencies are declared ok
 
   @smoke
   Scenario: I want to discover the service version

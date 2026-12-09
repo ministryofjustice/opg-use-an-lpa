@@ -52,8 +52,8 @@ class ApiHealthCheckTest extends TestCase
     {
         $response = new JsonResponse(
             [
-                'healthy'    => false,
-                'sirius_api' => ['healthy' => false],
+                'ok'         => false,
+                'sirius_api' => ['ok' => false],
             ],
             StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE,
         );
@@ -63,10 +63,10 @@ class ApiHealthCheckTest extends TestCase
             ->method('httpGet')
             ->willThrowException(ApiException::create(null, $response));
 
-        $result = (new ApiHealthCheck($apiClient))->check('/health-check/dependencies');
+        $result = (new ApiHealthCheck($apiClient))->check('/health-check/dependencies', 'ok');
 
-        $this->assertFalse($result['healthy']);
-        $this->assertSame(['healthy' => false], $result['sirius_api']);
+        $this->assertFalse($result['ok']);
+        $this->assertSame(['ok' => false], $result['sirius_api']);
         $this->assertArrayHasKey('response_time', $result);
     }
 
@@ -95,5 +95,19 @@ class ApiHealthCheckTest extends TestCase
         $result = (new ApiHealthCheck($apiClient))->check('/health-check/service');
 
         $this->assertFalse($result['healthy']);
+    }
+
+    #[Test]
+    public function it_normalises_the_given_status_key(): void
+    {
+        $apiClient = $this->createStub(ApiClient::class);
+        $apiClient
+            ->method('httpGet')
+            ->willReturn(['ok' => true]);
+
+        $result = (new ApiHealthCheck($apiClient))->check('/health-check/dependencies', 'ok');
+
+        $this->assertTrue($result['ok']);
+        $this->assertArrayNotHasKey('healthy', $result);
     }
 }

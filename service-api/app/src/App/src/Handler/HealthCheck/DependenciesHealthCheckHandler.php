@@ -7,63 +7,80 @@ namespace App\Handler\HealthCheck;
 use App\DataAccess\ApiGateway\RequestSignerFactory;
 use App\DataAccess\ApiGateway\SignatureType;
 use App\Exception\RequestSigningException;
+use App\Service\Email\EmailClient;
+use Closure;
 use Fig\Http\Message\StatusCodeInterface;
 use Laminas\Diactoros\Response\JsonResponse;
+use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Psr\Log\LoggerInterface;
 use Throwable;
 
 /**
  * Dependency health check as defined by OPG ADR-007.
  *
  * Reports the status of services outside the Use a Lasting Power of Attorney service boundary.
+ *
+ * @psalm-type DependencyResult = array{ok: bool, details: array{response_code?: int, response_time?: float}}
  */
 final class DependenciesHealthCheckHandler implements RequestHandlerInterface
 {
+    /**
+     * @param Closure(): EmailClient $emailClientFactory Resolved when checked so that missing Notify configuration is
+     *                                                 reported as a failed dependency rather than an error
+     */
     public function __construct(
         private readonly ClientInterface $httpClient,
         private readonly RequestFactoryInterface $requestFactory,
         private readonly RequestSignerFactory $requestSignerFactory,
+        private readonly Closure $emailClientFactory,
+        private readonly LoggerInterface $logger,
         private readonly string $version,
         private readonly string $siriusApiUrl,
         private readonly string $lpaStoreApiUrl,
         private readonly string $codesApiUrl,
         private readonly string $iapImagesApiUrl,
+        private readonly string $oneLoginDiscoveryUrl,
     ) {
     }
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         $dependencies = [
-            'sirius_api'     => $this->stopwatch($this->checkSiriusEndpoint(...)),
-            'lpa_store_api'  => $this->stopwatch($this->checkLpaStoreEndpoint(...)),
-            'lpa_codes_api'  => $this->stopwatch($this->checkCodesApiEndpoint(...)),
-            'iap_images_api' => $this->stopwatch($this->checkIapImagesApi(...)),
+            'sirius_api'     => $this->check('sirius_api', $this->checkSiriusEndpoint(...)),
+            'lpa_store_api'  => $this->check('lpa_store_api', $this->checkLpaStoreEndpoint(...)),
+            'lpa_codes_api'  => $this->check('lpa_codes_api', $this->checkCodesApiEndpoint(...)),
+            'iap_images_api' => $this->check('iap_images_api', $this->checkIapImagesApi(...)),
+            'one_login'      => $this->check('one_login', $this->checkOneLogin(...)),
+            'notify'         => $this->check('notify', $this->checkNotify(...)),
         ];
 
-        $healthy = array_reduce(
+        $ok = array_reduce(
             $dependencies,
-            fn (bool $carry, array $dependency): bool => $carry && $dependency['healthy'],
+            fn (bool $carry, array $dependency): bool => $carry && $dependency['ok'],
             true,
         );
 
         return new JsonResponse(
             [
-                'version' => $this->version, ...$dependencies,
-                'healthy' => $healthy,
+                'ok'      => $ok,
+                'version' => $this->version,
+                ...$dependencies,
             ],
-            $healthy
+            $ok
                 ? StatusCodeInterface::STATUS_OK
                 : StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE,
         );
     }
 
     /**
-     * @throws RequestSigningException
+     * @return DependencyResult
+     * @throws RequestSigningException|ClientExceptionInterface
      */
     private function checkIapImagesApi(): array
     {
@@ -71,13 +88,13 @@ final class DependenciesHealthCheckHandler implements RequestHandlerInterface
             'GET',
             sprintf('%s/v1/healthcheck', $this->iapImagesApiUrl),
         );
-        $request = ($this->requestSignerFactory)()->sign($request);
 
-        return $this->apiCall($request);
+        return $this->httpCheck(($this->requestSignerFactory)()->sign($request));
     }
 
     /**
-     * @throws RequestSigningException
+     * @return DependencyResult
+     * @throws RequestSigningException|ClientExceptionInterface
      */
     private function checkSiriusEndpoint(): array
     {
@@ -85,13 +102,13 @@ final class DependenciesHealthCheckHandler implements RequestHandlerInterface
             'GET',
             sprintf('%s/v1/healthcheck', $this->siriusApiUrl),
         );
-        $request = ($this->requestSignerFactory)()->sign($request);
 
-        return $this->apiCall($request);
+        return $this->httpCheck(($this->requestSignerFactory)()->sign($request));
     }
 
     /**
-     * @throws RequestSigningException
+     * @return DependencyResult
+     * @throws RequestSigningException|ClientExceptionInterface
      */
     private function checkCodesApiEndpoint(): array
     {
@@ -99,13 +116,13 @@ final class DependenciesHealthCheckHandler implements RequestHandlerInterface
             'GET',
             sprintf('%s/v1/healthcheck', $this->codesApiUrl),
         );
-        $request = ($this->requestSignerFactory)()->sign($request);
 
-        return $this->apiCall($request);
+        return $this->httpCheck(($this->requestSignerFactory)()->sign($request));
     }
 
     /**
-     * @throws RequestSigningException
+     * @return DependencyResult
+     * @throws RequestSigningException|ClientExceptionInterface
      */
     private function checkLpaStoreEndpoint(): array
     {
@@ -113,40 +130,80 @@ final class DependenciesHealthCheckHandler implements RequestHandlerInterface
             'GET',
             sprintf('%s/health-check', $this->lpaStoreApiUrl),
         );
-        $request = ($this->requestSignerFactory)(
-            SignatureType::DataStoreLpas,
-            'use-an-lpa-api-healthcheck'
-        )->sign($request);
+        $signer  = ($this->requestSignerFactory)(SignatureType::DataStoreLpas, 'use-an-lpa-api-healthcheck');
 
-        return $this->apiCall($request);
+        return $this->httpCheck($signer->sign($request));
     }
 
     /**
-     * @return array{healthy: bool}
+     * Fetches the OpenID discovery document that the authentication flow relies upon.
+     *
+     * @return DependencyResult
+     * @throws ClientExceptionInterface
      */
-    private function apiCall(RequestInterface $signedRequest): array
+    private function checkOneLogin(): array
     {
-        try {
-            $response = $this->httpClient->sendRequest($signedRequest);
-
-            return ['healthy' => $response->getStatusCode() === StatusCodeInterface::STATUS_OK];
-        } catch (Throwable) {
-            return ['healthy' => false];
-        }
+        return $this->httpCheck($this->requestFactory->createRequest('GET', $this->oneLoginDiscoveryUrl));
     }
 
     /**
-     * @param callable(): array{healthy: bool} $functionToTime
-     * @return array{healthy: bool, response_time: float}
+     * @return DependencyResult
      */
-    private function stopwatch(callable $functionToTime): array
+    private function checkNotify(): array
+    {
+        ($this->emailClientFactory)()->healthCheck();
+
+        return [
+            'ok'      => true,
+            'details' => [],
+        ];
+    }
+
+    /**
+     * @return DependencyResult
+     * @throws ClientExceptionInterface
+     */
+    private function httpCheck(RequestInterface $request): array
+    {
+        $response = $this->httpClient->sendRequest($request);
+
+        return [
+            'ok'      => $response->getStatusCode() === StatusCodeInterface::STATUS_OK,
+            'details' => ['response_code' => $response->getStatusCode()],
+        ];
+    }
+
+    /**
+     * Runs a dependency check, timing it and treating any exception as the dependency being unavailable. The
+     * failure reason is logged rather than returned as this endpoint is publicly accessible.
+     *
+     * @param callable(): DependencyResult $dependencyCheck
+     * @return DependencyResult
+     */
+    private function check(string $dependency, callable $dependencyCheck): array
     {
         $start = microtime(true);
 
-        $data = $functionToTime();
+        try {
+            $result = $dependencyCheck();
+        } catch (Throwable $e) {
+            $this->logger->error(
+                'Dependency health check for {dependency} failed: {message}',
+                [
+                    'dependency' => $dependency,
+                    'message'    => $e->getMessage(),
+                    'exception'  => $e,
+                ],
+            );
 
-        $data['response_time'] = round(microtime(true) - $start, 3);
+            $result = [
+                'ok'      => false,
+                'details' => [],
+            ];
+        }
 
-        return $data;
+        $result['details']['response_time'] = round(microtime(true) - $start, 3);
+
+        return $result;
     }
 }

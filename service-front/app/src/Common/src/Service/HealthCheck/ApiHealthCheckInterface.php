@@ -9,7 +9,8 @@ interface ApiHealthCheckInterface
     /**
      * Fetches the health check found at the given API path.
      *
-     * @return array{healthy: bool, response_time: float, ...}
+     * @param string $statusKey The key the API uses to report its overall status, which is normalised to a bool
+     * @return array<string, mixed> The API response, with the status key and a response_time added
      */
-    public function check(string $path): array;
+    public function check(string $path, string $statusKey = 'healthy'): array;
 }
