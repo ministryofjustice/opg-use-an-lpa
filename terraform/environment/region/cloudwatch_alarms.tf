@@ -525,6 +525,7 @@ resource "aws_cloudwatch_metric_alarm" "viewer_share_code_not_found_anomaly" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "viewer_code_failure_rate_limit" {
+  count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
   actions_enabled     = true
   alarm_name          = "${var.environment_name}_viewer_code_failure_rate_limit"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
@@ -532,10 +533,10 @@ resource "aws_cloudwatch_metric_alarm" "viewer_code_failure_rate_limit" {
   metric_name         = "viewer_code_failure_rate_limit_event"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   period              = 300
-  evaluation_periods  = 1
-  datapoints_to_alarm = 1
+  evaluation_periods  = 3
+  datapoints_to_alarm = 2
   statistic           = "Sum"
-  threshold           = 5
+  threshold           = 4
   namespace           = "${var.environment_name}_events"
   treat_missing_data  = "notBreaching"
 
