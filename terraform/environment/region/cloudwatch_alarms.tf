@@ -422,6 +422,127 @@ resource "aws_cloudwatch_metric_alarm" "memory_usage_anomaly" {
   provider = aws.region
 }
 
+resource "aws_cloudwatch_metric_alarm" "download_summary_anomaly" {
+  count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
+  actions_enabled     = true
+  alarm_description   = "Anomaly detection for LPA summary downloads"
+  alarm_name          = "${var.environment_name}-download-summary-anomaly"
+  datapoints_to_alarm = 2
+  evaluation_periods  = 3
+  threshold_metric_id = "ad1"
+  comparison_operator = "GreaterThanUpperThreshold"
+
+  insufficient_data_actions = []
+  treat_missing_data        = "notBreaching"
+
+  alarm_actions = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  ok_actions    = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  metric_query {
+    id          = "ad1"
+    expression  = "ANOMALY_DETECTION_BAND(m1, 4)"
+    label       = "Download summary anomaly detection band"
+    return_data = true
+  }
+  metric_query {
+    id          = "m1"
+    return_data = true
+    metric {
+      metric_name = "download_summary_event"
+      namespace   = "${var.environment_name}_events"
+      period      = 300
+      stat        = "Sum"
+    }
+  }
+  provider = aws.region
+}
+
+resource "aws_cloudwatch_metric_alarm" "account_deleted_anomaly" {
+  count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
+  actions_enabled     = true
+  alarm_description   = "Anomaly detection for deleted accounts"
+  alarm_name          = "${var.environment_name}-account-deleted-anomaly"
+  datapoints_to_alarm = 2
+  evaluation_periods  = 3
+  threshold_metric_id = "ad1"
+  comparison_operator = "GreaterThanUpperThreshold"
+
+  insufficient_data_actions = []
+  treat_missing_data        = "notBreaching"
+
+  alarm_actions = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  ok_actions    = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  metric_query {
+    id          = "ad1"
+    expression  = "ANOMALY_DETECTION_BAND(m1, 4)"
+    label       = "Account deleted anomaly detection band"
+    return_data = true
+  }
+  metric_query {
+    id          = "m1"
+    return_data = true
+    metric {
+      metric_name = "account_deleted_event"
+      namespace   = "${var.environment_name}_events"
+      period      = 300
+      stat        = "Sum"
+    }
+  }
+  provider = aws.region
+}
+
+resource "aws_cloudwatch_metric_alarm" "viewer_share_code_not_found_anomaly" {
+  count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
+  actions_enabled     = true
+  alarm_description   = "Anomaly detection for share codes not found by viewer users"
+  alarm_name          = "${var.environment_name}-viewer-share-code-not-found-anomaly"
+  datapoints_to_alarm = 2
+  evaluation_periods  = 3
+  threshold_metric_id = "ad1"
+  comparison_operator = "GreaterThanUpperThreshold"
+
+  insufficient_data_actions = []
+  treat_missing_data        = "notBreaching"
+
+  alarm_actions = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  ok_actions    = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  metric_query {
+    id          = "ad1"
+    expression  = "ANOMALY_DETECTION_BAND(m1, 4)"
+    label       = "Share code not found anomaly detection band"
+    return_data = true
+  }
+  metric_query {
+    id          = "m1"
+    return_data = true
+    metric {
+      metric_name = "view_lpa_share_code_not_found_event"
+      namespace   = "${var.environment_name}_events"
+      period      = 300
+      stat        = "Sum"
+    }
+  }
+  provider = aws.region
+}
+
+resource "aws_cloudwatch_metric_alarm" "viewer_code_failure_rate_limit" {
+  count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
+  actions_enabled     = true
+  alarm_name          = "${var.environment_name}_viewer_code_failure_rate_limit"
+  alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  alarm_description   = "Viewer users rate limited after repeated failed share code attempts"
+  metric_name         = "viewer_code_failure_rate_limit_event"
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  period              = 300
+  evaluation_periods  = 3
+  datapoints_to_alarm = 2
+  statistic           = "Sum"
+  threshold           = 4
+  namespace           = "${var.environment_name}_events"
+  treat_missing_data  = "notBreaching"
+
+  provider = aws.region
+}
+
 locals {
   ecs_services = {
     actor     = aws_ecs_service.use.name
