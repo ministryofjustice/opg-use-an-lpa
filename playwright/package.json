@@ -1,7 +1,7 @@
 {
-  "name": "opg-digideps-end-to-end-tests",
+  "name": "opg-use-an-lpa-playwright-tests",
   "version": "1.0.0",
-  "description": "End-to-end tests for Digideps: Managed by opg-org-infra &amp; Terraform",
+  "description": "Playwright tests for Use An LPA: Managed by opg-org-infra &amp; Terraform",
   "scripts": {
     "lint": "eslint .",
     "lint-fix": "eslint --fix .",
