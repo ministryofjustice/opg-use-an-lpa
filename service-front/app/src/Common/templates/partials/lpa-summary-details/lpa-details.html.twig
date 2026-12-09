@@ -2,74 +2,85 @@
 <dl class="govuk-summary-list govuk-summary-list--no-border">
     {% if lpa.caseSubtype == "pfa" %}
         <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">{% trans %}When can the <abbr
-                        title="lasting power of attorney">LPA</abbr> be used?{% endtrans %}</dt>
+            <dt class="govuk-summary-list__key">
+                {% trans %}
+                    lpa-summary.lpa-details.label-when-can-be-used
+                {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+            </dt>
             <dd class="govuk-summary-list__value">
                 {% if lpa.attorneyActDecisions|lower == 'when registered' %}
                     {% trans %}
-                        The donor has said that this <abbr title="lasting power of attorney">LPA</abbr> can be used now.
-                        While the donor has mental capacity, they can still ask their attorneys to act on their behalf
-                    {% endtrans %}
+                        lpa-summary.lpa-details.value-when-has-capacity
+                    {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                 {% elseif lpa.attorneyActDecisions|lower == 'loss of capacity' %}
                     {% trans %}
-                        This <abbr title="lasting power of attorney">LPA</abbr> can only be used when the donor has lost
-                        capacity
-                    {% endtrans %}
+                        lpa-summary.lpa-details.value-when-lost-capacity
+                    {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                 {% elseif lpa.attorneyActDecisions == null %}
                     {% trans %}
-                        This <abbr title="lasting power of attorney">LPA</abbr> can be used as soon as it's registered
-                        unless instructions say otherwise.
-                    {% endtrans %}
+                        lpa-summary.lpa-details.value-when-registered
+                    {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                 {% endif %}
             </dd>
         </div>
     {% else %}
         <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">{% trans %}Life-sustaining
-                    <br>treatment{% endtrans %}</dt>
+            <dt class="govuk-summary-list__key">
+                {% trans %}
+                    lpa-summary.lpa-details.label-life-sustaining-treatment
+                {% context %}html{% notes %}Contains a line break element. Preserve the HTML when translating.{% endtrans %}
+            </dt>
             <dd class="govuk-summary-list__value">
                 {% if lpa.lifeSustainingTreatment|lower == 'option a' %}
-                    {% trans %}The attorneys have the authority to make decisions about life-sustaining treatment{% endtrans %}
+                    {% trans %}lpa-summary.lpa-details.value-lst-authority{% endtrans %}
                 {% elseif lpa.lifeSustainingTreatment|lower == 'option b' %}
-                    {% trans %}The attorneys do not have the authority to make decisions about life-sustaining treatment{% endtrans %}
+                    {% trans %}lpa-summary.lpa-details.value-lst-no-authority{% endtrans %}
                 {% else %}
-                    {% trans %}To view this, ask to see the paper <abbr
-                            title="lasting power of attorney">LPA</abbr>{% endtrans %}
+                    {% trans %}
+                        lpa-summary.lpa-details.value-lst-not-known
+                    {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                 {% endif %}
             </dd>
         </div>
     {% endif %}
 
     <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">{% trans %}How decisions are made{% endtrans %}</dt>
+        <dt class="govuk-summary-list__key">{% trans %}lpa-summary.lpa-details.label-how-decisions-made{% endtrans %}</dt>
         <dd class="govuk-summary-list__value">
             {% if lpa.caseAttorneySingular %}
-                {% trans %}Decisions are made by one attorney{% endtrans %}
+                {% trans %}lpa-summary.lpa-details.value-decisions-singular{% endtrans %}
             {% elseif lpa.caseAttorneyJointly %}
-                {% trans %}Attorneys must make decisions jointly (together){% endtrans %}
+                {% trans %}lpa-summary.lpa-details.value-decisions-jointly{% endtrans %}
             {% elseif lpa.caseAttorneyJointlyAndSeverally %}
-                {% trans %}Attorneys can make decisions jointly (together) and severally (separately){% endtrans %}
+                {% trans %}lpa-summary.lpa-details.value-decisions-jointly-and-severally{% endtrans %}
             {% elseif lpa.caseAttorneyJointlyAndJointlyAndSeverally %}
-                {% trans %}Attorneys must make some decisions jointly (together) and can make some decisions severally (separately). Check the paper
-                    <abbr title="lasting power of attorney">LPA</abbr> to find out what decisions must be made jointly.{% endtrans %}
+                {% trans %}
+                    lpa-summary.lpa-details.value-decisions-mixed
+                {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
             {% endif %}
         </dd>
     </div>
 
     <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">{% trans %}Date donor signed <abbr
-                    title="lasting power of attorney">LPA</abbr>{% endtrans %}</dt>
+        <dt class="govuk-summary-list__key">
+            {% trans %}
+                lpa-summary.lpa-details.label-date-donor-signed
+            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+        </dt>
         <dd class="govuk-summary-list__value">{{ lpa_date(lpa.lpaDonorSignatureDate) }}</dd>
     </div>
 
     <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">{% trans %}Registration date{% endtrans %}</dt>
+        <dt class="govuk-summary-list__key">{% trans %}lpa-summary.lpa-details.label-registration-date{% endtrans %}</dt>
         <dd class="govuk-summary-list__value">{{ lpa_date(lpa.registrationDate) }}</dd>
     </div>
 
     <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">{% trans %}<abbr
-                    title="lasting power of attorney">LPA</abbr> reference number{% endtrans %}</dt>
+        <dt class="govuk-summary-list__key">
+            {% trans %}
+                lpa-summary.lpa-details.label-reference-number
+            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+        </dt>
         <dd class="govuk-summary-list__value">{{ lpa.uId }}</dd>
     </div>
 
@@ -80,12 +91,10 @@
                 <div class="govuk-warning-text">
                     <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
                     <strong class="govuk-warning-text__text">
-                        <span class="govuk-visually-hidden">{% trans %}Warning{% endtrans %}</span>
+                        <span class="govuk-visually-hidden">{% trans %}common.warning-hidden-text{% endtrans %}</span>
                         {% trans %}
-                            Some words in these preferences or instructions have been removed by the Court of
-                            Protection. To check which words have been removed, please ask to see the paper
-                            <abbr title="lasting power of attorney">LPA</abbr> or the court order.
-                        {% endtrans %}
+                            lpa-summary.lpa-details.warning-words-removed
+                        {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                     </strong>
                 </div>
             {% endif %}
@@ -94,16 +103,22 @@
         <iap-preferences>
             <dl class="govuk-summary-list govuk-summary-list--no-border">
                 <div class="govuk-summary-list__row">
-                    <dt class="govuk-summary-list__key">{% trans %}Preferences{% endtrans %}</dt>
+                    <dt class="govuk-summary-list__key">{% trans %}lpa-summary.lpa-details.label-preferences{% endtrans %}</dt>
                     <dd class="govuk-summary-list__value">
                         {% if lpa.applicationHasGuidance %}
-                            {% trans %}Yes, the donor entered words in this part of the LPA form.{% endtrans %}
+                            {% trans %}
+                                lpa-summary.lpa-details.value-words-entered
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             {% if iap_images is not defined %}
-                                <br>{% trans %}We are unable to show the words entered in this part of this LPA.
-                                You’ll need to show the paper LPA to anyone who needs to see them.{% endtrans %}
+                                <br>
+                                {% trans %}
+                                    lpa-summary.lpa-details.value-words-not-shown
+                                {% context %}html{% notes %}Contains abbr elements for LPA. Preserve the HTML when translating.{% endtrans %}
                             {% endif %}
                         {% else %}
-                            {% trans %}No, the donor did not enter any words in this part of the LPA form.{% endtrans %}
+                            {% trans %}
+                                lpa-summary.lpa-details.value-no-words-entered
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                         {% endif %}
                     </dd>
                 </div>
@@ -127,15 +142,22 @@
         <iap-instructions>
             <dl class="govuk-summary-list govuk-summary-list--no-border">
                 <div class="govuk-summary-list__row">
-                    <dt class="govuk-summary-list__key">{% trans %}Instructions{% endtrans %}</dt>
+                    <dt class="govuk-summary-list__key">{% trans %}lpa-summary.lpa-details.label-instructions{% endtrans %}</dt>
                     <dd class="govuk-summary-list__value">
                         {% if lpa.applicationHasRestrictions %}
-                            {% trans %}Yes, the donor entered words in this part of the LPA form.{% endtrans %}
+                            {% trans %}
+                                lpa-summary.lpa-details.value-words-entered
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             {% if iap_images is not defined %}
-                                <br>{% trans %}We are unable to show the words entered in this part of this LPA. You’ll need to show the paper LPA to anyone who needs to see them.{% endtrans %}
+                                <br>
+                                {% trans %}
+                                    lpa-summary.lpa-details.value-words-not-shown
+                                {% context %}html{% notes %}Contains abbr elements for LPA. Preserve the HTML when translating.{% endtrans %}
                             {% endif %}
                         {% else %}
-                            {% trans %}No, the donor did not enter any words in this part of the LPA form.{% endtrans %}
+                            {% trans %}
+                                lpa-summary.lpa-details.value-no-words-entered
+                            {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                         {% endif %}
                     </dd>
                 </div>

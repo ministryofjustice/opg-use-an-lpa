@@ -44,19 +44,19 @@ jobs:
 
       - name: "Set terraform version [${{ matrix.folder }}]"
         id: set-terraform-version
-        uses: ministryofjustice/opg-github-actions/actions/terraform-version@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/terraform-version@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           terraform_directory: ./terraform/${{ matrix.folder }}
 
-      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ steps.set-terraform-version.outputs.version }}
 
-      - uses: terraform-linters/setup-tflint@ae78205cfffec9e8d93fd2b3115c7e9d3166d4b6 # v5.0.0
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
         name: Setup TFLint
 
       - name: configure AWS credentials for ECR
-        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ inputs.oidc_docker_role }}
           aws-region: eu-west-1
@@ -65,36 +65,37 @@ jobs:
 
       - name: ECR Login
         id: login-ecr
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
         with:
           registries: 311462405659
 
       - name: Snyk IaC scan ${{ matrix.folder }}
         id: snyk_iac
-        uses: ministryofjustice/opg-github-actions/actions/snyk-iac@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
+        uses: ministryofjustice/opg-github-actions/actions/snyk-iac@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           iac_test_directory: "./terraform/${{ matrix.folder }}"
           sarif_filename: "terraform-${{ matrix.folder }}-snyk.sarif"
           SNYK_TOKEN: ${{ secrets.SNYK_OPG_ORG_TOKEN }}
           snyk_policy_path: "./terraform/${{ matrix.folder }}/.snyk"
+          snyk_image_tag: cli-1.1308.3-v0.3.2
           snyk_test_args: "--severity-threshold=medium"
 
       - name: Upload Snyk IaC results
-        uses: github/codeql-action/upload-sarif@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: always()
         with:
           category: "Terraform-${{ matrix.folder }}"
           sarif_file: "test-results/terraform-${{ matrix.folder }}-snyk.sarif"
 
       - name: configure AWS credentials for terraform
-        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ inputs.oidc_terraform_role }}
           aws-region: eu-west-1
           role-duration-seconds: 1800
           role-session-name: OPGUseAnLPATerraformLintGithubAction
 
-      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+      - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           deploy_key: ${{ secrets.OPG_USE_A_LPA_DEPLOY_KEY_PRIVATE_KEY }}
 

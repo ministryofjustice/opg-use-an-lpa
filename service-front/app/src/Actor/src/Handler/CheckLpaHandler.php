@@ -256,7 +256,7 @@ class CheckLpaHandler extends AbstractHandler implements CsrfGuardAware, UserAwa
                     );
 
                     $message = $this->translator->translate(
-                        "You've added %donor%'s %lpaType% LPA",
+                        'add-lpa.check-lpa.flash-lpa-added',
                         [
                             '%donor%'   => $donor,
                             '%lpaType%' => $lpaType,

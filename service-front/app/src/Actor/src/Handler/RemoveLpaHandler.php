@@ -118,7 +118,7 @@ final class RemoveLpaHandler extends AbstractHandler implements CsrfGuardAware
             );
 
             $message = $this->translator->translate(
-                "You've removed %donor%'s %lpaType% LPA",
+                'remove-lpa.confirm.flash-lpa-removed',
                 [
                     '%donor%'   => $donor,
                     '%lpaType%' => $lpaType,

@@ -34,36 +34,36 @@
     </svg>
     <div class="govuk-footer__meta">
       <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
-        <h2 class="govuk-visually-hidden">{% trans %}Support links{% endtrans %}</h2>
+        <h2 class="govuk-visually-hidden">{% trans %}layout.footer.heading-support-links{% endtrans %}</h2>
         <ul class="govuk-footer__inline-list">
           <li class="govuk-footer__inline-list-item">
             <a class="govuk-footer__link" href="{{ path('terms-of-use') }}">
-              {% trans %}Terms of use{% endtrans %}
+              {% trans %}layout.footer.link-terms-of-use{% endtrans %}
             </a>
           </li>
           <li class="govuk-footer__inline-list-item">
             <a class="govuk-footer__link" href="{{ path('privacy-notice') }}">
-              {% trans %}Privacy notice{% endtrans %}
+              {% trans %}layout.footer.link-privacy-notice{% endtrans %}
             </a>
           </li>
           <li class="govuk-footer__inline-list-item">
             <a class="govuk-footer__link" href="{{ path('cookies') }}">
-              {% trans %}Cookies{% endtrans %}
+              {% trans %}layout.footer.link-cookies{% endtrans %}
             </a>
           </li>
           <li class="govuk-footer__inline-list-item">
             <a class="govuk-footer__link" href="{{ path('accessibility-statement') }}">
-              {% trans %}Accessibility statement{% endtrans %}
+              {% trans %}layout.footer.link-accessibility-statement{% endtrans %}
             </a>
           </li>
           <li class="govuk-footer__inline-list-item">
             <a class="govuk-footer__link" href="{{ path('contact-us') }}">
-              {% trans %}Contact us{% endtrans %}
+              {% trans %}layout.footer.link-contact-us{% endtrans %}
             </a>
           </li>
           <li class="govuk-footer__inline-list-item">
             <a class="govuk-footer__link" href="https://www.gov.uk/government/organisations/office-of-the-public-guardian">
-              {% trans %}Built by OPG Digital{% endtrans %}
+              {% trans %}layout.footer.link-built-by-opg-digital{% endtrans %}
             </a>
           </li>
         </ul>
@@ -73,11 +73,13 @@
           />
         </svg>
         <span class="govuk-footer__licence-description">
-          {% trans %}All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated{% endtrans %}
+          {% trans %}
+              layout.footer.content-licence
+          {% context %}html{% notes %}Contains a link to the Open Government Licence. Preserve the HTML, classes and link destination when translating.{% endtrans %}
         </span>
       </div>
       <div class="govuk-footer__meta-item">
-        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">{% trans %}© Crown copyright{% endtrans %}</a>
+        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">{% trans %}layout.footer.link-crown-copyright{% endtrans %}</a>
       </div>
     </div>
   </div>

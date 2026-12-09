@@ -43,7 +43,7 @@ jobs:
 
       - name: get changed docs files in any folder
         id: changed-files-docs
-        uses: ministryofjustice/opg-github-actions/actions/detect-changes@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/detect-changes@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           paths: |
             **/*.md
@@ -60,14 +60,14 @@ jobs:
 
       - name: get changed translation files in any folder
         id: changed-files-translations
-        uses: ministryofjustice/opg-github-actions/actions/detect-changes@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/detect-changes@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         with:
           paths: |
             **/*.po
             **/*.mo
 
       - name: Bump version and push tag
-        uses: ministryofjustice/opg-github-actions/actions/semver@722a5f955424aaba01e9ca43d68390cd4048d6e1 # v4.10.2
+        uses: ministryofjustice/opg-github-actions/actions/semver@e8b6e80d440613671b8d6f87b5e52a5363cc974a # v5.0.0
         id: semver_tag
         with:
           default_bump: minor
@@ -205,6 +205,16 @@ jobs:
     secrets:
       OPG_USE_A_LPA_DEPLOY_KEY_PRIVATE_KEY: ${{ secrets.OPG_USE_A_LPA_DEPLOY_KEY_PRIVATE_KEY }}
 
+  resolve_gotenberg_version:
+    name: resolve preproduction-tested Gotenberg version
+    uses: ./.github/workflows/_resolve-gotenberg.yml
+    needs:
+      - workflow_variables
+    if: needs.workflow_variables.outputs.specific_path != 'docs'
+    with:
+      operation: get
+      environment: preproduction
+
   terraform_apply_production:
     name: terraform apply production
     uses: ./.github/workflows/_run-terraform.yml
@@ -213,9 +223,11 @@ jobs:
       - workflow_variables
       - phpcs_analysis
       - psalm_analysis
+      - resolve_gotenberg_version
     with:
       apply: true
       container_version: main-${{ needs.workflow_variables.outputs.semver_tag }}
+      gotenberg_tag: ${{ needs.resolve_gotenberg_version.outputs.tag }}
       extra_vars: "-var public_access_enabled=true"
       oidc_pagerduty_token_role: ${{ vars.OIDC_PAGERDUTY_TOKEN_ROLE }}
       oidc_terraform_role: ${{ vars.OIDC_TERRAFORM_ROLE_PRODUCTION }}
@@ -231,9 +243,11 @@ jobs:
     needs:
       - terraform_apply_shared_production
       - workflow_variables
+      - resolve_gotenberg_version
     with:
       apply: true
       container_version: main-${{ needs.workflow_variables.outputs.semver_tag }}
+      gotenberg_tag: ${{ needs.resolve_gotenberg_version.outputs.tag }}
       oidc_pagerduty_token_role: ${{ vars.OIDC_PAGERDUTY_TOKEN_ROLE }}
       oidc_terraform_role: ${{ vars.OIDC_TERRAFORM_ROLE_DEVELOPMENT }}
       specific_path: all
@@ -252,7 +266,7 @@ jobs:
         with:
           fetch-depth: "0"
       - name: download cluster_config
-        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: environment_config_file_production
           path: terraform/environment
@@ -265,6 +279,17 @@ jobs:
           use_fqdn=$(cat ./terraform/environment/cluster_config.json | jq .public_facing_use_fqdn | xargs)
           use_response=$(curl --write-out %{http_code} --silent --output /dev/null https://$use_fqdn/healthcheck)
           [[ $use_response == 200 ]] || (echo "Error with Use health check. HTTP status: ${use_response}" && exit 1)
+
+  save_production_gotenberg_version:
+    name: save deployed Gotenberg version
+    uses: ./.github/workflows/_resolve-gotenberg.yml
+    needs:
+      - production_health_check
+      - terraform_apply_production
+    with:
+      operation: put
+      environment: production
+      tag: ${{ needs.terraform_apply_production.outputs.gotenberg_tag }}
 
   slack_notify_documentation_update:
     name: notify documentation update
@@ -285,6 +310,7 @@ jobs:
     uses: ./.github/workflows/_slack-notification.yml
     needs:
       - production_health_check
+      - save_production_gotenberg_version
       - slack_notify_documentation_update
       - workflow_variables
     with:
@@ -293,7 +319,7 @@ jobs:
           needs.workflow_variables.outputs.translations_update == 'true', 'translations_update.txt',
           'production_release.txt'
         ) }}
-      workflow_status: ${{ needs.production_health_check.result }}
+      workflow_status: ${{ needs.save_production_gotenberg_version.result }}
       workspace: production
     secrets:
       webhook: ${{ secrets.PROD_SLACK_WEB_HOOK }}
@@ -308,10 +334,11 @@ jobs:
       - slack_notify
       - slack_notify_documentation_update
       - production_health_check
+      - save_production_gotenberg_version
     steps:
       - name: workflow has ended
         run: |
-          if ${{ needs.production_health_check.result == 'success' }}; then
+          if ${{ needs.production_health_check.result == 'success' && needs.save_production_gotenberg_version.result == 'success' }}; then
             echo "Deployment to production successful"
             echo "Tag Used: main-${{ needs.workflow_variables.outputs.semver_tag }}"
             echo "URL: https://use-lasting-power-of-attorney.service.gov.uk"

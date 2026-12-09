@@ -56,7 +56,8 @@ class AttorneyDetails extends AbstractForm implements InputFilterProviderInterfa
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter the attorney\'s first names',
+                            'message'
+                                => 'request-activation-key.attorney-details.field-attorney-first-names.error-empty',
                         ],
                     ],
                 ],
@@ -70,7 +71,7 @@ class AttorneyDetails extends AbstractForm implements InputFilterProviderInterfa
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter the attorney\'s last name',
+                            'message' => 'request-activation-key.attorney-details.field-attorney-last-name.error-empty',
                         ],
                     ],
                 ],
@@ -86,7 +87,8 @@ class AttorneyDetails extends AbstractForm implements InputFilterProviderInterfa
                         'name'    => DobValidator::class,
                         'options' => [
                             'messages' => [
-                                DobValidator::DATE_EMPTY => 'Enter the attorney\'s date of birth',
+                                DobValidator::DATE_EMPTY
+                                    => 'request-activation-key.attorney-details.field-attorney-dob.error-empty',
                             ],
                         ],
                     ],

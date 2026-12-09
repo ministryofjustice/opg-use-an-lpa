@@ -13,7 +13,7 @@
             "tbachert/spi": false
         },
         "platform": {
-            "php": "8.4.27"
+            "php": "8.4.28"
         }
     },
     "extra": {
@@ -36,20 +36,20 @@
         "forum": "https://discourse.zendframework.com/c/questions/expressive"
     },
     "require": {
-        "php": "^8.4.27",
+        "php": "^8.4.28",
         "ext-apcu": "*",
         "ext-intl": "*",
         "ext-json": "*",
         "ext-redis": "*",
-        "aws/aws-sdk-php": "3.402.5",
+        "aws/aws-sdk-php": "3.410.0",
         "blazon/psr11-monolog": "^5.0",
         "cooperaj/better-twig-i18n": "^3.2",
         "dflydev/fig-cookies": "^3.0",
         "elie29/zend-phpdi-config": "^10.0",
         "eventsauce/object-hydrator": "^1.4",
         "friendsofphp/proxy-manager-lts": "^1.0",
-        "guzzlehttp/guzzle": "7.16.1",
-        "guzzlehttp/psr7": "2.13.2",
+        "guzzlehttp/guzzle": "7.17.0",
+        "guzzlehttp/psr7": "2.13.6",
         "laminas/laminas-component-installer": "^3.0.0",
         "laminas/laminas-config-aggregator": "^1.0",
         "laminas/laminas-diactoros": "^3.0",

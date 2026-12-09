@@ -40,7 +40,10 @@ class RequestActivationKeyContext implements Context
     private function iAmToldThatIHaveAlreadyRequestedAnActivationKeyForThisLPA(): void
     {
         $this->ui->assertPageAddress('/lpa/request-code/check-answers');
-        $this->ui->assertElementContainsText('h1', "You've already asked for an activation key for this LPA");
+        $this->ui->assertElementContainsText(
+            'h1',
+            $this->translatedText('request-activation-key.already-requested.heading-page', [], 'html'),
+        );
     }
 
     #[Then('/^a letter is requested containing a one time use code$/')]
@@ -72,14 +75,14 @@ class RequestActivationKeyContext implements Context
     public function iAmToldICannotRequestAnActivationKey(): void
     {
         $this->ui->assertPageAddress('/lpa/add/actor-role');
-        $this->ui->assertPageContainsText('You cannot request an activation key if you are a replacement attorney');
+        $this->assertPageContainsTranslatedText('request-activation-key.replacement-attorney.heading-page');
     }
 
     #[Then('/^I am asked for the attorney details$/')]
     public function iAmAskedForTheAttorneyDetails(): void
     {
         $this->ui->assertPageAddress('/lpa/add/attorney-details');
-        $this->ui->assertPageContainsText('Attorney details');
+        $this->assertPageContainsTranslatedText('request-activation-key.attorney-details.heading-page');
     }
 
     #[When('/^I provide the attorney details$/')]
@@ -100,10 +103,7 @@ class RequestActivationKeyContext implements Context
     public function iAmAskedForMyContactDetails(): void
     {
         $this->ui->assertPageAddress('/lpa/add/contact-details');
-
-        # This should likely be replaced with a more obvious key on when the template gets reworked.
-        # Something like $this->assertPageContainsTranslatedText('requestkey.contact-details.heading');
-        $this->assertPageContainsTranslatedText('Your contact details');
+        $this->assertPageContainsTranslatedText('request-activation-key.contact-details.heading-page');
     }
 
     #[Then('/^I am asked to check my answers before requesting an activation key$/')]
@@ -246,14 +246,14 @@ class RequestActivationKeyContext implements Context
     public function iAmAskedToProvideTheDonorSDetailsToVerifyThatIAmTheAttorney(): void
     {
         $this->ui->assertPageAddress('/lpa/add/donor-details');
-        $this->assertPageContainsTranslatedText("The donor's details");
+        $this->assertPageContainsTranslatedText('request-activation-key.donor-details.heading-page');
     }
 
     #[Given('/^I am asked for my role on the LPA$/')]
     public function iAmAskedForMyRoleOnTheLPA(): void
     {
         $this->ui->assertPageAddress('/lpa/add/actor-role');
-        $this->ui->assertPageContainsText('What is your role on the LPA?');
+        $this->assertPageContainsTranslatedText('request-activation-key.actor-role.heading-page', context: 'html');
     }
 
     #[Given('/^I do not provide any selections (.*) on the LPA$/')]
@@ -372,6 +372,12 @@ class RequestActivationKeyContext implements Context
         $this->ui->assertFieldContains('postcode', 'ABC123');
     }
 
+    #[Then('/^I am taken back to the postcode page$/')]
+    public function iAmTakenBackToThePostcodePage(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/postcode');
+    }
+
     #[Then('/^I am taken back to the reference number page where I can see my answer and change it$/')]
     public function iAmTakenBackToTheReferenceNumberPageWhereICanSeeMyAnswerAndChangeIt(): void
     {
@@ -398,7 +404,10 @@ class RequestActivationKeyContext implements Context
     public function iAmToldThatIHaveAnActivationKeyForThisLpaAndWhereToFindIt(): void
     {
         $this->ui->assertPageAddress('/lpa/request-code/check-answers');
-        $this->ui->assertElementContainsText('h1', "We've already sent you an activation key for this LPA");
+        $this->ui->assertElementContainsText(
+            'h1',
+            $this->translatedText('request-activation-key.already-have-key.heading-page', [], 'html'),
+        );
     }
 
     #[Then('/^I am told that I must enter a phone number or select that I cannot take calls$/')]
@@ -420,7 +429,7 @@ class RequestActivationKeyContext implements Context
     {
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->addressLine1);
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->town);
-        $this->ui->assertPageContainsText('Attorney');
+        $this->assertPageContainsTranslatedText('common.value-attorney');
         $this->ui->assertPageContainsText($this->lpa->donor->firstname . ' ' . $this->lpa->donor->surname);
         $this->ui->assertPageContainsText((new DateTime($this->lpa->donor->dob))->format('j F Y'));
         $this->ui->assertPageContainsText('0123456789');
@@ -431,10 +440,10 @@ class RequestActivationKeyContext implements Context
     {
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->addressLine1);
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->town);
-        $this->ui->assertPageContainsText('Attorney');
+        $this->assertPageContainsTranslatedText('common.value-attorney');
         $this->ui->assertPageContainsText($this->lpa->donor->firstname . ' ' . $this->lpa->donor->surname);
         $this->ui->assertPageContainsText((new DateTime($this->lpa->donor->dob))->format('j F Y'));
-        $this->ui->assertPageContainsText('Not provided');
+        $this->assertPageContainsTranslatedText('request-activation-key.check-details.value-not-provided');
     }
 
     #[Given('/^I can see my address, attorney role, donor details and address on paper LPA marked unsure$/')]
@@ -442,10 +451,10 @@ class RequestActivationKeyContext implements Context
     {
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->addressLine1);
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->town);
-        $this->ui->assertPageContainsText('Attorney');
+        $this->assertPageContainsTranslatedText('common.value-attorney');
         $this->ui->assertPageContainsText($this->lpa->donor->firstname . ' ' . $this->lpa->donor->surname);
         $this->ui->assertPageContainsText((new DateTime($this->lpa->donor->dob))->format('j F Y'));
-        $this->ui->assertPageContainsText('Not sure');
+        $this->assertPageContainsTranslatedText('request-activation-key.check-details.value-not-sure');
     }
 
     #[Then('/^I can see the paper address I have input$/')]
@@ -459,7 +468,7 @@ class RequestActivationKeyContext implements Context
     {
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->addressLine1);
         $this->ui->assertPageContainsText($this->lpa->donor->addresses[0]->town);
-        $this->ui->assertPageContainsText('Donor');
+        $this->assertPageContainsTranslatedText('common.value-donor');
         $this->ui->assertPageContainsText(
             $this->lpa->attorneys[0]->firstname . ' ' . $this->lpa->attorneys[0]->surname
         );
@@ -471,9 +480,9 @@ class RequestActivationKeyContext implements Context
     public function iCanOnlySeeMyTelephoneNumber(): void
     {
         $this->ui->assertPageContainsText('0123456789');
-        $this->ui->assertPageNotContainsText('Your role');
-        $this->ui->assertPageNotContainsText("Donor's name");
-        $this->ui->assertPageNotContainsText("Donor's date of birth");
+        $this->assertPageNotContainsTranslatedText('request-activation-key.check-details.label-role');
+        $this->assertPageNotContainsTranslatedText('request-activation-key.check-details.label-donor-name');
+        $this->assertPageNotContainsTranslatedText('request-activation-key.check-details.label-donor-dob');
     }
 
     #[Given('/^I can see my address, donor role, attorney details and that I have not provided a telephone number$/')]
@@ -485,23 +494,24 @@ class RequestActivationKeyContext implements Context
             $this->lpa->attorneys[0]->firstname . ' ' . $this->lpa->attorneys[0]->surname
         );
         $this->ui->assertPageContainsText((new DateTime($this->lpa->attorneys[0]->dob))->format('j F Y'));
-        $this->ui->assertPageContainsText('Donor');
-        $this->ui->assertPageContainsText('Not provided');
+        $this->assertPageContainsTranslatedText('common.value-donor');
+        $this->assertPageContainsTranslatedText('request-activation-key.check-details.value-not-provided');
     }
 
     #[Given('/^I can see my role is now correctly set as the Attorney$/')]
     public function iCanSeeMyRoleIsNowCorrectlySetAsTheAttorney(): void
     {
-        $this->ui->assertPageContainsText('Donor');
+        $this->assertPageContainsTranslatedText('common.value-attorney');
+        $this->assertPageContainsTranslatedText('request-activation-key.check-details.label-donor-name');
         $this->ui->assertPageContainsText($this->lpa->donor->firstname . ' ' . $this->lpa->donor->surname);
         $this->ui->assertPageContainsText((new DateTime($this->lpa->donor->dob))->format('j F Y'));
-        $this->ui->assertPageContainsText('Not provided');
+        $this->assertPageContainsTranslatedText('request-activation-key.check-details.value-not-provided');
     }
 
     #[Given('/^I can see my role is now correctly set as the Donor$/')]
     public function iCanSeeMyRoleIsNowCorrectlySetAsTheDonor(): void
     {
-        $this->ui->assertPageContainsText('Donor');
+        $this->assertPageContainsTranslatedText('common.value-donor');
         $this->ui->assertPageNotContainsText($this->lpa->donor->firstname . ' ' . 'Different');
         $this->ui->assertPageNotContainsText((new DateTime($this->lpa->donor->dob))->format('j F Y'));
         $this->ui->assertPageContainsText('0123456789');
@@ -510,7 +520,7 @@ class RequestActivationKeyContext implements Context
     #[Given('/^I can see the donors name is now correct$/')]
     public function iCanSeeTheDonorsNameIsNowCorrect(): void
     {
-        $this->ui->assertPageContainsText('Attorney');
+        $this->assertPageContainsTranslatedText('common.value-attorney');
         $this->ui->assertPageContainsText($this->lpa->donor->firstname . ' ' . 'Different');
         $this->ui->assertPageContainsText((new DateTime($this->lpa->donor->dob))->format('j F Y'));
         $this->ui->assertPageContainsText('0123456789');
@@ -573,6 +583,167 @@ class RequestActivationKeyContext implements Context
 
         $this->ui->assertFieldNotContains('first_names', 'The Attorney');
         $this->ui->assertFieldNotContains('last_name', 'Person');
+    }
+
+    #[When('/^I request another activation key$/')]
+    public function iRequestAnotherActivationKey(): void
+    {
+        $this->ui->getSession()->getPage()->find('css', 'main a[href$="requestAnother=true"]')->click();
+        $this->ui->assertPageAddress('/lpa/request-code/lpa-reference-number');
+    }
+
+    #[Given('/^I have successfully requested an activation key$/')]
+    public function iHaveSuccessfullyRequestedAnActivationKey(): void
+    {
+        $this->iAmOnTheCheckLPADetailsPage();
+        $this->iConfirmDetailsShownToMeOfTheFoundLPAAreCorrect();
+        $this->aLetterIsRequestedContainingAOneTimeUseCode();
+    }
+
+    #[Given('/^I have requested another activation key for the same person$/')]
+    public function iHaveRequestedAnotherActivationKeyForTheSamePerson(): void
+    {
+        $this->iRequestAnotherActivationKey();
+        $this->iEnterTheReferenceNumberOfAnotherLpa();
+        $this->iContinueFromTheYourNamePage();
+        $this->iAmAskedToCheckMyAnswersForTheOtherLpa();
+    }
+
+    #[When('/^I start again from the beginning$/')]
+    public function iStartAgainFromTheBeginning(): void
+    {
+        $this->ui->visit('/lpa/request-code/lpa-reference-number?startAgain=true');
+        $this->ui->assertPageAddress('/lpa/request-code/lpa-reference-number');
+    }
+
+    #[When('/^I enter the reference number of another LPA$/')]
+    public function iEnterTheReferenceNumberOfAnotherLpa(): void
+    {
+        $this->ui->fillField('opg_reference_number', '700000000138');
+        $this->ui->pressButton('Continue');
+    }
+
+    #[Then('/^I can see the reference number of the other LPA$/')]
+    public function iCanSeeTheReferenceNumberOfTheOtherLpa(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/lpa-reference-number');
+        $this->ui->assertFieldContains('opg_reference_number', '700000000138');
+    }
+
+    #[Then('/^I can see my name has already been filled in$/')]
+    public function iCanSeeMyNameHasAlreadyBeenFilledIn(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/your-name');
+
+        [
+            $firstNames,
+            $lastName,
+        ] = $this->donorNames();
+        $this->ui->assertFieldContains('first_names', $firstNames);
+        $this->ui->assertFieldContains('last_name', $lastName);
+    }
+
+    #[Then('/^I can see my name has not been filled in$/')]
+    public function iCanSeeMyNameHasNotBeenFilledIn(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/your-name');
+
+        [
+            $firstNames,
+            $lastName,
+        ] = $this->donorNames();
+        $this->ui->assertFieldNotContains('first_names', $firstNames);
+        $this->ui->assertFieldNotContains('last_name', $lastName);
+    }
+
+    #[When('/^I continue from the your name page$/')]
+    public function iContinueFromTheYourNamePage(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/your-name');
+        $this->ui->pressButton('Continue');
+    }
+
+    #[When('/^I change the name to a different person$/')]
+    public function iChangeTheNameToADifferentPerson(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/your-name');
+        $this->ui->fillField('first_names', 'Different');
+        $this->ui->fillField('last_name', 'Person');
+    }
+
+    #[Then('/^I am asked for my date of birth without it being filled in$/')]
+    public function iAmAskedForMyDateOfBirthWithoutItBeingFilledIn(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/date-of-birth');
+        $this->ui->assertFieldContains('dob[day]', '');
+        $this->ui->assertFieldContains('dob[month]', '');
+        $this->ui->assertFieldContains('dob[year]', '');
+    }
+
+    #[When('/^I provide the date of birth of the different person$/')]
+    public function iProvideTheDateOfBirthOfTheDifferentPerson(): void
+    {
+        $this->ui->fillField('dob[day]', '09');
+        $this->ui->fillField('dob[month]', '02');
+        $this->ui->fillField('dob[year]', '1998');
+        $this->ui->pressButton('Continue');
+    }
+
+    #[Then('/^I am asked where I currently live without it being filled in$/')]
+    public function iAmAskedWhereICurrentlyLiveWithoutItBeingFilledIn(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/postcode');
+        $this->ui->assertFieldContains('postcode', '');
+    }
+
+    #[When('/^I provide the postcode of the different person$/')]
+    public function iProvideThePostcodeOfTheDifferentPerson(): void
+    {
+        $this->ui->fillField('live_in_uk', 'Yes');
+        $this->ui->fillField('postcode', 'ABC123');
+        $this->ui->pressButton('Continue');
+    }
+
+    #[Then('/^I am asked to check my answers for the different person$/')]
+    public function iAmAskedToCheckMyAnswersForTheDifferentPerson(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/check-answers');
+        $this->ui->assertPageContainsText('700000000138');
+        $this->ui->assertPageContainsText('Different Person');
+        $this->ui->assertPageContainsText('9 February 1998');
+        $this->ui->assertPageContainsText('ABC123');
+    }
+
+    #[Then('/^I am asked to check my answers for the other LPA$/')]
+    public function iAmAskedToCheckMyAnswersForTheOtherLpa(): void
+    {
+        $this->ui->assertPageAddress('/lpa/request-code/check-answers');
+        $this->ui->assertPageContainsText('Check your answers');
+        $this->ui->assertPageContainsText('700000000138');
+
+        [
+            $firstNames,
+            $lastName,
+        ] = $this->donorNames();
+        $this->ui->assertPageContainsText($firstNames . ' ' . $lastName);
+    }
+
+    /**
+     * @return array{string, string}
+     */
+    private function donorNames(): array
+    {
+        if (isset($this->lpa->uId)) {
+            return [
+                $this->lpa->donor->firstname . ' ' . $this->lpa->donor->middlenames,
+                $this->lpa->donor->surname,
+            ];
+        }
+
+        return [
+            $this->lpa->donor->firstNames,
+            $this->lpa->donor->lastName,
+        ];
     }
 
     #[Given('/^I have provided my current address$/')]
@@ -1164,19 +1335,19 @@ class RequestActivationKeyContext implements Context
     #[Given('/^I request to change my role$/')]
     public function iRequestToChangeMyRole(): void
     {
-        $this->ui->clickLink('Change role');
+        $this->ui->clickLink('change-your-role');
     }
 
     #[Given('/^I request to change the donors name$/')]
     public function iRequestToChangeTheDonorsName(): void
     {
-        $this->ui->clickLink("Change donor's name");
+        $this->ui->clickLink('change-donors-name');
     }
 
     #[Given('/^I request to change the address response$/')]
     public function iRequestToChangeTheAddressResponse(): void
     {
-        $this->ui->clickLink('Change address on paper LPA');
+        $this->ui->clickLink('change-address-on-paper');
     }
 
     #[When('/^I request to go back and change my date of birth/')]
@@ -1424,7 +1595,9 @@ class RequestActivationKeyContext implements Context
     {
         $this->ui->assertPageAddress('/lpa/request-code/check-answers');
         $this->ui->assertPageContainsText('Is this the LPA you need an activation key for?');
-        $this->ui->assertPageNotContainsText("The donor's name");
+        $this->ui->assertPageNotContainsText(
+            $this->translatedText('request-activation-key.confirm-lpa.label-donor-name')
+        );
     }
 
     #[When('/^I realise this is not the correct LPA$/')]
@@ -1662,7 +1835,7 @@ class RequestActivationKeyContext implements Context
         $this->ui->assertPageAddress('/lpa/add/check-details-and-consent');
         $this->ui->assertElementOnPage('form[name="check_details_and_consent"]');
 
-        $this->assertPageContainsTranslatedText('Check your details');
+        $this->assertPageContainsTranslatedText('request-activation-key.check-details.heading-page');
 
         $this->apiFixtures->append(
             ContextUtilities::newResponse(
@@ -1684,11 +1857,15 @@ class RequestActivationKeyContext implements Context
         if ($time === '4 weeks') {
             $date = (new DateTime())->modify('+4 weeks')->format('j F Y');
 
-            $this->ui->assertPageContainsText("We've got your activation key request");
-            $this->ui->assertPageContainsText('If you have not heard from us by ' . $date . ', please get in touch.');
+            $this->assertPageContainsTranslatedText('request-activation-key.received.heading-page');
+            $this->assertPageContainsTranslatedText(
+                'request-activation-key.received.content-what-happens-next',
+                ['%date%' => $date],
+                context: 'html',
+            );
         } else {
             $date = (new DateTime())->modify('+2 weeks')->format('j F Y');
-            $this->ui->assertPageContainsText("We're posting you an activation key");
+            $this->assertPageContainsTranslatedText('request-activation-key.send-confirmation.heading-page');
             $this->ui->assertPageContainsText('You should get the letter by ' . $date);
         }
     }

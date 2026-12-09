@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace CommonTest\Validator;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use Common\Validator\DammCheck;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class DammCheckTest extends TestCase
@@ -40,7 +40,7 @@ class DammCheckTest extends TestCase
         $isValid = $this->validator->isValid($reference_number);
 
         $this->assertEquals([
-            DammCheck::INVALID_REFERENCE => 'The LPA reference number provided is not correct',
+            DammCheck::INVALID_REFERENCE => 'common.field-reference-number.error-invalid',
         ], $this->validator->getMessages());
 
         $this->assertFalse($isValid);

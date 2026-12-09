@@ -32,10 +32,10 @@
       </div>
       <button type="button"
               aria-controls="one-login-header__nav"
-              aria-label="{% trans %}Show GOV.UK One Login menu{% endtrans %}"
+              aria-label="{% trans %}layout.header.label-show-one-login-menu{% endtrans %}"
               data-open-class="rebranded-cross-service-header__toggle--open"
-              data-label-for-show="{% trans %}Show GOV.UK One Login menu{% endtrans %}"
-              data-label-for-hide="{% trans %}Hide GOV.UK One Login menu{% endtrans %}"
+              data-label-for-show="{% trans %}layout.header.label-show-one-login-menu{% endtrans %}"
+              data-label-for-hide="{% trans %}layout.header.label-hide-one-login-menu{% endtrans %}"
               aria-expanded="false"
               class="rebranded-cross-service-header__toggle js-x-header-toggle">
         <span class="rebranded-cross-service-header__toggle-content-wrapper">
@@ -61,7 +61,7 @@
           </li>
           <li class="rebranded-one-login-header__nav__list-item">
             <a class="rebranded-one-login-header__nav__link" href="{{ path('logout') }}">
-              <span class="rebranded-one-login-header__nav__text rebranded-one-login-header__nav__text--sign-out">{% trans %}Sign out{% endtrans %}</span>
+              <span class="rebranded-one-login-header__nav__text rebranded-one-login-header__nav__text--sign-out">{% trans %}common.link-sign-out{% endtrans %}</span>
             </a>
           </li>
         </ul>
@@ -69,30 +69,30 @@
     </div>
   </div>
 
-  <section aria-label="{% trans %}Service information{% endtrans %}" class="govuk-service-navigation"
+  <section aria-label="{% trans %}layout.header.label-service-information{% endtrans %}" class="govuk-service-navigation"
            data-module="govuk-service-navigation">
     <div class="govuk-width-container">
       <div class="govuk-service-navigation__container">
         <span class="govuk-service-navigation__service-name">
-          {{ serviceName | trans }}
+          {{ serviceName }}
         </span>
-        <nav aria-label="{% trans with {'%service_name%': serviceName} %}%service_name% menu{% endtrans %}" class="govuk-service-navigation__wrapper">
+        <nav aria-label="{% trans with {'%service_name%': serviceName} %}layout.header.label-service-navigation{% notes %}Used as an accessible label for the service navigation menu. Contains a %service_name% placeholder for the service name. Preserve the placeholder when translating.{% endtrans %}" class="govuk-service-navigation__wrapper">
           <button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="navigation" hidden>
-            {% trans %}Menu{% endtrans %}
+            {% trans %}layout.header.button-menu{% endtrans %}
           </button>
           <ul class="govuk-service-navigation__list" id="navigation">
             {% if get_route_name() == 'lpa.dashboard' %}
               <li class="govuk-service-navigation__item govuk-service-navigation__item--active">
                 <a class="govuk-service-navigation__link" href="{{ path('lpa.dashboard') }}" aria-current="page">
                   <strong class="govuk-service-navigation__active-fallback">
-                    {% trans %}Your LPAs{% endtrans %}
+                    {% trans %}layout.header.link-your-lpas{% context %}html{% notes %}Contains an abbr element for LPAs. Preserve the HTML when translating.{% endtrans %}
                   </strong>
                 </a>
               </li>
             {% else %}
               <li class="govuk-service-navigation__item">
                 <a class="govuk-service-navigation__link" href="{{ path('lpa.dashboard') }}">
-                  {% trans %}Your LPAs{% endtrans %}
+                  {% trans %}layout.header.link-your-lpas{% context %}html{% notes %}Contains an abbr element for LPAs. Preserve the HTML when translating.{% endtrans %}
                 </a>
               </li>
             {% endif %}
@@ -101,14 +101,14 @@
               <li class="govuk-service-navigation__item govuk-service-navigation__item--active">
                 <a class="govuk-service-navigation__link" href="{{ path('settings') }}" aria-current="page">
                   <strong class="govuk-service-navigation__active-fallback">
-                    {% trans %}Settings{% endtrans %}
+                    {% trans %}layout.header.link-settings{% endtrans %}
                   </strong>
                 </a>
               </li>
             {% else %}
               <li class="govuk-service-navigation__item">
                 <a class="govuk-service-navigation__link" href="{{ path('settings') }}">
-                  {% trans %}Settings{% endtrans %}
+                  {% trans %}layout.header.link-settings{% endtrans %}
                 </a>
               </li>
             {% endif %}
@@ -120,14 +120,14 @@
   <!-- End of service navigation -->
 </header>
 
-<section class="govuk-width-container ancillary-nav" aria-label="{% trans %}Ancillary navigation{% endtrans %}">
+<section class="govuk-width-container ancillary-nav" aria-label="{% trans %}layout.header.label-ancillary-navigation{% endtrans %}">
     <div class="govuk-clearfix">
         {{ include('@partials/header/welsh-switch.html.twig') }}
 
         <p class="govuk-body-s">
-            {% trans %}Last signed in:{% endtrans %}
+            {% trans %}layout.header.label-last-signed-in{% endtrans %}
             {{ user().getDetail('LastLogin') is empty
-            ? "Never" | trans
+            ? "layout.header.value-never-signed-in" | trans
             : lpa_date(user().getDetail('LastLogin'))
             }}
         </p>

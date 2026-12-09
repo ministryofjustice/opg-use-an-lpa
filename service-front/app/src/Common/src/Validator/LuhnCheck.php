@@ -15,7 +15,7 @@ class LuhnCheck extends AbstractValidator
      */
     protected array $messageTemplates = [
         //  From parent
-        self::INVALID_REFERENCE => 'The LPA reference number provided is not correct',
+        self::INVALID_REFERENCE => 'common.field-reference-number.error-invalid',
     ];
 
     /**

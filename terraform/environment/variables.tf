@@ -15,6 +15,18 @@ variable "admin_container_version" {
   description = "The version of the admin container image to deploy"
 }
 
+variable "gotenberg_tag" {
+  type        = string
+  default     = null
+  description = "Gotenberg image tag to deploy when not using the latest green build"
+}
+
+variable "use_gotenberg_latest_green" {
+  type        = bool
+  default     = false
+  description = "Read the shared latest-green Gotenberg build"
+}
+
 variable "public_access_enabled" {
   type        = bool
   default     = false
@@ -47,18 +59,25 @@ variable "environments" {
           minimum = number
           maximum = number
         })
+        gotenberg = object({
+          minimum = number
+          maximum = number
+        })
       })
       cookie_expires_use                               = number
       cookie_expires_view                              = number
       create_dashboard                                 = bool
       create_onelogin_dashboard                        = bool
       cloudwatch_application_insights_enabled          = bool
+      cloudwatch_anomaly_detection_alarms_enabled      = bool
       csp_enforce                                      = string
       csp_auth_domain                                  = string
       csp_iap_domain                                   = string
       event_bus_enabled                                = bool
+      extended_support_alerts_enabled                  = bool
       google_analytics_id_use                          = string
       google_analytics_id_view                         = string
+      gotenberg_read_only_root_enabled                 = bool
       gov_uk_onelogin_client_id_secret_name            = string
       gov_uk_onelogin_identity_public_key_secret_name  = string
       gov_uk_onelogin_identity_private_key_secret_name = string
@@ -88,6 +107,7 @@ variable "environments" {
       deploy_opentelemetry_sidecar                     = bool
       fargate_spot                                     = bool
       unused_accounts_lambda                           = bool
+      dynamodb_alarms_enabled                          = bool
       application_flags = object({
         allow_meris_lpas       = bool
         support_datastore_lpas = bool

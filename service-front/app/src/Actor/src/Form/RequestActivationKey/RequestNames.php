@@ -46,7 +46,9 @@ class RequestNames extends AbstractForm implements InputFilterProviderInterface
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => $this->isModernised ? 'Enter your first names' : 'Enter your first name',
+                            'message' => $this->isModernised
+                                ? 'request-activation-key.your-name.field-first-names.error-empty'
+                                : 'request-activation-key.your-name.field-first-names.error-empty-single',
                         ],
                     ],
                 ],
@@ -59,7 +61,7 @@ class RequestNames extends AbstractForm implements InputFilterProviderInterface
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter your last name',
+                            'message' => 'request-activation-key.your-name.field-last-name.error-empty',
                         ],
                     ],
                 ],

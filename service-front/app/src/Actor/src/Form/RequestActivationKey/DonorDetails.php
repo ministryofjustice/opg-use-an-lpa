@@ -56,7 +56,7 @@ class DonorDetails extends AbstractForm implements InputFilterProviderInterface
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter the donor\'s first names',
+                            'message' => 'request-activation-key.donor-details.field-donor-first-names.error-empty',
                         ],
                     ],
                 ],
@@ -70,7 +70,7 @@ class DonorDetails extends AbstractForm implements InputFilterProviderInterface
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter the donor\'s last name',
+                            'message' => 'request-activation-key.donor-details.field-donor-last-name.error-empty',
                         ],
                     ],
                 ],
@@ -86,7 +86,8 @@ class DonorDetails extends AbstractForm implements InputFilterProviderInterface
                         'name'    => DobValidator::class,
                         'options' => [
                             'messages' => [
-                                DobValidator::DATE_EMPTY => 'Enter the donor\'s date of birth',
+                                DobValidator::DATE_EMPTY
+                                    => 'request-activation-key.donor-details.field-donor-dob.error-empty',
                             ],
                         ],
                     ],

@@ -106,7 +106,7 @@ class AccountContext implements Context
     public function iAmLoggedOutOfTheServiceAndTakenToTheDeletedAccountConfirmationPage(): void
     {
         $this->ui->assertPageAddress('/delete-account');
-        $this->assertPageContainsTranslatedText("We've deleted your account");
+        $this->assertPageContainsTranslatedText('delete-account.confirmation.heading-page');
     }
 
     #[Given('/^I am on the actor privacy notice page$/')]
@@ -220,7 +220,7 @@ class AccountContext implements Context
     public function iAmTakenToTheSessionExpiredPage(): void
     {
         $this->ui->assertPageAddress('/session-expired');
-        $this->assertPageContainsTranslatedText("We've signed you out");
+        $this->assertPageContainsTranslatedText('session.expired-use.heading-page');
     }
 
     #[Then('/^I can see the accessibility statement for the Use service$/')]
@@ -383,7 +383,7 @@ class AccountContext implements Context
     #[When('/^I navigate to the actor cookies page$/')]
     public function iNavigateToTheActorCookiesPage(): void
     {
-        $this->ui->clickLink('cookie policy');
+        $this->followContentLink('/cookies');
     }
 
     #[When('/^I attempt to login to my deleted account$/')]
@@ -411,13 +411,13 @@ class AccountContext implements Context
     #[When('/^I request to see the actor privacy notice$/')]
     public function iRequestToSeeTheActorPrivacyNoticePage(): void
     {
-        $this->ui->clickLink('privacy notice');
+        $this->followContentLink('/privacy-notice');
     }
 
     #[When('/^I request to see the actor terms of use$/')]
     public function iRequestToSeeTheActorTermsOfUse(): void
     {
-        $this->ui->clickLink('terms of the Use a lasting power of attorney service.');
+        $this->ui->clickLink('terms of the Use a lasting power of attorney service');
     }
 
     #[When('/^I should be taken to the (.*) page$/')]
@@ -722,13 +722,13 @@ class AccountContext implements Context
     public function iSeeTheLPADashboardWithAnyLPAsInAccount(): void
     {
         $this->ui->assertPageAddress('/lpa/dashboard');
-        $this->ui->clickLink('Add another LPA');
+        $this->ui->clickLink($this->translatedText('dashboard.home.button-add-another-lpa', context: 'html'));
     }
 
     #[Then('/I see an empty LPA dashboard$/')]
     public function iSeeAnEmptyLPADashboard(): void
     {
         $this->ui->assertPageAddress('/lpa/dashboard');
-        $this->ui->clickLink('Add your first LPA');
+        $this->ui->clickLink($this->translatedText('dashboard.home.button-add-first-lpa', context: 'html'));
     }
 }

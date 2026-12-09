@@ -147,17 +147,17 @@ class LpaContext implements Context
     public function iAmTakenToTheChangeLPADetailsPage(): void
     {
         $this->ui->assertPageAddress('/lpa/change-lpa-details');
-        $this->assertPageContainsTranslatedText('Let us know if something is incorrect on the LPA');
+        $this->assertPageContainsTranslatedText('change-lpa-details.home.heading-page', [], 'html');
     }
 
     #[Then('I am taken to the remove an LPA confirmation page for :status lpa')]
     public function iAmTakenToTheRemoveAnLPAConfirmationPage(string $status): void
     {
         $this->ui->assertPageAddress('/lpa/remove-lpa');
-        $this->assertPageContainsTranslatedText('Are you sure you want to remove this LPA?');
+        $this->assertPageContainsTranslatedText('remove-lpa.confirm.title');
 
         if ($status === 'Registered') {
-            $this->assertPageContainsTranslatedText('LPA is registered');
+            $this->assertPageContainsTranslatedText('remove-lpa.confirm.content-registered', [], 'html');
         }
         if ($status === 'Cancelled') {
             $this->assertPageNotContainsTranslatedText(
@@ -182,7 +182,14 @@ class LpaContext implements Context
     #[Given('/^I can see a flash message confirming that my LPA has been removed$/')]
     public function iCanSeeAFlashMessageConfirmingThatMyLPAHasBeenRemoved(): void
     {
-        $this->ui->assertPageContainsText("You've removed Ian Deputy Deputy's health and welfare LPA");
+        $this->assertPageContainsTranslatedText(
+            'remove-lpa.confirm.flash-lpa-removed',
+            [
+                '%donor%'   => 'Ian Deputy Deputy',
+                '%lpaType%' => $this->translatedText('common.value-lpa-type-health-and-welfare-lowercase'),
+            ],
+            'flashMessage',
+        );
     }
 
     #[When('/^I click on the Read more link$/')]
@@ -336,7 +343,7 @@ class LpaContext implements Context
     public function iAmTakenToTheAddAnLPATriagePage(): void
     {
         $this->ui->assertPageAddress('/lpa/add');
-        $this->ui->assertPageContainsText('Do you have an activation key to add an LPA?');
+        $this->ui->assertElementOnPage('h1[data-content-id="h.add-lpa-triage"]');
     }
 
     #[Given('/^I am on the change details page$/')]
@@ -463,7 +470,7 @@ class LpaContext implements Context
     public function iAmTakenToTheChangeDetailsPage(): void
     {
         $this->ui->assertPageAddress('lpa/change-details?lpa=' . $this->userLpaActorToken);
-        $this->ui->assertPageContainsText("Let us know if a donor or attorney's details change");
+        $this->assertPageContainsTranslatedText('change-details.home.heading-page');
     }
 
     #[Given('/^I am the donor$/')]
@@ -476,14 +483,19 @@ class LpaContext implements Context
     #[Then('/^I am told that I have 2 LPAs in my account$/')]
     public function iAmToldThatIHave2LPAsInMyAccount(): void
     {
-        $this->ui->assertPageContainsText('You have 2 LPAs in your account');
+        $this->assertPageContainsTranslatedText(
+            'dashboard.home.content-lpa-count',
+            context: 'html',
+            count: 2,
+            plural: 'dashboard.home.content-lpa-count-plural',
+        );
     }
 
     #[Then('/^I am told that I have duplicate LPAs in my account$/')]
     public function iAmToldThatIHaveDuplicateLPAsInMyAccount(): void
     {
         $this->ui->assertElementOnPage('div.moj-alert--information');
-        $this->ui->assertPageContainsText('Your account contains duplicate LPAs');
+        $this->assertPageContainsTranslatedText('dashboard.home.heading-duplicate-lpas', context: 'html');
     }
 
     #[Given('/^I have added an additional LPA to my account$/')]
@@ -544,7 +556,7 @@ class LpaContext implements Context
     {
         $this->ui->clickLink('Why is this?');
         $this->ui->assertPageAddress('/lpa/removed');
-        $this->ui->assertPageContainsText("We've removed an LPA from your account");
+        $this->assertPageContainsTranslatedText('remove-lpa.removed.heading-page', [], 'html');
     }
 
     #[Then('/^I can go back to the dashboard page$/')]
@@ -558,13 +570,27 @@ class LpaContext implements Context
     #[Given('/^I can see a flash message for the added LPA$/')]
     public function iCanSeeAFlashMessageForTheAddedLPA(): void
     {
-        $this->ui->assertPageContainsText("You've added Ian Deputy's health and welfare LPA");
+        $this->assertPageContainsTranslatedText(
+            'add-lpa.check-lpa.flash-lpa-added',
+            [
+                '%donor%'   => 'Ian Deputy',
+                '%lpaType%' => $this->translatedText('common.value-lpa-type-health-and-welfare-lowercase'),
+            ],
+            'flashMessage',
+        );
     }
 
     #[Given('/^I can see a flash message for the newly added LPA$/')]
     public function iCanSeeAFlashMessageForTheNewAddedLPA(): void
     {
-        $this->ui->assertPageContainsText("You've added Donald Duck's health and welfare LPA");
+        $this->assertPageContainsTranslatedText(
+            'add-lpa.check-lpa.flash-lpa-added',
+            [
+                '%donor%'   => 'Donald Duck',
+                '%lpaType%' => $this->translatedText('common.value-lpa-type-health-and-welfare-lowercase'),
+            ],
+            'flashMessage',
+        );
     }
 
     #[Then('/^I can see all of my access codes and their details$/')]
@@ -584,13 +610,17 @@ class LpaContext implements Context
     #[Then('/^I can see the relevant (.*) and (.*) of my access codes and their details$/')]
     public function iCanSeeAllOfMyActiveAndInactiveAccessCodesAndTheirDetails($activeTitle, $inactiveTitle): void
     {
-        $this->ui->assertPageContainsText($activeTitle);
+        $this->ui->assertElementOnPage(
+            'h2[data-content-id="access-codes-active-heading"]'
+        );
         $this->ui->assertElementContainsText(
             '#accordion-default-content-1 dl.govuk-summary-list',
             'V-XYZ3-21AB-C987'
         );
 
-        $this->ui->assertPageContainsText($inactiveTitle);
+        $this->ui->assertElementOnPage(
+            'h2[data-content-id="access-codes-inactive-heading"]'
+        );
         $this->ui->assertElementContainsText(
             '#accordion-default-content-2 dl.govuk-summary-list',
             'V-ABC3-21AB-CXYZ'
@@ -852,7 +882,7 @@ class LpaContext implements Context
     {
         $this->ui->assertPageAddress('/lpa/access-codes?lpa=' . $this->userLpaActorToken);
 
-        $this->ui->pressButton("Cancel organisation's access");
+        $this->ui->pressButton($this->translatedText('access-codes.code-details.button-cancel-access'));
 
         $this->iWantToBeAskedForConfirmationPriorToCancellation();
     }
@@ -1193,7 +1223,7 @@ class LpaContext implements Context
                         0 => [
                             'SiriusUid'    => $this->lpa->uId,
                             'Added'        => '2020-01-01T23:59:59+00:00',
-                            'Expires'      => '2021-02-01T23:59:59+00:00',
+                            'Expires'      => (new DateTime('tomorrow'))->format('c'),
                             'UserLpaActor' => $this->userLpaActorToken,
                             'Organisation' => $this->organisation,
                             'ViewerCode'   => $this->accessCode,
@@ -1797,7 +1827,7 @@ class LpaContext implements Context
     #[When('/^I have not provided required information for creating access code such as (.*)$/')]
     public function iHaveNotProvidedRequiredInformationForCreatingAccessCodeSuchAs($organisationname): void
     {
-        $this->assertPageContainsTranslatedText('Which organisation do you want to give access to?');
+        $this->assertPageContainsTranslatedText('access-codes.create.heading-page', [], 'html');
 
         // API call for get LpaById (when give organisation access is clicked)
         $this->apiFixtures->append(
@@ -2626,13 +2656,13 @@ class LpaContext implements Context
     #[When('/^I select to add an LPA$/')]
     public function iSelectToAddAnLPA(): void
     {
-        $this->ui->clickLink('Add another LPA');
+        $this->ui->clickLink($this->translatedText('dashboard.home.button-add-another-lpa', context: 'html'));
     }
 
     #[When('/^I choose to add my first LPA$/')]
     public function iChooseToAddMyFirstLPA(): void
     {
-        $this->ui->clickLink('Add your first LPA');
+        $this->ui->clickLink($this->translatedText('dashboard.home.button-add-first-lpa', context: 'html'));
     }
 
     #[When('/^I select to find out more if the donor or an attorney dies$/')]
@@ -2669,7 +2699,7 @@ class LpaContext implements Context
 
         $this->ui->clickLink('Give an organisation access');
         $this->ui->assertPageAddress('lpa/code-make?lpa=' . $this->userLpaActorToken);
-        $this->assertPageContainsTranslatedText('Which organisation do you want to give access to?');
+        $this->assertPageContainsTranslatedText('access-codes.create.heading-page', [], 'html');
     }
 
     #[Then('/^I should be shown the details of the cancelled viewer code with cancelled status/')]
@@ -2736,7 +2766,7 @@ class LpaContext implements Context
     #[Then('/^I should be told that I have already added this LPA$/')]
     public function iShouldBeToldThatIHaveAlreadyAddedThisLPA(): void
     {
-        $this->assertPageContainsTranslatedText("You've already added this LPA to your account");
+        $this->assertPageContainsTranslatedText('add-lpa.already-added.heading-page', [], 'html');
     }
 
     #[Then('/^I should be told that I have not created any access codes yet$/')]
@@ -2793,7 +2823,7 @@ class LpaContext implements Context
     public function iWantToSeeTheOptionToCancelTheCode(): void
     {
         $this->ui->assertPageAddress('/lpa/access-codes?lpa=' . $this->userLpaActorToken);
-        $this->ui->assertPageContainsText("Cancel organisation's access");
+        $this->assertPageContainsTranslatedText('access-codes.code-details.button-cancel-access');
     }
 
     #[Then('/^I will be taken to the appropriate (.*) to add an lpa$/')]
@@ -3639,7 +3669,11 @@ class LpaContext implements Context
     #[Then('/^I should see who created it/')]
     public function iShouldSeeWhoCreatedIt(): void
     {
-        $this->ui->assertPageContainsText('If you want this code to be cancelled please contact Simon Matthews.');
+        $this->assertPageContainsTranslatedText(
+            'access-codes.code-details.content-contact-to-cancel',
+            ['%createdBy%' => 'Simon Matthews'],
+            'html',
+        );
     }
 
     #[Given('I have an existing LPA in my account')]

@@ -1,11 +1,11 @@
 {% extends '@viewer/layout.html.twig' %}
 
-{% block page_title %}{% trans %}Number of attorneys{% endtrans %}{% endblock %}
+{% block page_title %}{% trans %}view-lpa.paper-verification-number-of-attorneys.title{% endtrans %}{% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a href="{{ path(back) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}Back{% endtrans %}</a>
+            <a href="{{ path(back) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -16,21 +16,21 @@
                     {{ govuk_form_open(form) }}
                     {{ govuk_form_element(form.get('__csrf')) }}
 
-                    <h1 class="govuk-heading-xl">{% trans %}Number of attorneys{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}view-lpa.paper-verification-number-of-attorneys.heading-page{% endtrans %}</h1>
 
                     {{ govuk_form_element(form.get('no_of_attorneys'), {
-                           'label': 'Enter the total number of attorneys listed on the notice of registration including %attorneyName%' | trans({ '%attorneyName%': attorneyName }),
-                           'hint': 'For example, 2'| trans,
+                           'label': 'view-lpa.paper-verification-number-of-attorneys.field-number-of-attorneys.label' | trans({ '%attorneyName%': attorneyName }),
+                           'hint': 'view-lpa.paper-verification-number-of-attorneys.field-number-of-attorneys.hint' | trans,
                            'attr' : {'class': 'govuk-input--width-3'},
                     }) }}
 
                     <div class="govuk-button-group">
                         <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button">
-                            {% trans %}Continue{% endtrans %}
+                            {% trans %}common.button-continue{% endtrans %}
                         </button>
 
                         <a href="{{ path('home') }}" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-                            {% trans %}Cancel{% endtrans %}
+                            {% trans %}common.button-cancel{% endtrans %}
                         </a>
                     </div>
 

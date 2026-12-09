@@ -1,6 +1,6 @@
 {% extends '@actor/layout.html.twig' %}
 
-{% block html_title %}{% trans %}Let us know if something is incorrect on the LPA{% endtrans %} - {{ parent() }} {% endblock %}
+{% block html_title %}{% trans %}change-lpa-details.home.title{% endtrans %} - {{ parent() }} {% endblock %}
 
 {% block content %}
 
@@ -11,7 +11,7 @@
             {% set backLink = path('lpa.dashboard', {}, {'lpa': actorToken}) %}
         {% endif %}
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a href="{{ backLink }}" class="govuk-back-link" id="back-link-navigation">{% trans %}Back{% endtrans %}</a>
+            <a href="{{ backLink }}" class="govuk-back-link" id="back-link-navigation">{% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -19,32 +19,20 @@
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
 
-                    <h1 class="govuk-heading-xl">{% trans %}Let us know if something is incorrect on the LPA{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans %}change-lpa-details.home.heading-page{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}</h1>
 
-                    <p class="govuk-body">{% trans %}It's important that the information on the LPA summary is correct.{% endtrans %}</p>
+                    {% trans %}
+                        change-lpa-details.home.content-intro
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph element and class and an abbr element for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
 
-                    <p class="govuk-body">{% trans %}You should contact us if:{% endtrans %}</p>
+                    {% trans %}
+                        change-lpa-details.home.content-contact-us-if
+                    {% context %}html{% notes %}Contains GOV.UK paragraph elements, a bulleted list and classes and abbr elements for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
 
-                    <ul class="govuk-list govuk-list--bullet">
-                        <li>{% trans %}we say you added restrictions and conditions (sometimes known as "preferences and instructions") when you did not{% endtrans %}</li>
-                        <li>{% trans %}we say you did not add restrictions and conditions when you did{% endtrans %}</li>
-                        <li>{% trans %}information about life-sustaining treatment is incorrect{% endtrans %}</li>
-                        <li>{% trans %}the registration date or the date the donor signed the LPA are incorrect{% endtrans %}</li>
-                    </ul>
-
-                    <p class="govuk-body">{% trans %}We’ll update the online <abbr title="lasting power of attorney">LPA</abbr> summary and our records.{% endtrans %}</p>
-
-                    <h2 class="govuk-heading-m">{% trans %}How to let us know{% endtrans %}</h2>
-                    <p class="govuk-body">{% trans %}Contact us through any of the ways below.{% endtrans %}</p>
-                    <p class="govuk-body">{% trans %}When you get in touch, you’ll need to tell us:{% endtrans %}</p>
-                    <ul class="govuk-list govuk-list--bullet">
-                        <li>{% trans %}the LPA reference number{% endtrans %}</li>
-                        <li>{% trans %}your name{% endtrans %}</li>
-                        <li>{% trans %}your role (ie, whether you are the donor or an attorney){% endtrans %}</li>
-                        <li>{% trans %}the donor’s name (if you are not the donor){% endtrans %}</li>
-                        <li>{% trans %}the donor’s date of birth{% endtrans %}</li>
-                        <li>{% trans %}the donor’s address and postcode{% endtrans %}</li>
-                    </ul>
+                    <h2 class="govuk-heading-m">{% trans %}change-lpa-details.home.heading-how-to-let-us-know{% endtrans %}</h2>
+                    {% trans %}
+                        change-lpa-details.home.content-how-to-let-us-know
+                    {% context %}html{% notes %}Contains GOV.UK paragraph elements, a bulleted list and classes and an abbr element for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
 
                     {{ include('@partials/contact-details/contact-details.html.twig') }}
                 </div>

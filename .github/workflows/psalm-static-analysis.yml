@@ -27,7 +27,7 @@ jobs:
     env:
       IMAGE: ${{ matrix.psalm.image }}
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ matrix.psalm.image }}-test
           path: /tmp/images
@@ -48,7 +48,7 @@ jobs:
           sed -i 's|"uri":"|"uri":"${{ matrix.psalm.directory }}\/|g' ./output/results.sarif
       - name: Upload Security Analysis results to GitHub
         if: always()
-        uses: github/codeql-action/upload-sarif@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ./output/results.sarif
           category: ${{ matrix.command.category }}-${{ matrix.psalm.name }}

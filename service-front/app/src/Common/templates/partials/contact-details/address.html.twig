@@ -1,9 +1,4 @@
-<h{{ heading_level|default(3) }} class="govuk-heading-s">{% trans %}Address{% endtrans %}</h{{ heading_level|default(3) }}>
-<p class="govuk-body">
-    {% trans %}
-        Office of the Public Guardian<br>
-        PO Box 16185<br>
-        Birmingham<br>
-        B2 2WH
-    {% endtrans %}
-</p>
+<h{{ heading_level|default(3) }} class="govuk-heading-s">{% trans %}contact-details.address.heading-address{% endtrans %}</h{{ heading_level|default(3) }}>
+{% trans %}
+    contact-details.address.content-details
+{% context %}html{% notes %}Contains a GOV.UK paragraph element and class with line breaks between the lines of the postal address. Preserve the HTML structure and class when translating.{% endtrans %}

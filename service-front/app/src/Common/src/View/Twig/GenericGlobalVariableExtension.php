@@ -20,8 +20,8 @@ class GenericGlobalVariableExtension extends AbstractExtension implements Global
 
     public function getGlobals(): array
     {
-        $useServiceName  = $this->translator->translate('Use a lasting power of attorney', []);
-        $viewServiceName = $this->translator->translate('View a lasting power of attorney', []);
+        $useServiceName  = $this->translator->translate('common.service-name-use', []);
+        $viewServiceName = $this->translator->translate('common.service-name-view', []);
 
         return [
             'application'   => $this->application,

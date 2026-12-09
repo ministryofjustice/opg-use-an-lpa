@@ -9,20 +9,28 @@
             </span>
             <strong class="govuk-tag">
                 {% if code.Viewed %}
-                    {% trans %}VIEWED{% endtrans %}
+                    {% trans %}
+                        access-codes.code-details.tag-viewed
+                    {% context %}html{% notes %}Contains an abbr element for LPA in some languages. Preserve the HTML when translating.{% endtrans %}
                 {% else %}
-                    {% trans %}NOT VIEWED{% endtrans %}
+                    {% trans %}
+                        access-codes.code-details.tag-not-viewed
+                    {% context %}html{% notes %}Contains an abbr element for LPA in some languages. Preserve the HTML when translating.{% endtrans %}
                 {% endif %}
             </strong>
         </h3>
 
         <div class="govuk-accordion__section-summary govuk-body" id="accordion-sections-summary-{{ id_counter }}">
-            {% if not (check_if_code_has_expired(code.Expires) or check_if_code_is_cancelled(code)) %}
-                {% trans count days_remaining_to_expiry(code.Expires) %}Access code expires in %count% day|Access code expires in %count% days{% endtrans %}
+            {% if days_remaining_to_expiry(code.Expires) === '0' and (not check_if_code_is_cancelled(code)) %}
+                {% trans %}access-codes.code-details.summary-expires-today{% endtrans %}
+            {% elseif not (check_if_code_has_expired(code.Expires) or check_if_code_is_cancelled(code)) %}
+                {% trans count days_remaining_to_expiry(code.Expires) %}
+                    access-codes.code-details.summary-expires-in-days | access-codes.code-details.summary-expires-in-days-plural
+                {% notes %}Contains a %count% placeholder for the number of days until the access code expires. Preserve the placeholder when translating.{% endtrans %}
             {% elseif check_if_code_is_cancelled(code) %}
-                {% trans with {'%date%': code_date(code.Cancelled)} %}Access code cancelled %date%{% endtrans %}
+                {% trans with {'%date%': code_date(code.Cancelled)} %}access-codes.code-details.summary-cancelled-on-date{% notes %}Contains a %date% placeholder for the date the code was cancelled. Preserve the placeholder when translating.{% endtrans %}
             {% else %}
-                {% trans with {'%date%': code_date(code.Expires)} %}Access code expired %date%{% endtrans %}
+                {% trans with {'%date%': code_date(code.Expires)} %}access-codes.code-details.summary-expired-on-date{% notes %}Contains a %date% placeholder for the date the code expired. Preserve the placeholder when translating.{% endtrans %}
             {% endif %}
         </div>
     </div>
@@ -30,12 +38,12 @@
         <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-4">
 
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">{% trans %}Access code{% endtrans %}</dt>
+                <dt class="govuk-summary-list__key">{% trans %}access-codes.code-details.label-access-code{% endtrans %}</dt>
                 <dd class="govuk-summary-list__value">{{ add_hyphen_to_viewer_code(code.ViewerCode) }}</dd>
             </div>
 
                 <div class="govuk-summary-list__row">
-                    <dt class="govuk-summary-list__key">{% trans %}Created by{% endtrans %}</dt>
+                    <dt class="govuk-summary-list__key">{% trans %}access-codes.code-details.label-created-by{% endtrans %}</dt>
                     {% if code.CreatedBy is defined %}
                         <dd class="govuk-summary-list__value">{{ code.CreatedBy }}</dd>
                     {% else %}
@@ -46,7 +54,11 @@
                 </div>
 
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">{% trans %}LPA viewed{% endtrans %}</dt>
+                <dt class="govuk-summary-list__key">
+                    {% trans %}
+                        access-codes.code-details.label-lpa-viewed
+                    {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+                </dt>
                 <dd class="govuk-summary-list__value">
                     {% if code.Viewed %}
                         {% set allEmpty = true %}
@@ -58,17 +70,19 @@
                         {% endfor %}
 
                         {% if allEmpty %}
-                            {% trans %}Viewed{% endtrans %}
+                            {% trans %}access-codes.code-details.value-viewed{% endtrans %}
                         {% else %}
                             {% for code in code.Viewed %}
                                 {% if code.ViewedBy is not empty %}
-                                    {% trans with {'%organisation%': code.ViewedBy, '%date%': code_date(code.Viewed, 'Y-m-d\\TH:i:s.u\\Z')} %}%organisation% on %date%{% endtrans %}<br>
+                                    {% trans with {'%organisation%': code.ViewedBy, '%date%': code_date(code.Viewed, 'Y-m-d\\TH:i:s.u\\Z')} %}access-codes.code-details.value-viewed-by-on-date{% notes %}Contains %organisation% and %date% placeholders for the organisation that viewed the LPA and the date it was viewed. Preserve the placeholders when translating.{% endtrans %}<br>
                                 {% endif %}
                             {% endfor %}
                         {% endif %}
                     {% else %}
                         {{ code.Viewed }}
-                        {% trans %}Not viewed{% endtrans %}
+                        {% trans %}
+                            access-codes.code-details.value-not-viewed
+                        {% context %}html{% notes %}Contains an abbr element for LPA in some languages. Preserve the HTML when translating.{% endtrans %}
                     {% endif %}
                 </dd>
             </div>
@@ -76,10 +90,10 @@
             {% if not check_if_code_is_cancelled(code) %}
                 <div class="govuk-summary-list__row">
                     {% if not check_if_code_has_expired(code.Expires) %}
-                        <dt class="govuk-summary-list__key">{% trans %}Expires{% endtrans %}</dt>
+                        <dt class="govuk-summary-list__key">{% trans %}access-codes.code-details.label-expires{% endtrans %}</dt>
                         <dd class="govuk-summary-list__value">{{ code_date(code.Expires) }}</dd>
                     {% else %}
-                        <dt class="govuk-summary-list__key">{% trans %}Expired{% endtrans %}</dt>
+                        <dt class="govuk-summary-list__key">{% trans %}access-codes.code-details.label-expired{% endtrans %}</dt>
                         <dd class="govuk-summary-list__value">{{ code_date(code.Expires) }}</dd>
                     {% endif %}
                 </div>
@@ -89,16 +103,16 @@
             This would reduce logic to check and display cancelled status for codes that is cancelled and expired #}
             {% if check_if_code_is_cancelled(code)  %}
                 <div class="govuk-summary-list__row">
-                    <dt class="govuk-summary-list__key">{% trans %}Status{% endtrans %}</dt>
+                    <dt class="govuk-summary-list__key">{% trans %}access-codes.code-details.label-status{% endtrans %}</dt>
                     <dd class="govuk-summary-list__value">
-                        <span class="moj-badge moj-badge--large moj-badge--red">{% trans %}CANCELLED{% endtrans %}</span>
+                        <span class="moj-badge moj-badge--large moj-badge--red">{% trans %}access-codes.code-details.tag-cancelled{% endtrans %}</span>
                     </dd>
                 </div>
             {% elseif check_if_code_has_expired(code.Expires) %}
                 <div class="govuk-summary-list__row">
-                    <dt class="govuk-summary-list__key">{% trans %}Status{% endtrans %}</dt>
+                    <dt class="govuk-summary-list__key">{% trans %}access-codes.code-details.label-status{% endtrans %}</dt>
                     <dd class="govuk-summary-list__value">
-                        <span class="moj-badge moj-badge--large moj-badge--red">{% trans %}EXPIRED{% endtrans %}</span>
+                        <span class="moj-badge moj-badge--large moj-badge--red">{% trans %}access-codes.code-details.tag-expired{% endtrans %}</span>
                     </dd>
                 </div>
             {% endif %}

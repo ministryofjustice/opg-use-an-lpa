@@ -47,7 +47,7 @@ func (k *SigningKey) Fetch(ctx context.Context, keyID string) (*ecdsa.PublicKey,
 
 	var pemBytes *[]byte
 
-	r := retry.WithMaxDuration(3*time.Second, retry.NewConstant(500*time.Millisecond))
+	r := retry.WithMaxRetries(6, retry.NewConstant(500*time.Millisecond))
 	if err := retry.Do(ctx, r, func(ctx context.Context) error {
 		pem, err := fetchPEM(ctx, url)
 		if err != nil {

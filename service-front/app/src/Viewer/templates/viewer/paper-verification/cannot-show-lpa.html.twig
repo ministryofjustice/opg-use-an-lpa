@@ -1,29 +1,26 @@
 {% extends '@viewer/layout.html.twig' %}
 
-{% block page_title %}{% trans %}We cannot show the lasting power of attorney{% endtrans %}{% endblock %}
+{% block page_title %}{% trans %}view-lpa.paper-verification-cannot-show-lpa.title{% endtrans %}{% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <main class="govuk-main-wrapper " id="main-content" role="main">
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
-                    <h1 class="govuk-heading-xl">{% trans with { '%donorName%': donorName } %}We cannot show %donorName%’s lasting power of attorney{% endtrans %}</h1>
+                    <h1 class="govuk-heading-xl">{% trans with { '%donorName%': donorName } %}view-lpa.paper-verification-cannot-show-lpa.heading-page{% notes %}%donorName% is the full name of the donor.{% endtrans %}</h1>
 
-                    <p class="govuk-body">{% trans %}This is because some of the information you entered is incorrect. To view the LPA, try again making sure you enter the correct:{% endtrans %}</p>
+                    {% trans %}
+                        view-lpa.paper-verification-cannot-show-lpa.content-reasons
+                    {% context %}html{% notes %}Contains a GOV.UK paragraph and bulleted list with abbr elements for LPA. Preserve the HTML structure and classes when translating.{% endtrans %}
 
-                    <ul class="govuk-list govuk-list--bullet">
-                        <li>{% trans %}<abbr title="lasting power of attorney">LPA</abbr> reference number{% endtrans %}</li>
-                        <li>{% trans %}date of birth of who the paper verification code was sent to{% endtrans %}</li>
-                        <li>{% trans %}number of attorneys on the notice of registration{% endtrans %}</li>
-                        <li>{% trans %}name of 1 attorney named on the notice of registration{% endtrans %}</li>
-                    </ul>
-
-                    <h3 class="govuk-heading-m">{% trans %}Your answers{% endtrans %}</h3>
+                    <h3 class="govuk-heading-m">{% trans %}view-lpa.paper-verification-cannot-show-lpa.heading-your-answers{% endtrans %}</h3>
 
                     <dl class="govuk-summary-list">
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}LPA reference number{% endtrans %}
+                                {% trans %}
+                                    view-lpa.paper-verification-cannot-show-lpa.label-lpa-reference-number
+                                {% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ lpaUid }}
@@ -32,7 +29,7 @@
 
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Who the paper verification code was sent to{% endtrans %}
+                                {% trans %}view-lpa.paper-verification-cannot-show-lpa.label-code-sent-to{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ sentToDonor ? donorName : attorneyName }}
@@ -41,7 +38,7 @@
 
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans with { '%name%': sentToDonor ? donorName : attorneyName } %}%name%’s date of birth{% endtrans %}
+                                {% trans with { '%name%': sentToDonor ? donorName : attorneyName } %}view-lpa.paper-verification-cannot-show-lpa.label-dob{% notes %}%name% is the name of the person the paper verification code was sent to.{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ lpa_date(dateOfBirth) }}
@@ -50,7 +47,7 @@
 
                         <div class="govuk-summary-list__row">
                             <dt class="govuk-summary-list__key">
-                                {% trans %}Number of attorneys{% endtrans %}
+                                {% trans %}view-lpa.paper-verification-cannot-show-lpa.label-number-of-attorneys{% endtrans %}
                             </dt>
                             <dd class="govuk-summary-list__value">
                                 {{ noOfAttorneys }}
@@ -60,7 +57,7 @@
                         {% if sentToDonor %}
                             <div class="govuk-summary-list__row">
                                 <dt class="govuk-summary-list__key">
-                                    {% trans %}Attorney name{% endtrans %}
+                                    {% trans %}view-lpa.paper-verification-cannot-show-lpa.label-attorney-name{% endtrans %}
                                 </dt>
                                 <dd class="govuk-summary-list__value">
                                     {{ attorneyName }}
@@ -70,7 +67,7 @@
                     </dl>
 
                     <a href="{{ path('home') }}" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-                        {% trans %}Try again{% endtrans %}
+                        {% trans %}view-lpa.paper-verification-cannot-show-lpa.button-try-again{% endtrans %}
                     </a>
                 </div>
             </div>

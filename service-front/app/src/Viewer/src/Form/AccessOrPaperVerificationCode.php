@@ -46,7 +46,7 @@ class AccessOrPaperVerificationCode extends AbstractForm implements InputFilterP
                         'name'                   => NotEmpty::class,
                         'break_chain_on_failure' => true,
                         'options'                => [
-                            'message' => 'Enter an access or paper verification code in the correct format',
+                            'message' => 'view-lpa.enter-code-paper-verification.field-lpa-code.error-invalid-format',
                         ],
                     ],
                     [
@@ -54,7 +54,7 @@ class AccessOrPaperVerificationCode extends AbstractForm implements InputFilterP
                         'break_chain_on_failure' => true,
                         'options'                => [
                             'pattern' => '/^([A-Z0-9]{12}|P(-[A-Z0-9]{4}){3}-[A-Z0-9]{2})$/',
-                            'message' => 'Enter an access or paper verification code in the correct format',
+                            'message' => 'view-lpa.enter-code-paper-verification.field-lpa-code.error-invalid-format',
                         ],
                     ],
                 ],
@@ -70,7 +70,7 @@ class AccessOrPaperVerificationCode extends AbstractForm implements InputFilterP
                         'name'                   => NotEmpty::class,
                         'break_chain_on_failure' => true,
                         'options'                => [
-                            'message' => 'Enter the donor’s last name',
+                            'message' => 'view-lpa.enter-code-paper-verification.field-donor-surname.error-empty',
                         ],
                     ],
                 ],

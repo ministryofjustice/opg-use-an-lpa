@@ -19,8 +19,7 @@ class CsrfGuardValidator extends LaminasCsrf
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.PropertyTypeHint.MissingNativeTypeHint
      */
     protected $messageTemplates = [
-        parent::NOT_SAME => 'As you have not used this service for over 20 minutes, the page has ' .
-            'timed out',
+        parent::NOT_SAME => 'common.error-csrf-timeout',
     ];
 
     /**

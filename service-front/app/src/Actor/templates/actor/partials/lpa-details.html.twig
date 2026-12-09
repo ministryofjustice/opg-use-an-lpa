@@ -7,18 +7,18 @@
         {% endif %}
 
         <p class="govuk-body govuk-!-margin-bottom-1">
-            <strong>{% trans %}LPA reference number:{% endtrans %}</strong> {{ lpaReference }} <br>
+            <strong>{% trans %}dashboard.lpa-details.label-lpa-reference-number{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}</strong> {{ lpaReference }} <br>
 
             {% set actorName = actor_name(lpaActor) %}
             {% if lpaActorType == "trust-corporation" %}
-                {% set actorName = lpaActor.companyName ~ " " ~ ("(Trust corporation)" | trans) %}
+                {% set actorName = lpaActor.companyName ~ " " ~ ("common.value-trust-corporation" | trans) %}
             {% endif %}
-            <strong>{% trans %}Added by:{% endtrans %}</strong> {{ actorName }}
+            <strong>{% trans %}dashboard.lpa-details.label-added-by{% endtrans %}</strong> {{ actorName }}
         </p>
 
         {%  if not actorActive %}
-            <p class="govuk-body govuk-!-margin-bottom-0 lpa-secondary-text-colour">{% trans %}You are not an attorney on this <abbr title="lasting power of attorney">LPA</abbr> anymore.{% endtrans %}
-                <a class="govuk-link" href="{{ path('lpa.removed') }}"> {% trans %}Why is this?{% endtrans %}</a>
+            <p class="govuk-body govuk-!-margin-bottom-0 lpa-secondary-text-colour">{% trans %}dashboard.lpa-details.content-not-an-attorney{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+                <a class="govuk-link" href="{{ path('lpa.removed') }}"> {% trans %}dashboard.lpa-details.link-why-is-this{% endtrans %}</a>
             </p>
         {%  endif %}
 
@@ -27,21 +27,21 @@
 
     <div class="lpa-status">
         {% if lpa.status|lower == 'cancelled' %}
-            <span class="moj-badge moj-badge--large moj-badge--red govuk-!-margin-bottom-2">{% trans %}cancelled{% endtrans %}</span>
+            <span class="moj-badge moj-badge--large moj-badge--red govuk-!-margin-bottom-2">{% trans %}dashboard.lpa-details.status-cancelled{% endtrans %}</span>
         {% endif %}
 
         {% if lpa.status|lower == 'cancelled' and activeCodeCount >= 1 %}
             <span class="moj-badge moj-badge--large moj-badge--grey govuk-!-margin-bottom-2">
-                {% trans count activeCodeCount %}%count% active access code|%count% active access codes{% endtrans %}
+                {% trans count activeCodeCount %}dashboard.lpa-details.status-active-codes | dashboard.lpa-details.status-active-codes-plural{% notes %}Contains a %count% placeholder for the number of active access codes. Preserve the placeholder when translating.{% endtrans %}
             </span>
         {% elseif activeCodeCount >= 1 %}
             <span class="moj-badge moj-badge--large moj-badge--blue govuk-!-margin-bottom-2">
-                {% trans count activeCodeCount %}%count% active access code|%count% active access codes{% endtrans %}
+                {% trans count activeCodeCount %}dashboard.lpa-details.status-active-codes | dashboard.lpa-details.status-active-codes-plural{% notes %}Contains a %count% placeholder for the number of active access codes. Preserve the placeholder when translating.{% endtrans %}
             </span>
         {# shareCodes array contains activecodecount as an item so we need to factor in this when checking if empty #}
         {% elseif actorActive and activeCodeCount < 1 %}
             <span class="moj-badge moj-badge--large moj-badge--grey govuk-!-margin-bottom-2">
-                {% trans %}No active access codes{% endtrans %}
+                {% trans %}dashboard.lpa-details.status-no-active-codes{% endtrans %}
             </span>
         {% endif %}
     </div>
@@ -52,18 +52,18 @@
 {% if actorActive %}
     <ul class="govuk-list govuk-list--inline">
         <li>
-            <a class="govuk-link" href="{{ path('lpa.create-code', {}, {'lpa': actorToken }) }}">{% trans %}Give an organisation access{% endtrans %}</a>
+            <a class="govuk-link" href="{{ path('lpa.create-code', {}, {'lpa': actorToken }) }}">{% trans %}dashboard.lpa-details.link-give-organisation-access{% endtrans %}</a>
             <span class="govuk-visually-hidden">{{ actor_name(lpa.donor, false) ~ " " ~ caseSubtype }}</span>
         </li>
         <li>
-            <a class="govuk-link" href="{{ path('lpa.access-codes', {}, {'lpa': actorToken }) }}">{% trans %}Check access codes{% endtrans %}</a><br>
+            <a class="govuk-link" href="{{ path('lpa.access-codes', {}, {'lpa': actorToken }) }}">{% trans %}dashboard.lpa-details.link-check-access-codes{% endtrans %}</a><br>
             <span class="govuk-visually-hidden">{{ actor_name(lpa.donor, false) ~ " " ~ caseSubtype }}</span>
         </li>
         <li>
-            <a class="govuk-link" href="{{ path('lpa.view', {}, {'lpa': actorToken}) }}">{% trans %}View LPA summary{% endtrans %}</a>
+            <a class="govuk-link" href="{{ path('lpa.view', {}, {'lpa': actorToken}) }}">{% trans %}dashboard.lpa-details.link-view-lpa-summary{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}</a>
             <span class="govuk-visually-hidden">{{ actor_name(lpa.donor, false) ~ " " ~ caseSubtype }}</span>
         </li>
     </ul>
 {% endif %}
 
-<a class="govuk-body lpa-account-delete govuk-!-display-inline-block govuk-body-l govuk-!-margin-top-2" href="{{ path('lpa.remove-lpa', {}, {'lpa': actorToken }) }}">{% trans %}Remove LPA{% endtrans %}</a>
+<a class="govuk-body lpa-account-delete govuk-!-display-inline-block govuk-body-l govuk-!-margin-top-2" href="{{ path('lpa.remove-lpa', {}, {'lpa': actorToken }) }}">{% trans %}dashboard.lpa-details.link-remove-lpa{% context %}html{% notes %}Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}</a>

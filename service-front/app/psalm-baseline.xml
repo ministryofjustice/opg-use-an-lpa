@@ -230,7 +230,6 @@
       <code><![CDATA[getActiveAttorneys]]></code>
       <code><![CDATA[getApplicationHasGuidance]]></code>
       <code><![CDATA[getApplicationHasRestrictions]]></code>
-      <code><![CDATA[getAttorneys]]></code>
       <code><![CDATA[getCaseAttorneyJointly]]></code>
       <code><![CDATA[getCaseAttorneyJointlyAndJointlyAndSeverally]]></code>
       <code><![CDATA[getCaseAttorneyJointlyAndSeverally]]></code>
@@ -238,7 +237,6 @@
       <code><![CDATA[getHowAttorneysMakeDecisions]]></code>
       <code><![CDATA[getLifeSustainingTreatment]]></code>
       <code><![CDATA[getLpaType]]></code>
-      <code><![CDATA[getTrustCorporations]]></code>
       <code><![CDATA[getWhenTheLpaCanBeUsed]]></code>
     </PossiblyUnusedMethod>
     <PossiblyUnusedProperty>
@@ -458,11 +456,6 @@
       <code><![CDATA[$data]]></code>
     </PossiblyUnusedProperty>
   </file>
-  <file src="src/Common/src/Service/Lpa/PopulateLpaMetadata.php">
-    <UndefinedPropertyFetch>
-      <code><![CDATA[$shareCodes->activeCodeCount]]></code>
-    </UndefinedPropertyFetch>
-  </file>
   <file src="src/Common/src/Service/Lpa/Response/PaperVerificationCode.php">
     <PossiblyUnusedProperty>
       <code><![CDATA[$donorName]]></code>
@@ -478,37 +471,6 @@
     <PossiblyUnusedReturnValue>
       <code><![CDATA[bool]]></code>
     </PossiblyUnusedReturnValue>
-  </file>
-  <file src="src/Common/src/Service/Pdf/PdfService.php">
-    <InvalidArgument>
-      <code><![CDATA[$this->generateHeaders()]]></code>
-    </InvalidArgument>
-    <MismatchingDocblockReturnType>
-      <code><![CDATA[string]]></code>
-    </MismatchingDocblockReturnType>
-    <PossiblyUnusedParam>
-      <code><![CDATA[$images]]></code>
-      <code><![CDATA[$lpa]]></code>
-    </PossiblyUnusedParam>
-    <UndefinedClass>
-      <code><![CDATA[HttpException]]></code>
-      <code><![CDATA[Lpa|SiriusLpa|CombinedLpa $lpa]]></code>
-      <code><![CDATA[Lpa|SiriusLpa|CombinedLpa $lpa]]></code>
-    </UndefinedClass>
-    <UnusedMethod>
-      <code><![CDATA[renderLpaAsHtml]]></code>
-      <code><![CDATA[requestPdfFromService]]></code>
-    </UnusedMethod>
-    <UnusedProperty>
-      <code><![CDATA[$renderer]]></code>
-      <code><![CDATA[$styles]]></code>
-      <code><![CDATA[$traceId]]></code>
-    </UnusedProperty>
-  </file>
-  <file src="src/Common/src/Service/Pdf/PdfServiceFactory.php">
-    <PossiblyUnusedParam>
-      <code><![CDATA[$entityClass]]></code>
-    </PossiblyUnusedParam>
   </file>
   <file src="src/Common/src/Service/Security/RateLimitService.php">
     <PossiblyUnusedProperty>
@@ -610,9 +572,6 @@
     </UndefinedPropertyFetch>
   </file>
   <file src="src/Viewer/src/Handler/DownloadLpaHandler.php">
-    <UndefinedClass>
-      <code><![CDATA[$lpa->lpa]]></code>
-    </UndefinedClass>
     <UndefinedPropertyFetch>
       <code><![CDATA[$lpa->iap]]></code>
       <code><![CDATA[$lpa->lpa]]></code>

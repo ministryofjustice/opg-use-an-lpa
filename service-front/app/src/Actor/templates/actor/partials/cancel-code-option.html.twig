@@ -6,10 +6,12 @@
   {{ govuk_form_element(code.form.get('organisation')) }}
 
   <button data-prevent-double-click="true" type="submit" class="org-cancel govuk-body lpa-account-delete">
-    {% trans %}Cancel organisation's access{% endtrans %}
+    {% trans %}access-codes.code-details.button-cancel-access{% endtrans %}
   </button>
 
   {{ govuk_form_close() }}
 {% else %}
-  <p class="govuk-body">{% trans with {'%createdBy%': code.CreatedBy} %}If you want this code to be cancelled please contact %createdBy%.{% endtrans %}</p>
+  {% trans with {'%createdBy%': code.CreatedBy} %}
+      access-codes.code-details.content-contact-to-cancel
+  {% context %}html{% notes %}Contains a GOV.UK paragraph and a %createdBy% placeholder for the name of the person who created the code. Preserve the HTML structure, classes and placeholder when translating.{% endtrans %}
 {% endif %}

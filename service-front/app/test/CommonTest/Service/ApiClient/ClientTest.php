@@ -9,8 +9,15 @@ use Common\Service\ApiClient\Client;
 use Common\Service\Context\UserContext;
 use Exception;
 use Fig\Http\Message\StatusCodeInterface;
+use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Psr7\Request as GuzzleRequest;
+use GuzzleHttp\Psr7\Response as GuzzleResponse;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -20,6 +27,7 @@ use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
+use Throwable;
 
 #[CoversClass(Client::class)]
 class ClientTest extends TestCase
@@ -47,6 +55,100 @@ class ClientTest extends TestCase
     }
 
     // ============
+    // httpGetAsync
+    // ============
+    private function guzzleClient(GuzzleResponse|Throwable ...$queue): Client
+    {
+        return new Client(
+            new GuzzleClient(['handler' => HandlerStack::create(new MockHandler($queue)), 'http_errors' => false]),
+            'https://localhost',
+            new UserContext(),
+        );
+    }
+
+    #[Test]
+    #[AllowMockObjectsWithoutExpectations]
+    public function can_get_asynchronously_with_a_guzzle_client(): void
+    {
+        $client = $this->guzzleClient(new GuzzleResponse(StatusCodeInterface::STATUS_OK, [], '{"a":1}'));
+
+        $promise = $client->httpGetAsync('/simple_get', ['simple_query' => 'query_value']);
+
+        $this->assertInstanceOf(PromiseInterface::class, $promise);
+        $this->assertEquals(['a' => 1], $promise->wait());
+    }
+
+    #[Test]
+    #[AllowMockObjectsWithoutExpectations]
+    public function rejects_a_non_200_response_to_an_async_get_request(): void
+    {
+        $client = $this->guzzleClient(
+            new GuzzleResponse(
+                StatusCodeInterface::STATUS_NOT_FOUND,
+                [],
+                json_encode(['title' => 'Not found', 'details' => '', 'data' => []]),
+            )
+        );
+
+        $this->expectException(ApiException::class);
+        $this->expectExceptionCode(StatusCodeInterface::STATUS_NOT_FOUND);
+        $client->httpGetAsync('/simple_bad_get')->wait();
+    }
+
+    #[Test]
+    #[AllowMockObjectsWithoutExpectations]
+    public function rejects_a_malformed_response_to_an_async_get_request(): void
+    {
+        $client = $this->guzzleClient(new GuzzleResponse(StatusCodeInterface::STATUS_OK, [], 'not json'));
+
+        $this->expectException(ApiException::class);
+        $this->expectExceptionMessage('Malformed JSON response from server');
+        $client->httpGetAsync('/simple_get')->wait();
+    }
+
+    #[Test]
+    #[AllowMockObjectsWithoutExpectations]
+    public function rejects_with_an_api_exception_when_an_async_get_request_fails(): void
+    {
+        $client = $this->guzzleClient(
+            new ConnectException('Connection refused', new GuzzleRequest('GET', 'https://localhost'))
+        );
+
+        $this->expectException(ApiException::class);
+        $this->expectExceptionCode(StatusCodeInterface::STATUS_BAD_GATEWAY);
+        $client->httpGetAsync('/simple_get')->wait();
+    }
+
+    #[Test]
+    public function falls_back_to_a_synchronous_request_for_non_guzzle_clients(): void
+    {
+        $this->apiClient
+            ->expects($this->once())
+            ->method('sendRequest')
+            ->with(self::isInstanceOf(RequestInterface::class))
+            ->willReturn($this->setupResponse('{"a":1}', StatusCodeInterface::STATUS_OK));
+
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
+
+        $this->assertEquals(['a' => 1], $client->httpGetAsync('/simple_get')->wait());
+    }
+
+    #[Test]
+    public function fallback_rejects_with_an_api_exception_when_a_request_fails(): void
+    {
+        $this->apiClient
+            ->expects($this->once())
+            ->method('sendRequest')
+            ->willThrowException($this->createStub(ConnectException::class));
+
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
+
+        $this->expectException(ApiException::class);
+        $this->expectExceptionCode(StatusCodeInterface::STATUS_BAD_GATEWAY);
+        $client->httpGetAsync('/simple_get')->wait();
+    }
+
+    // ============
     // httpGet
     // ============
     #[Test]
@@ -55,7 +157,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willReturn($this->setupResponse('[]', StatusCodeInterface::STATUS_OK));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $data = $client->httpGet('/simple_get');
 
@@ -68,7 +170,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willReturn($this->setupResponse('[]', StatusCodeInterface::STATUS_OK));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $data = $client->httpGet('/simple_get', ['simple_query' => 'query_value']);
 
@@ -90,7 +192,7 @@ class ClientTest extends TestCase
                 )
             );
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_NOT_FOUND);
@@ -116,7 +218,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willThrowException($exceptionProphecy);
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_BAD_GATEWAY);
@@ -133,7 +235,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willReturn($this->setupResponse('[]', $statusCode));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $data = $client->httpPost('/simple_post', ['simple_query' => 'query_value']);
 
@@ -155,7 +257,7 @@ class ClientTest extends TestCase
                 )
             );
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_NOT_FOUND);
@@ -181,7 +283,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willThrowException($exceptionProphecy);
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_BAD_GATEWAY);
@@ -194,7 +296,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willThrowException($this->createMock(ConnectException::class));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(502);
@@ -212,7 +314,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willReturn($this->setupResponse('[]', $statusCode));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $data = $client->httpPut('/simple_put', ['simple_query' => 'query_value']);
 
@@ -234,7 +336,7 @@ class ClientTest extends TestCase
                 )
             );
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_NOT_FOUND);
@@ -260,7 +362,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willThrowException($exceptionProphecy);
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_BAD_GATEWAY);
@@ -277,7 +379,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willReturn($this->setupResponse('[]', $statusCode));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $data = $client->httpPatch('/simple_patch', ['simple_query' => 'query_value']);
 
@@ -299,7 +401,7 @@ class ClientTest extends TestCase
                 )
             );
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_NOT_FOUND);
@@ -325,7 +427,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willThrowException($exceptionProphecy);
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_BAD_GATEWAY);
@@ -342,7 +444,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willReturn($this->setupResponse('[]', $statusCode));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $data = $client->httpDelete('/simple_delete', ['simple_query' => 'query_value']);
 
@@ -364,7 +466,7 @@ class ClientTest extends TestCase
                 )
             );
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_NOT_FOUND);
@@ -390,7 +492,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willThrowException($exceptionProphecy);
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(StatusCodeInterface::STATUS_BAD_GATEWAY);
@@ -417,7 +519,7 @@ class ClientTest extends TestCase
         }))
             ->willReturn($this->setupResponse('[]', StatusCodeInterface::STATUS_OK));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         $data = $client->httpGet('/simple_get');
         $this->assertIsArray($data);
@@ -458,7 +560,7 @@ class ClientTest extends TestCase
             }))
             ->willReturn($this->setupResponse('[]', StatusCodeInterface::STATUS_OK));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', $userContext);
+        $client = new Client($this->apiClient, 'https://localhost', $userContext);
 
         $data = $client->httpGet('/simple_get');
         $this->assertIsArray($data);
@@ -531,7 +633,7 @@ class ClientTest extends TestCase
             ->willReturn($this->setupResponse('[]', StatusCodeInterface::STATUS_OK));
 
         $context = new UserContext(sessionId: 'session-id');
-        $client  = new Client($this->apiClient, 'https://localhost', '', $context);
+        $client  = new Client($this->apiClient, 'https://localhost', $context);
         foreach (['first-user', 'second-user', null] as $userId) {
             $context->userId = $userId;
             $client->httpGet('/simple_get');
@@ -539,19 +641,20 @@ class ClientTest extends TestCase
     }
 
     #[Test]
-    public function sets_trace_id_in_header_if_supplied(): void
+    public function it_should_leave_trace_header_injection_to_the_http_instrumentation(): void
     {
-        $this->apiClient->method('sendRequest')->with(self::callback(function ($request) {
-            $this->assertInstanceOf(RequestInterface::class, $request);
+        $this->apiClient->expects(self::exactly(5))->method('sendRequest')
+            ->with(self::callback(function (RequestInterface $request): bool {
+                self::assertFalse($request->hasHeader('x-amzn-trace-id'));
+                self::assertFalse($request->hasHeader('traceparent'));
+                self::assertSame('application/json', $request->getHeaderLine('Accept'));
+                self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
 
-            $headers = $request->getHeaders();
-            $this->assertArrayHasKey('x-amzn-trace-id', $headers);
-            $this->assertEquals('Root=1-1-11', $headers['x-amzn-trace-id'][0]);
-            return true;
-        }))
+                return true;
+            }))
             ->willReturn($this->setupResponse('[]', StatusCodeInterface::STATUS_OK));
 
-        $client = new Client($this->apiClient, 'https://localhost', 'Root=1-1-11', new UserContext('test_token'));
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext('test_token'));
 
         $data = $client->httpGet('/simple_get');
         $this->assertIsArray($data);
@@ -575,7 +678,7 @@ class ClientTest extends TestCase
         $this->apiClient->method('sendRequest')->with(self::isInstanceOf(RequestInterface::class))
             ->willReturn($this->setupResponse('<xml>we_dont_do_xml</xml>', StatusCodeInterface::STATUS_OK));
 
-        $client = new Client($this->apiClient, 'https://localhost', '', new UserContext());
+        $client = new Client($this->apiClient, 'https://localhost', new UserContext());
 
         try {
             $data = $client->httpGet('/simple_get');

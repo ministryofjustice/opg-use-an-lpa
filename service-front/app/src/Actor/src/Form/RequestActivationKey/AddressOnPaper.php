@@ -40,7 +40,8 @@ class AddressOnPaper extends AbstractForm implements InputFilterProviderInterfac
                         'name'    => NotEmpty::class,
                         'options' => [
                             'messages' => [
-                                NotEmpty::IS_EMPTY => 'Enter your address on the paper LPA',
+                                NotEmpty::IS_EMPTY
+                                    => 'request-activation-key.address-on-paper.field-address-on-paper.error-empty',
                             ],
                         ],
                     ],

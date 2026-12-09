@@ -1,11 +1,11 @@
 {% extends '@viewer/layout.html.twig' %}
 
-{% block page_title %}{% trans %}Enter date of birth{% endtrans %}{% endblock %}
+{% block page_title %}{% trans %}view-lpa.paper-verification-date-of-birth.title{% endtrans %}{% endblock %}
 
 {% block content %}
     <div class="govuk-width-container">
         <div role="navigation" aria-labelledby="back-link-navigation">
-            <a href="{{ path(back) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}Back{% endtrans %}</a>
+            <a href="{{ path(back) }}" class="govuk-back-link" id="back-link-navigation">{% trans %}common.back-link{% endtrans %}</a>
         </div>
 
         <main class="govuk-main-wrapper" id="main-content" role="main">
@@ -17,17 +17,17 @@
                     {{ govuk_form_element(form.get('__csrf')) }}
 
                     {{ govuk_form_fieldset(form.get('dob'), {
-                           'heading': 'Enter %name%’s date of birth'| trans({ '%name%': name }),
-                           'hint': 'For example, 31 03 1980'| trans,
+                           'heading': 'view-lpa.paper-verification-date-of-birth.heading-page' | trans({ '%name%': name }),
+                           'hint': 'common.field-dob.hint' | trans,
                     }) }}
 
                     <div class="govuk-button-group">
                         <button type="submit" data-prevent-double-click="true" class="govuk-button" data-module="govuk-button">
-                            {% trans %}Continue{% endtrans %}
+                            {% trans %}common.button-continue{% endtrans %}
                         </button>
 
                         <a href="{{ path('home') }}" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-                            {% trans %}Cancel{% endtrans %}
+                            {% trans %}common.button-cancel{% endtrans %}
                         </a>
                     </div>
 

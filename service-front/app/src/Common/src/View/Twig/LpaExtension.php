@@ -194,7 +194,7 @@ class LpaExtension extends AbstractExtension
     {
         if ($expiryDate) {
             $date = new DateTime($expiryDate);
-            return $date <= (new DateTime('now'))->setTime(23, 59, 59);
+            return $date <= new DateTime('now');
         }
 
         return null;
@@ -282,12 +282,12 @@ class LpaExtension extends AbstractExtension
 
         if ($subtype === 'pfa') {
             return $isSirius
-                ? $this->translator->translate('Property and finance')
-                : $this->translator->translate('Property and affairs');
+                ? $this->translator->translate('common.value-lpa-type-property-and-finance')
+                : $this->translator->translate('common.value-lpa-type-property-and-affairs');
         }
 
         return $isSirius
-            ? $this->translator->translate('Health and welfare')
-            : $this->translator->translate('Personal welfare');
+            ? $this->translator->translate('common.value-lpa-type-health-and-welfare')
+            : $this->translator->translate('common.value-lpa-type-personal-welfare');
     }
 }

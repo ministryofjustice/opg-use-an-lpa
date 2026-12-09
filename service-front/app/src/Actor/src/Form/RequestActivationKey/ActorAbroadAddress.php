@@ -57,7 +57,7 @@ class ActorAbroadAddress extends AbstractForm implements InputFilterProviderInte
                     [
                         'name'    => NotEmpty::class,
                         'options' => [
-                            'message' => 'Enter your address',
+                            'message' => 'request-activation-key.actor-address.field-actor-abroad-address.error-empty',
                         ],
                     ],
                 ],
@@ -70,7 +70,7 @@ class ActorAbroadAddress extends AbstractForm implements InputFilterProviderInte
                         'options' => [
                             'messages' => [
                                 NotEmpty::IS_EMPTY
-                                    => 'Select whether this is the same address as your address on the paper LPA',
+                                    => 'request-activation-key.actor-address.field-actor-address-check.error-empty',
                             ],
                         ],
                     ],

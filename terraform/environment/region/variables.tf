@@ -91,6 +91,11 @@ variable "dns_namespace_env" {
   type        = string
 }
 
+variable "dynamodb_alarms_enabled" {
+  description = "Whether to create DynamoDB alarms."
+  type        = bool
+}
+
 variable "dynamodb_tables" {
   description = "The DynamoDB tables to use."
   type = map(object({
@@ -312,4 +317,22 @@ variable "region_name" {
 variable "default_tags" {
   description = "Default tags to apply to all resources"
   type        = map(string)
+}
+
+variable "gotenberg_tag" {
+  description = "The image tag for Gotenberg"
+  type        = string
+}
+
+variable "gotenberg_read_only_root_enabled" {
+  description = "Whether to make the Gotenberg container root filesystem read-only."
+  type        = bool
+}
+
+variable "cloudwatch_anomaly_detection_alarms_enabled" {
+  type = bool
+}
+
+variable "extended_support_alerts_enabled" {
+  type = bool
 }

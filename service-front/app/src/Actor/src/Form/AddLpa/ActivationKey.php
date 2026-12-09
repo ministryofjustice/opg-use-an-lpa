@@ -46,7 +46,7 @@ class ActivationKey extends AbstractForm implements InputFilterProviderInterface
                         'name'                   => NotEmpty::class,
                         'break_chain_on_failure' => true,
                         'options'                => [
-                            'message' => 'Enter your activation key',
+                            'message' => 'add-lpa.activation-key.field-activation-key.error-empty',
                         ],
                     ],
                     [
@@ -54,8 +54,7 @@ class ActivationKey extends AbstractForm implements InputFilterProviderInterface
                         'break_chain_on_failure' => true,
                         'options'                => [
                             'pattern' => '/^(?![Cc][[:alnum:]]{12,}).*$/',
-                            'message' => 'The activation key you entered is too long. '
-                                . 'Check that you only entered the 12 letters and numbers that follow the C-',
+                            'message' => 'add-lpa.activation-key.field-activation-key.error-too-long-with-prefix',
                         ],
                     ],
                     [
@@ -66,8 +65,9 @@ class ActivationKey extends AbstractForm implements InputFilterProviderInterface
                             'min'      => 12,
                             'max'      => 12,
                             'messages' => [
-                                StringLength::TOO_LONG  => 'The activation key you entered is too long',
-                                StringLength::TOO_SHORT => 'The activation key you entered is too short',
+                                StringLength::TOO_LONG  => 'add-lpa.activation-key.field-activation-key.error-too-long',
+                                StringLength::TOO_SHORT =>
+                                    'add-lpa.activation-key.field-activation-key.error-too-short',
                             ],
                         ],
                     ],
@@ -76,7 +76,7 @@ class ActivationKey extends AbstractForm implements InputFilterProviderInterface
                         'break_chain_on_failure' => true,
                         'options'                => [
                             'pattern' => '/^[[:alnum:]]{12}$/',
-                            'message' => 'Enter an activation key in the correct format',
+                            'message' => 'add-lpa.activation-key.field-activation-key.error-invalid-format',
                         ],
                     ],
                 ],

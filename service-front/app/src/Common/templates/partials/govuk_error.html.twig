@@ -3,7 +3,7 @@
         {# ... display the errors for the whole form #}
         <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1" data-module="error-summary">
             <h2 class="govuk-error-summary__title" id="error-summary-title">
-                {% trans %}There is a problem{% endtrans %}
+                {% trans %}common.heading-error-summary{% endtrans %}
             </h2>
             <div class="govuk-error-summary__body">
                 <ul class="govuk-list govuk-error-summary__list">
@@ -28,8 +28,8 @@
     {% if errors|length > 0 %}
         {# ... display the errors for a single field #}
         {%- for error in errors -%}
-            <span class="govuk-error-message">
-                <span data-gaEventType="onLoad" data-gaCategory="Form errors" data-gaAction="{{ (element.label != '') ? element.label : element.getName() }}" data-gaLabel="#{{ element.getName() }} - {{ error }}" class="govuk-visually-hidden">{% trans %}Error:{% endtrans %}</span> {{ error | trans([], null, 'error') | raw }}
+            <span class="govuk-error-message"{% if loop.first %} id="{{ element.getName() }}-error"{% endif %}>
+                <span data-gaEventType="onLoad" data-gaCategory="Form errors" data-gaAction="{{ ((element.label ?? '')|trim != '') ? (element.label ?? '')|trim : element.getName() }}" data-gaLabel="#{{ element.getName() }} - {{ error }}" class="govuk-visually-hidden">{% trans %}common.error-hidden-text{% endtrans %}</span> {{ error | trans([], null, 'error') | raw }}
             </span>
         {%- endfor -%}
     {% endif %}

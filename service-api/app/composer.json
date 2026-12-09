@@ -14,7 +14,7 @@
             "tbachert/spi": false
         },
         "platform": {
-            "php": "8.4.27"
+            "php": "8.4.28"
         }
     },
     "extra": {
@@ -36,19 +36,19 @@
         "forum": "https://discourse.zendframework.com/c/questions/expressive"
     },
     "require": {
-        "php": "^8.4.27",
+        "php": "^8.4.28",
         "ext-apcu": "*",
         "ext-gmp": "*",
         "ext-openssl": "*",
         "ext-redis": "*",
         "alphagov/notifications-php-client": "^7.0.0",
-        "aws/aws-sdk-php": "3.402.5",
+        "aws/aws-sdk-php": "3.410.0",
         "blazon/psr11-monolog": "^5.0.1",
         "elie29/zend-phpdi-config": "^10.0.0",
         "eventsauce/object-hydrator": "^1.6.1",
         "facile-it/php-openid-client": "^0.4.0",
-        "guzzlehttp/guzzle": "7.16.1",
-        "guzzlehttp/psr7": "2.13.2",
+        "guzzlehttp/guzzle": "7.17.0",
+        "guzzlehttp/psr7": "2.13.6",
         "laminas/laminas-config-aggregator": "^1.18",
         "laminas/laminas-diactoros": "^3.6",
         "laminas/laminas-eventmanager": "^3.15",

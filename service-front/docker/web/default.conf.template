@@ -32,11 +32,15 @@ log_format CSP escape=json
         '"request_id":"$trace_id"'
     '}';
 
-# ensures that the trace id always has a value, used mostly for
-# local dev as when up on amazon these id's exist
+# Format a random W3C-style request ID as an X-Ray root when no incoming root exists.
+map $request_id $generated_trace_id {
+    "~^(?<trace_prefix>[0-9a-f]{8})(?<trace_suffix>[0-9a-f]{24})$"
+        "Root=1-$trace_prefix-$trace_suffix";
+}
+
 map $http_x_amzn_trace_id $trace_id {
     "~*Root=" $http_x_amzn_trace_id;
-    default   "Root=1-$msec-$connection$connection_requests";
+    default   $generated_trace_id;
 }
 
 # UML-3581 - regex to pull out all the problematic UserAgents in the logs. It's not by any means exhaustive but
@@ -49,6 +53,7 @@ map $http_user_agent $samesite_strip {
 server {
     listen        8080 default_server;
     server_name   _;
+    http2 off;
     server_tokens off;
 
     error_log  /var/log/nginx/error.log "warn";
@@ -136,6 +141,7 @@ server {
 server {
     listen      8000 default_server;
     server_name _;
+    http2 off;
 
     access_log off;
 
@@ -164,6 +170,7 @@ server {
 server {
     listen      8081 default_server;
     server_name _;
+    http2 off;
 
     location /_csp_response {
         access_log off;

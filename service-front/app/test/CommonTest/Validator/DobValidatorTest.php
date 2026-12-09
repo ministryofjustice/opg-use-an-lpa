@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace CommonTest\Validator;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use Common\Validator\DobValidator;
 use DateTime;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class DobValidatorTest extends TestCase
@@ -35,11 +35,31 @@ class DobValidatorTest extends TestCase
     public static function validFormatProvider()
     {
         return [
-            [1, 2, 1999],
-            [2, 3, 1998],
-            [28, 2, 1998],
-            [29, 2, 2000],
-            [25, 12, 1966],
+            [
+                1,
+                2,
+                1999,
+            ],
+            [
+                2,
+                3,
+                1998,
+            ],
+            [
+                28,
+                2,
+                1998,
+            ],
+            [
+                29,
+                2,
+                2000,
+            ],
+            [
+                25,
+                12,
+                1966,
+            ],
         ];
     }
 
@@ -55,7 +75,7 @@ class DobValidatorTest extends TestCase
         ]);
 
         $this->assertEquals([
-            DobValidator::AGE_NEGATIVE => 'Date of birth must be in the past',
+            DobValidator::AGE_NEGATIVE => 'common.field-dob.error-in-future',
         ], $this->validator->getMessages());
 
         $this->assertFalse($isValid);
@@ -73,8 +93,7 @@ class DobValidatorTest extends TestCase
         ]);
 
         $this->assertEquals([
-            DobValidator::AGE_TOO_YOUNG
-                => 'Check your date of birth is correct - you cannot be an attorney or donor if you’re under 18',
+            DobValidator::AGE_TOO_YOUNG => 'common.field-dob.error-too-young',
         ], $this->validator->getMessages());
 
         $this->assertFalse($isValid);

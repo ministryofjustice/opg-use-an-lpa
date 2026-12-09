@@ -55,7 +55,13 @@ class RequestContactDetails extends AbstractForm implements InputFilterProviderI
             'telephone_option' => [
                 'validators' => [
                     [
-                        'name' => OptionSelectedValidator::class,
+                        'name'    => OptionSelectedValidator::class,
+                        'options' => [
+                            'messages' => [
+                                OptionSelectedValidator::OPTION_MUST_BE_SELECTED
+                                    => 'request-activation-key.contact-details.field-telephone-option.error-empty',
+                            ],
+                        ],
                     ],
                 ],
             ],

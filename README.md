@@ -23,7 +23,11 @@ Additionally, work related to Use is done in:
 
 All commands assume a working directory of `opg-use-my-lpa`.
 
-Add a profile named `ual-dev` to your ~/.aws/config file (speak to your team for the configuration details).
+Add profiles named `ual-dev` and `management` to your ~/.aws/config file (speak to your team for the configuration details).
+
+Need these dependencies to be installed:
+`brew install awscli composer pre-commit terraform tflint tfswitch gettext`
+`brew install --cask aws-vault docker`
 
 To maintain repo standards and avoid commiting secrets [install pre-commit](https://pre-commit.com/#install) and then initialize with:
 
@@ -41,9 +45,12 @@ If you make a token that lacks an expiry date a similar error will occur
 
 A Makefile is maintained that aliases the most useful docker-compose commands.
 
-To build the service and it's dependencies
+To build the service and it's dependencies for the first time
 
 ```shell
+make reset
+
+# If it's not the first time
 make build
 ```
 
@@ -98,6 +105,19 @@ The Viewer service will be available via [http://localhost:9001/home](http://loc
 The Actor service will be available via [http://localhost:9002/home](http://localhost:9002/home)
 
 The API service will be available via [http://localhost:9010](http://localhost:9010)
+
+### IDE containers for PHPStorm
+
+IDE tooling (PHP interpreters, test runners, linters) should use the containers in `docker-compose.ide.yml`
+(`api-ide`, `front-ide` and `smoke-ide`) rather than the environment's containers. They run in a separate
+compose project, so the IDE starting or recreating them never disturbs the environment started by `make up`.
+The shared PhpStorm interpreters in `.idea/php.xml` are already configured to use them, and PhpStorm
+starts them as needed.
+
+`smoke-ide` joins the environment's network to reach the running services, so start the environment first.
+To test against different URLs, set `BEHAT_ACTOR_URL`, `BEHAT_OLD_ACTOR_URL`, `BEHAT_VIEWER_URL` and
+`BEHAT_OLD_VIEWER_URL` in `tests/smoke/.env`. Their hostnames must resolve on the environment's network.
+Make `BEHAT_FF_PAPER_VERIFICATION` match your environment's `PAPER_VERIFICATION`.
 
 ### Tests
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace CommonTest\View\Twig;
 
-use Acpr\I18n\Translator;
+use Acpr\I18n\TranslatorInterface;
 use Common\Entity\Address;
 use Common\Entity\CaseActor;
 use Common\Entity\Lpa;
@@ -18,7 +18,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Twig\TwigFunction;
-use Acpr\I18n\TranslatorInterface;
 
 class LpaExtensionTest extends TestCase
 {
@@ -80,7 +79,7 @@ class LpaExtensionTest extends TestCase
 
         $this->assertSame(
             '<span class="lpa-access-code__part">V</span><span class="lpa-access-code__separator" aria-hidden="true">-</span><span class="lpa-access-code__part">AB12</span><span class="lpa-access-code__separator" aria-hidden="true">-</span><span class="lpa-access-code__part">CD34</span><span class="lpa-access-code__separator" aria-hidden="true">-</span><span class="lpa-access-code__part">EF56</span>',
-            $extension->formatViewerCodeWithSpans('AB12CD34EF56')
+            $extension->formatViewerCodeWithSpans('AB12CD34EF56') //pragma: allowlist secret
         );
     }
 
@@ -437,9 +436,10 @@ class LpaExtensionTest extends TestCase
 
     public static function expiryDateProvider()
     {
-        $future     = (new DateTime('+1 week'))->format('Y-m-d');
-        $past       = (new DateTime('-1 week'))->format('Y-m-d');
-        $endOfToday = (new DateTime('now'))->setTime(23, 59, 59)->format('Y-m-d');
+        $future     = (new DateTime('+1 week'))->format(DateTime::RFC3339);
+        $past       = (new DateTime('-1 week'))->format(DateTime::RFC3339);
+        $endOfToday = (new DateTime('now'))->setTime(23, 59, 59)->format(DateTime::RFC3339);
+        $yesterday  = (new DateTime('yesterday'))->setTime(23, 59, 59)->format(DateTime::RFC3339);
 
         return [
             [
@@ -452,6 +452,10 @@ class LpaExtensionTest extends TestCase
             ],
             [
                 $endOfToday,
+                false,
+            ],
+            [
+                $yesterday,
                 true,
             ],
             [
@@ -626,22 +630,22 @@ class LpaExtensionTest extends TestCase
             [
                 '700000000001',
                 'pfa',
-                'Property and finance',
+                'common.value-lpa-type-property-and-finance',
             ],
             [
                 '700000000002',
                 'hw',
-                'Health and welfare',
+                'common.value-lpa-type-health-and-welfare',
             ],
             [
                 'M-123456789',
                 'pfa',
-                'Property and affairs',
+                'common.value-lpa-type-property-and-affairs',
             ],
             [
                 'M-987654321',
                 'hw',
-                'Personal welfare',
+                'common.value-lpa-type-personal-welfare',
             ],
         ];
     }

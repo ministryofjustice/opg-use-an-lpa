@@ -49,7 +49,7 @@ final class AccessCode extends AbstractForm implements InputFilterProviderInterf
                         'name'                   => NotEmpty::class,
                         'break_chain_on_failure' => true,
                         'options'                => [
-                            'message' => 'Enter LPA access code in the correct format',
+                            'message' => 'view-lpa.enter-code.field-lpa-code.error-invalid-format',
                         ],
                     ],
                     [
@@ -57,7 +57,7 @@ final class AccessCode extends AbstractForm implements InputFilterProviderInterf
                         'break_chain_on_failure' => true,
                         'options'                => [
                             'pattern' => '/^[[:alnum:]]{12}$/',
-                            'message' => 'Enter LPA access code in the correct format',
+                            'message' => 'view-lpa.enter-code.field-lpa-code.error-invalid-format',
                         ],
                     ],
                 ],
@@ -73,7 +73,7 @@ final class AccessCode extends AbstractForm implements InputFilterProviderInterf
                         'name'                   => NotEmpty::class,
                         'break_chain_on_failure' => true,
                         'options'                => [
-                            'message' => 'Enter the donor’s last name',
+                            'message' => 'view-lpa.enter-code.field-donor-surname.error-empty',
                         ],
                     ],
                 ],

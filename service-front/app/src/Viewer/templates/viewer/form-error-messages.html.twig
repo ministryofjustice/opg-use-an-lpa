@@ -1,18 +1,26 @@
 {# A big list of the error messages the viewer forms might put out. #}
 
-{# __csrf token #}
-{% trans %}Do you want to continue? You have not used this service for 30 minutes. Click continue to use any details you entered{% context %}error{% notes %}Global{% endtrans %}
+{# Common - CSRF token and date of birth validators #}
+{% trans %}common.error-csrf-timeout{% context %}error{% notes %}Global{% endtrans %}
+{% trans %}common.field-dob.error-empty{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-invalid{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-missing-day{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-missing-month{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-missing-year{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-in-future{% context %}error{% notes %}Date of birth{% endtrans %}
+{% trans %}common.field-dob.error-too-young{% context %}error{% notes %}Date of birth{% endtrans %}
 
-{# ShareCode.php #}
-{% trans %}Enter your LPA access code{% context %}error{% notes %}ShareCode{% endtrans %}
-{% trans %}The LPA access code you entered is too long{% context %}error{% notes %}ShareCode{% endtrans %}
-{% trans %}The LPA access code you entered is too short{% context %}error{% notes %}ShareCode{% endtrans %}
-{% trans %}Enter LPA access code in the correct format{% context %}error{% notes %}ShareCode{% endtrans %}
-{% trans %}Enter the donor’s last name{% context %}error{% notes %}ShareCode{% endtrans %}
+{# AccessCode.php #}
+{% trans %}view-lpa.enter-code.field-lpa-code.error-invalid-format{% context %}error{% notes %}Enter code page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}view-lpa.enter-code.field-donor-surname.error-empty{% context %}error{% notes %}Enter code page{% endtrans %}
 
-{# CheckCodeHandler.php #}
-{% trans %}Enter your organisation name{% context %}error{% notes %}Check code{% endtrans %}
+{# AccessOrPaperVerificationCode.php #}
+{% trans %}view-lpa.enter-code-paper-verification.field-lpa-code.error-invalid-format{% context %}error{% notes %}Enter code page (paper verification enabled){% endtrans %}
+{% trans %}view-lpa.enter-code-paper-verification.field-donor-surname.error-empty{% context %}error{% notes %}Enter code page (paper verification enabled){% endtrans %}
 
-{# PaperVerification/CheckLpaCodeHandler.php #}
-{% trans %}Enter an access or paper verification code in the correct format{% context %}error{% notes %}Check code{% endtrans %}
-{% trans %}Enter the donor’s last name{% context %}error{% notes %}Check code{% endtrans %}
+{# OrganisationName.php #}
+{% trans %}view-lpa.code-found.field-organisation.error-empty{% context %}error{% notes %}Check code page (code found). Also used on the paper verification LPA ready to view page.{% endtrans %}
+
+{# LpaReferenceNumber.php #}
+{% trans %}view-lpa.paper-verification-found-lpa.field-lpa-reference.error-too-long{% context %}error{% notes %}Paper verification - found LPA page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}
+{% trans %}view-lpa.paper-verification-found-lpa.field-lpa-reference.error-too-short{% context %}error{% notes %}Paper verification - found LPA page. Contains an abbr element for LPA. Preserve the HTML when translating.{% endtrans %}

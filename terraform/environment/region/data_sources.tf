@@ -95,6 +95,17 @@ data "aws_ecr_image" "pdf_service" {
   provider        = aws.management
 }
 
+data "aws_ecr_repository" "gotenberg" {
+  name     = "shared/opg-gotenberg"
+  provider = aws.management
+}
+
+data "aws_ecr_image" "gotenberg" {
+  repository_name = data.aws_ecr_repository.gotenberg.name
+  image_tag       = var.gotenberg_tag
+  provider        = aws.management
+}
+
 data "aws_ecr_repository" "use_an_lpa_admin_app" {
   provider = aws.management
   name     = "use_an_lpa/admin_app"
@@ -210,15 +221,4 @@ data "aws_s3_bucket" "access_log" {
 data "aws_kms_alias" "dynamodb_cmk" {
   provider = aws.region
   name     = "alias/dynamodb-encryption-key-${var.account_name}"
-}
-
-data "aws_nat_gateways" "main" {
-  vpc_id = data.aws_vpc.main.id
-
-  filter {
-    name   = "state"
-    values = ["available"]
-  }
-
-  provider = aws.region
 }
