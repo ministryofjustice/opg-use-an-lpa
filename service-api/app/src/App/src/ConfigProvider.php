@@ -134,7 +134,8 @@ final class ConfigProvider
 
                 // Handlers
                 Middleware\RequestObject\RequestParser::class                 => Middleware\RequestObject\RequestParserFactory::class,
-                Handler\HealthcheckHandler::class                             => Handler\Factory\HealthcheckHandlerFactory::class,
+                Handler\HealthCheck\ServiceHealthCheckHandler::class          => Handler\HealthCheck\Factory\ServiceHealthCheckHandlerFactory::class,
+                Handler\HealthCheck\DependenciesHealthCheckHandler::class     => Handler\HealthCheck\Factory\DependenciesHealthCheckHandlerFactory::class,
 
                 // One Login
                 Service\Authentication\AuthorisationClientManager::class
