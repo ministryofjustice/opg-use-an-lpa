@@ -588,6 +588,29 @@ class ViewerContext implements Context
         $this->giveAValidLpaShareCode();
     }
 
+    #[Given('/^the LPA does not have instructions or preferences$/')]
+    public function theLPADoesNotHaveInstructionsOrPreferences(): void
+    {
+        $this->lpaData['lpaDonorSignatureDate']      = '2016-01-01';
+        $this->lpaData['applicationHasGuidance']     = false;
+        $this->lpaData['applicationHasRestrictions'] = false;
+        $this->giveAValidLpaShareCode();
+    }
+
+    #[Then('/^preferences will show no$/')]
+    public function andPreferencesWillShowNo(): void
+    {
+        $this->ui->assertElementContainsText('div.govuk-panel', 'No, the donor did not enter any words in this part of the LPA form.');
+        $this->ui->assertElementNotOnPage('iap-preferences img.opg-ip__image');
+    }
+
+    #[Then('/^instructions will show no$/')]
+    public function andInstructionsWillShowNo(): void
+    {
+        $this->ui->assertElementContainsText('div.govuk-panel', 'No, the donor did not enter any words in this part of the LPA form.');
+        $this->ui->assertElementNotOnPage('iap-instructions img.opg-ip__image');
+    }
+
     #[Given('/^The LPA has instructions$/')]
     public function theLPAHasInstructions(): void
     {
