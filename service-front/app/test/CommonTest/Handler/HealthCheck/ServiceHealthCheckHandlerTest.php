@@ -19,11 +19,11 @@ class ServiceHealthCheckHandlerTest extends TestCase
     public static function apiHealthProvider(): array
     {
         return [
-            'healthy'   => [
+            'ok'     => [
                 true,
                 StatusCodeInterface::STATUS_OK,
             ],
-            'unhealthy' => [
+            'not ok' => [
                 false,
                 StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE,
             ],
@@ -32,10 +32,10 @@ class ServiceHealthCheckHandlerTest extends TestCase
 
     #[Test]
     #[DataProvider('apiHealthProvider')]
-    public function it_reports_the_health_of_the_api_check(bool $healthy, int $expectedStatus): void
+    public function it_reports_the_status_of_the_api_service_check(bool $ok, int $expectedStatus): void
     {
         $apiResult = [
-            'healthy'       => $healthy,
+            'ok'            => $ok,
             'response_time' => 0.1,
         ];
 
@@ -52,7 +52,7 @@ class ServiceHealthCheckHandlerTest extends TestCase
         $json     = json_decode((string) $response->getBody(), true);
 
         $this->assertSame($expectedStatus, $response->getStatusCode());
-        $this->assertSame($healthy, $json['healthy']);
+        $this->assertSame($ok, $json['ok']);
         $this->assertSame('dev', $json['version']);
         $this->assertSame($apiResult, $json['api']);
     }

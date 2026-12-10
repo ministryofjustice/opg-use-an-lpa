@@ -11,6 +11,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use Psr\Log\LoggerInterface;
 
 #[CoversClass(ServiceHealthCheckHandlerFactory::class)]
 class ServiceHealthCheckHandlerFactoryTest extends TestCase
@@ -30,6 +31,10 @@ class ServiceHealthCheckHandlerFactoryTest extends TestCase
                     [
                         ActorUsersInterface::class,
                         $this->createStub(ActorUsersInterface::class),
+                    ],
+                    [
+                        LoggerInterface::class,
+                        $this->createStub(LoggerInterface::class),
                     ],
                 ]
             );

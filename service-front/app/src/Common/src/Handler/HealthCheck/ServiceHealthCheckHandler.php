@@ -31,11 +31,11 @@ final class ServiceHealthCheckHandler implements RequestHandlerInterface
 
         return new JsonResponse(
             [
-                'healthy' => $api['healthy'],
+                'ok'      => $api['ok'],
                 'version' => $this->version,
                 'api'     => $api,
             ],
-            $api['healthy']
+            $api['ok']
                 ? StatusCodeInterface::STATUS_OK
                 : StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE,
             [],

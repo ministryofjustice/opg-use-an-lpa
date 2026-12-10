@@ -11,6 +11,7 @@ use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Psr\Log\LoggerInterface;
 use Throwable;
 
 /**
@@ -23,6 +24,7 @@ final class ServiceHealthCheckHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly ActorUsersInterface $actorUsers,
+        private readonly LoggerInterface $logger,
         private readonly string $version,
     ) {
     }
@@ -33,38 +35,45 @@ final class ServiceHealthCheckHandler implements RequestHandlerInterface
 
         return new JsonResponse(
             [
+                'ok'      => $dynamo['ok'],
                 'version' => $this->version,
                 'dynamo'  => $dynamo,
-                'healthy' => $dynamo['healthy'],
             ],
-            $dynamo['healthy']
+            $dynamo['ok']
                 ? StatusCodeInterface::STATUS_OK
                 : StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE,
         );
     }
 
     /**
-     * @return array{healthy: bool, response_time: float, message?: string}
+     * The failure reason is logged rather than returned as this endpoint is publicly accessible.
+     *
+     * @return array{ok: bool, details: array{response_time: float}}
      */
     private function checkDynamo(): array
     {
         $start = microtime(true);
+        $ok    = true;
 
         try {
             $this->actorUsers->get('XXXXXXXXXXXX');
-
-            $data = ['healthy' => true];
         } catch (NotFoundException) {
-            $data = ['healthy' => true];
+            // The user does not exist, but DynamoDB answered
         } catch (Throwable $e) {
-            $data = [
-                'healthy' => false,
-                'message' => $e->getMessage(),
-            ];
+            $this->logger->error(
+                'Service health check for dynamo failed: {message}',
+                [
+                    'message'   => $e->getMessage(),
+                    'exception' => $e,
+                ],
+            );
+
+            $ok = false;
         }
 
-        $data['response_time'] = round(microtime(true) - $start, 3);
-
-        return $data;
+        return [
+            'ok'      => $ok,
+            'details' => ['response_time' => round(microtime(true) - $start, 3)],
+        ];
     }
 }

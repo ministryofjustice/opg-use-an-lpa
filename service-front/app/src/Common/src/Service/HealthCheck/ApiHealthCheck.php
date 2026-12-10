@@ -10,7 +10,7 @@ use Throwable;
 
 /**
  * Fetches a health check result from the API, normalising failures so that callers can always report the
- * API's details alongside its overall status and the time the check took.
+ * API's details alongside an "ok" status and the time the check took.
  */
 final class ApiHealthCheck implements ApiHealthCheckInterface
 {
@@ -18,18 +18,18 @@ final class ApiHealthCheck implements ApiHealthCheckInterface
     {
     }
 
-    public function check(string $path, string $statusKey = 'healthy'): array
+    public function check(string $path): array
     {
         $start = microtime(true);
 
         try {
-            $data             = $this->apiClient->httpGet($path);
-            $data[$statusKey] = ($data[$statusKey] ?? false) === true;
+            $data       = $this->apiClient->httpGet($path);
+            $data['ok'] = ($data['ok'] ?? false) === true;
         } catch (ApiException $e) {
-            $data             = $this->decodeErrorResponse($e);
-            $data[$statusKey] = false;
+            $data       = $this->decodeErrorResponse($e);
+            $data['ok'] = false;
         } catch (Throwable) {
-            $data = [$statusKey => false];
+            $data = ['ok' => false];
         }
 
         $data['response_time'] = round(microtime(true) - $start, 3);

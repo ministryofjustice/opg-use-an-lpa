@@ -9,6 +9,7 @@ use App\Handler\HealthCheck\ServiceHealthCheckHandler;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
+use Psr\Log\LoggerInterface;
 
 final class ServiceHealthCheckHandlerFactory
 {
@@ -19,6 +20,7 @@ final class ServiceHealthCheckHandlerFactory
     {
         return new ServiceHealthCheckHandler(
             $container->get(ActorUsersInterface::class),
+            $container->get(LoggerInterface::class),
             $container->get('config')['version'],
         );
     }

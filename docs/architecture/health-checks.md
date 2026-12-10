@@ -41,11 +41,11 @@ The existing ECS `app` container check (`docker/app/health-check.sh`) is unchang
 
 - **API**: checks DynamoDB is reachable by looking up a non-existent actor user.
   ```json
-  {"version": "...", "dynamo": {"healthy": true, "response_time": 0.01}, "healthy": true}
+  {"ok": true, "version": "...", "dynamo": {"ok": true, "details": {"response_time": 0.01}}}
   ```
 - **Front (actor/viewer)**: calls the API's `/health-check/service` and reports its result.
   ```json
-  {"healthy": true, "version": "...", "api": {"healthy": true, "response_time": 0.05, "...": "..."}}
+  {"ok": true, "version": "...", "api": {"ok": true, "response_time": 0.05, "...": "..."}}
   ```
 
 ### `/health-check/dependencies`

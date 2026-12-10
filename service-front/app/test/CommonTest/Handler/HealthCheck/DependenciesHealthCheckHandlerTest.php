@@ -43,7 +43,7 @@ class DependenciesHealthCheckHandlerTest extends TestCase
         $apiHealthCheck
             ->expects($this->once())
             ->method('check')
-            ->with('/health-check/dependencies', 'ok')
+            ->with('/health-check/dependencies')
             ->willReturn($apiResult);
 
         $handler = new DependenciesHealthCheckHandler($apiHealthCheck, 'dev');
