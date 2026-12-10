@@ -7,7 +7,8 @@ Feature: Check status of the service
   @smoke
   Scenario: I want to check the container health
     Given I fetch the health check endpoint "/health-check"
-    Then the container is declared healthy
+    Then I see JSON output
+    And the container is declared healthy
 
   @smoke
   Scenario Outline: I want to check the service health

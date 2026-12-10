@@ -107,16 +107,13 @@ server {
         try_files $uri /index.php$is_args$args;
     }
 
-    # Container health check (OPG ADR-007). Answered by PHP-FPM's built-in ping so that it proves nginx and
-    # PHP-FPM are running and connected, without executing application code or touching external services.
+    # Container health check (OPG ADR-007). Answered by PHP-FPM's built-in ping (see ping.response in
+    # fpm-pool.ini) so that it proves nginx and PHP-FPM are running and connected, without executing
+    # application code or touching external services. Proxied via the PHP server below, so that the
+    # security headers set above are still applied.
     location = /health-check {
         access_log off;
-        include fastcgi_params;
-        fastcgi_param SCRIPT_NAME     /ping;
-        fastcgi_param SCRIPT_FILENAME /ping;
-        fastcgi_connect_timeout 2s;
-        fastcgi_read_timeout    2s;
-        fastcgi_pass  @php;
+        proxy_pass http://127.0.0.1:8000$request_uri;
     }
 
     location /_csp {
@@ -164,6 +161,20 @@ server {
 
     location / {
         try_files $uri /index.php$is_args$args;
+    }
+
+    location = /health-check {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_NAME     /ping;
+        fastcgi_param SCRIPT_FILENAME /ping;
+        fastcgi_connect_timeout 2s;
+        fastcgi_read_timeout    2s;
+
+        # PHP-FPM's ping always responds as text/plain
+        fastcgi_hide_header Content-Type;
+        add_header Content-Type application/json always;
+
+        fastcgi_pass @php;
     }
 
     location ~ \.php {

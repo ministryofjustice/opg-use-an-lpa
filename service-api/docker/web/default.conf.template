@@ -51,8 +51,10 @@ server {
         try_files $uri /index.php$is_args$args;
     }
 
-    # Container health check (OPG ADR-007). Answered by PHP-FPM's built-in ping so that it proves nginx and
-    # PHP-FPM are running and connected, without executing application code or touching external services.
+    # Container health check (OPG ADR-007). Answered by PHP-FPM's built-in ping (see ping.response in
+    # fpm-pool.ini) so that it proves nginx and PHP-FPM are running and connected, without executing
+    # application code or touching external services. The add_header means the server level CORS headers
+    # are not applied, which is not needed for this endpoint.
     location = /health-check {
         access_log off;
         include fastcgi_params;
@@ -60,6 +62,8 @@ server {
         fastcgi_param SCRIPT_FILENAME /ping;
         fastcgi_connect_timeout 2s;
         fastcgi_read_timeout    2s;
+        fastcgi_hide_header Content-Type;
+        add_header Content-Type application/json always;
         fastcgi_pass  ${APP_HOST}:${APP_PORT};
     }
 

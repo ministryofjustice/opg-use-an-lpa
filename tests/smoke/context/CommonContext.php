@@ -207,8 +207,11 @@ class CommonContext implements Context
     #[Then('the container is declared healthy')]
     public function theContainerIsDeclaredHealthy(): void
     {
-        Assert::assertSame(StatusCodeInterface::STATUS_OK, $this->ui->getSession()->getStatusCode());
-        $this->ui->assertPageContainsText('pong');
+        $this->responseJson = $this->assertJsonResponse();
+
+        $this->itContainsAKeyValuePair('ok');
+        Assert::assertTrue($this->responseJson['ok']);
+        $this->itContainsAKeyValuePair('tag');
     }
 
     #[Then('I see JSON output')]
