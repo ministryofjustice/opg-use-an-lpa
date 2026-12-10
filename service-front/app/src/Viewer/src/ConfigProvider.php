@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Viewer;
 
-use Common\Handler\Factory\HealthcheckHandlerFactory;
-use Common\Handler\HealthcheckHandler;
 use Viewer\Handler\CheckCodeHandler;
 use Viewer\Handler\Factory\CheckCodeHandlerFactory;
 use Viewer\Handler\Factory\ViewerSessionCheckHandlerFactory;
@@ -44,7 +42,6 @@ class ConfigProvider
         return [
             'factories' => [
                 // Handlers
-                HealthcheckHandler::class => HealthcheckHandlerFactory::class,
                 CheckCodeHandler::class   => CheckCodeHandlerFactory::class,
                 DownloadLpaHandler::class => DownloadLpaHandlerFactory::class,
             ],

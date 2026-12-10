@@ -109,10 +109,10 @@ class CommonContext implements Context
         $this->ui->assertPageContainsText('atwrneiaeth arhosol');
     }
 
-    #[Given('I fetch the healthcheck endpoint')]
-    public function iFetchTheHealthcheckEndpoint(): void
+    #[Given('I fetch the health check endpoint :path')]
+    public function iFetchTheHealthCheckEndpoint(string $path): void
     {
-        $this->ui->visit('/healthcheck');
+        $this->ui->visit($path);
     }
 
     #[Then('/^I receive headers that describe a content security policy$/')]
@@ -204,6 +204,16 @@ class CommonContext implements Context
         $this->assertExactUrl($startpage);
     }
 
+    #[Then('the container is declared healthy')]
+    public function theContainerIsDeclaredHealthy(): void
+    {
+        $this->responseJson = $this->assertJsonResponse();
+
+        $this->itContainsAKeyValuePair('ok');
+        Assert::assertTrue($this->responseJson['ok']);
+        $this->itContainsAKeyValuePair('tag');
+    }
+
     #[Then('I see JSON output')]
     public function iSeeJsonOutput(): void
     {
@@ -215,8 +225,17 @@ class CommonContext implements Context
     {
         $this->responseJson = $this->assertJsonResponse();
 
-        $this->itContainsAKeyValuePair('overall_healthy');
-        Assert::assertTrue($this->responseJson['overall_healthy']);
+        $this->itContainsAKeyValuePair('ok');
+        Assert::assertTrue($this->responseJson['ok']);
+    }
+
+    #[Then('the service dependencies are declared ok')]
+    public function theServiceDependenciesAreDeclaredOk(): void
+    {
+        $this->responseJson = $this->assertJsonResponse();
+
+        $this->itContainsAKeyValuePair('ok');
+        Assert::assertTrue($this->responseJson['ok']);
     }
 
     #[Then('it contains a :key key\/value pair')]
