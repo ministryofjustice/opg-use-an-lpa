@@ -600,14 +600,14 @@ class ViewerContext implements Context
     #[Then('/^preferences will show no$/')]
     public function andPreferencesWillShowNo(): void
     {
-        $this->ui->assertElementContainsText('div.govuk-panel', 'No, the donor did not enter any words in this part of the LPA form.');
+        $this->ui->assertElementContainsText('iap-preferences dd.govuk-summary-list__value', 'No, the donor did not enter any words in this part of the LPA form.');
         $this->ui->assertElementNotOnPage('iap-preferences img.opg-ip__image');
     }
 
     #[Then('/^instructions will show no$/')]
     public function andInstructionsWillShowNo(): void
     {
-        $this->ui->assertElementContainsText('div.govuk-panel', 'No, the donor did not enter any words in this part of the LPA form.');
+        $this->ui->assertElementContainsText('iap-instructions dd.govuk-summary-list__value', 'No, the donor did not enter any words in this part of the LPA form.');
         $this->ui->assertElementNotOnPage('iap-instructions img.opg-ip__image');
     }
 
