@@ -40,7 +40,7 @@ resource "aws_lb_target_group" "viewer" {
   deregistration_delay = 0
 
   health_check {
-    path = "/home"
+    path = "/health-check"
   }
 
   provider = aws.region

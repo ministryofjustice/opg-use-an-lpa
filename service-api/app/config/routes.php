@@ -7,7 +7,8 @@ use App\Handler\{AccessForAllLpaConfirmationHandler,
     AddLpaConfirmationHandler,
     AddLpaValidationHandler,
     CompleteDeleteAccountHandler,
-    HealthcheckHandler,
+    HealthCheck\DependenciesHealthCheckHandler,
+    HealthCheck\ServiceHealthCheckHandler,
     LpasCollectionHandler,
     LpasResourceCodesCollectionHandler,
     LpasResourceHandler,
@@ -32,7 +33,10 @@ use Psr\Container\ContainerInterface;
  * @psalm-suppress UnusedClosureParam
  */
 return function (Application $app, MiddlewareFactory $factory, ContainerInterface $container) : void {
-    $app->get('/healthcheck', HealthcheckHandler::class, 'healthcheck');
+    $app->get('/health-check/service', ServiceHealthCheckHandler::class, 'health-check.service');
+    $app->get('/health-check/dependencies', DependenciesHealthCheckHandler::class, 'health-check.dependencies');
+    // Deprecated: retained for existing consumers, use /health-check/service
+    $app->get('/healthcheck', ServiceHealthCheckHandler::class, 'healthcheck');
 
     $app->get('/v1/lpas', LpasCollectionHandler::class, 'lpa.collection');
 
