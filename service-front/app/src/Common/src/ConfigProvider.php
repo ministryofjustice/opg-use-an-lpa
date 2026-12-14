@@ -11,9 +11,13 @@ use Aws\SecretsManager\SecretsManagerClient;
 use Common\Entity\UserFactory;
 use Common\Handler\{
     CookiesPageHandler,
-    Factory\CookiesPageHandlerFactory,
-    Factory\HealthcheckHandlerFactory,
-    HealthcheckHandler
+    Factory\CookiesPageHandlerFactory
+};
+use Common\Handler\HealthCheck\{
+    DependenciesHealthCheckHandler,
+    Factory\DependenciesHealthCheckHandlerFactory,
+    Factory\ServiceHealthCheckHandlerFactory,
+    ServiceHealthCheckHandler
 };
 use Common\I18n\TranslatorFactory;
 use Common\Middleware\{
@@ -184,7 +188,8 @@ class ConfigProvider
 
                 // Handlers
                 CookiesPageHandler::class              => CookiesPageHandlerFactory::class,
-                HealthcheckHandler::class              => HealthcheckHandlerFactory::class,
+                ServiceHealthCheckHandler::class       => ServiceHealthCheckHandlerFactory::class,
+                DependenciesHealthCheckHandler::class  => DependenciesHealthCheckHandlerFactory::class,
                 TranslatorInterface::class             => TranslatorFactory::class,
                 TranslationExtension::class            => TranslationExtensionFactory::class,
                 JavascriptVariablesExtension::class    => JavascriptVariablesExtensionFactory::class,

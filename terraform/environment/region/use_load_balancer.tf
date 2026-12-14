@@ -42,7 +42,7 @@ resource "aws_lb_target_group" "use" {
   deregistration_delay = 0
 
   health_check {
-    path = "/home"
+    path = "/health-check"
   }
 
   provider = aws.region

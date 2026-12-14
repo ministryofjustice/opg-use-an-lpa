@@ -273,11 +273,11 @@ jobs:
       - name: workflow has ended without issue
         run: |
           viewer_fqdn=$(cat ./terraform/environment/cluster_config.json | jq .public_facing_view_fqdn | xargs)
-          viewer_response=$(curl --write-out %{http_code} --silent --output /dev/null https://$viewer_fqdn/healthcheck)
+          viewer_response=$(curl --write-out %{http_code} --silent --output /dev/null https://$viewer_fqdn/health-check/service)
           [[ $viewer_response == 200 ]] || (echo "Error with Viewer health check. HTTP status: ${viewer_response}" && exit 1)
 
           use_fqdn=$(cat ./terraform/environment/cluster_config.json | jq .public_facing_use_fqdn | xargs)
-          use_response=$(curl --write-out %{http_code} --silent --output /dev/null https://$use_fqdn/healthcheck)
+          use_response=$(curl --write-out %{http_code} --silent --output /dev/null https://$use_fqdn/health-check/service)
           [[ $use_response == 200 ]] || (echo "Error with Use health check. HTTP status: ${use_response}" && exit 1)
 
   save_production_gotenberg_version:

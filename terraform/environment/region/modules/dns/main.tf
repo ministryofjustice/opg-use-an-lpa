@@ -67,6 +67,7 @@ resource "aws_route53_record" "dmarc" {
 resource "aws_route53_health_check" "this" {
   count             = var.create_health_check ? 1 : 0
   fqdn              = aws_route53_record.this.fqdn
+  resource_path     = "/health-check/service"
   reference_name    = "${substr(var.environment_name, 0, 20)}-${var.service_name}"
   port              = 443
   type              = "HTTPS"

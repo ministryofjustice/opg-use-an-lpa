@@ -32,7 +32,14 @@ declare(strict_types=1);
 use Mezzio\Application;
 
 $viewerRoutes = function (Application $app): void {
-    $app->get('/healthcheck', Common\Handler\HealthcheckHandler::class, 'healthcheck');
+    $app->get('/health-check/service', Common\Handler\HealthCheck\ServiceHealthCheckHandler::class, 'health-check.service');
+    $app->get(
+        '/health-check/dependencies',
+        Common\Handler\HealthCheck\DependenciesHealthCheckHandler::class,
+        'health-check.dependencies'
+    );
+    // Deprecated: retained for existing monitoring, use /health-check/service
+    $app->get('/healthcheck', Common\Handler\HealthCheck\ServiceHealthCheckHandler::class, 'healthcheck');
     $app->route('/home', Viewer\Handler\EnterCodeHandler::class, ['GET', 'POST'], 'home');
     $app->route('/', Viewer\Handler\EnterCodeHandler::class, ['GET', 'POST'], 'home-trial');
     $app->route('/check-code', Viewer\Handler\CheckCodeHandler::class, ['GET', 'POST'], 'check-code');
@@ -100,7 +107,14 @@ $viewerRoutes = function (Application $app): void {
 
 $actorRoutes = function (Application $app): void {
     $app->route('/home', Actor\Handler\AuthenticateOneLoginHandler::class, ['GET', 'POST'], 'home');
-    $app->get('/healthcheck', Common\Handler\HealthcheckHandler::class, 'healthcheck');
+    $app->get('/health-check/service', Common\Handler\HealthCheck\ServiceHealthCheckHandler::class, 'health-check.service');
+    $app->get(
+        '/health-check/dependencies',
+        Common\Handler\HealthCheck\DependenciesHealthCheckHandler::class,
+        'health-check.dependencies'
+    );
+    // Deprecated: retained for existing monitoring, use /health-check/service
+    $app->get('/healthcheck', Common\Handler\HealthCheck\ServiceHealthCheckHandler::class, 'healthcheck');
 
     $app->route('/cookies', Common\Handler\CookiesPageHandler::class, ['GET', 'POST'], 'cookies');
     $app->get('/terms-of-use', [Actor\Handler\ActorTermsOfUseHandler::class], 'terms-of-use');

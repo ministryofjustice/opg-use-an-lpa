@@ -350,9 +350,6 @@
     <NullableReturnStatement>
       <code><![CDATA[$this->response]]></code>
     </NullableReturnStatement>
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getResponse]]></code>
-    </PossiblyUnusedMethod>
     <PossiblyUnusedProperty>
       <code><![CDATA[$additionalData]]></code>
     </PossiblyUnusedProperty>
