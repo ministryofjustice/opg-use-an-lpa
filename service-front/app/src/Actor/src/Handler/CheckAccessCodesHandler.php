@@ -13,6 +13,7 @@ use Common\Exception\InvalidRequestException;
 use Common\Handler\{AbstractHandler, CsrfGuardAware, Traits\CsrfGuard, Traits\Session};
 use Common\Service\Features\FeatureEnabled;
 use Common\Service\Lpa\{LpaService, ViewerCodeService};
+use Common\Service\Lpa\CheckAccessCodes;
 use DateTime;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Mezzio\Helper\UrlHelper;
@@ -32,6 +33,7 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
         TemplateRendererInterface $renderer,
         UrlHelper $urlHelper,
         LoggerInterface $logger,
+        private CheckAccessCodes $checkAccessCodes,
         private LpaService $lpaService,
         private ViewerCodeService $viewerCodeService,
         private FeatureEnabled $featureEnabled,
