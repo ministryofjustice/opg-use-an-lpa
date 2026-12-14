@@ -9,8 +9,10 @@ use Common\Entity\InstructionsAndPreferences\Images;
 use Common\Entity\Lpa;
 use Common\Exception\ApiException;
 use Common\Service\Log\EventCodes;
+use Dom\HTMLDocument;
 use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\BadResponseException;
+use GuzzleHttp\Psr7\MultipartStream;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Uri;
 use Mezzio\Template\TemplateRendererInterface;
@@ -21,6 +23,21 @@ use Psr\Log\LoggerInterface;
 
 class PdfService
 {
+    /**
+     * Gotenberg Chromium options matching the output of the previous PDF service.
+     */
+    private const array RENDER_OPTIONS = [
+        'paperWidth'        => '210mm',
+        'paperHeight'       => '297.2mm',
+        'marginTop'         => '0',
+        'marginBottom'      => '0',
+        'marginLeft'        => '0',
+        'marginRight'       => '0',
+        'preferCssPageSize' => 'false',
+        'printBackground'   => 'true',
+        'emulatedMediaType' => 'screen',
+    ];
+
     public function __construct(
         private TemplateRendererInterface $renderer,
         private ClientInterface $httpClient,
@@ -60,19 +77,46 @@ class PdfService
     }
 
     /**
-     * @param  string $htmlToRender
-     * @return StreamInterface
+     * Links are not usable in a downloaded PDF so their targets are removed before rendering.
+     */
+    private function stripAnchorHrefs(string $html): string
+    {
+        $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+
+        foreach ($document->querySelectorAll('a[href]') as $anchor) {
+            $anchor->removeAttribute('href');
+        }
+
+        return $document->saveHtml();
+    }
+
+    /**
      * @throws ApiException
      */
     private function requestPdfFromService(string $htmlToRender): StreamInterface
     {
-        $url = new Uri($this->apiBaseUri . '/generate-pdf');
+        $parts = [
+            [
+                'name'     => 'files',
+                'filename' => 'index.html',
+                'contents' => $this->stripAnchorHrefs($htmlToRender),
+            ],
+        ];
+
+        foreach (self::RENDER_OPTIONS as $name => $contents) {
+            $parts[] = [
+                'name'     => $name,
+                'contents' => $contents,
+            ];
+        }
+
+        $body = new MultipartStream($parts);
 
         $request = new Request(
             'POST',
-            $url,
-            $this->generateHeaders(),
-            $htmlToRender
+            new Uri($this->apiBaseUri . '/forms/chromium/convert/html'),
+            ['Content-Type' => sprintf('multipart/form-data; boundary="%s"', $body->getBoundary())],
+            $body,
         );
 
         try {
@@ -105,18 +149,5 @@ class PdfService
 
             throw ApiException::create('Error whilst making http POST request to PDF Service', $response, $ex);
         }
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function generateHeaders(): array
-    {
-        return [
-            'Content-Type'       => 'text/html',
-            'Strip-Anchor-Tags'  => 'true',
-            'Print-Background'   => 'true',
-            'Emulate-Media-Type' => 'screen',
-        ];
     }
 }
