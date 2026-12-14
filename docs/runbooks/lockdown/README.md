@@ -2,7 +2,9 @@
 
 Scripts to quickly cut access to Use an LPA data stores and IAM roles in an account.
 
-Every script:
+Use [account lockdown](#account-lockdown) to lock IAM, S3, DynamoDB and Secrets Manager at once, or use the individual scripts below to lock services one at a time. KMS is a separate step.
+
+Each individual service script:
 
 - has `report`, `lock` and `unlock` commands
 - is a **dry run unless `--execute` is passed**, and with `--execute` asks you to type `execute` before it makes any changes
@@ -19,6 +21,40 @@ Every script:
 cd docs/runbooks/lockdown
 uv sync
 ```
+
+## Account lockdown
+
+Locks IAM roles and S3 buckets across the account, and DynamoDB tables and Secrets Manager secrets in `eu-west-1` and `eu-west-2`. **It does not disable KMS keys.** If the incident requires this, use the [KMS script](#kms) separately.
+
+KMS is separate because disabling keys can disrupt recovery, and the script does not record which keys were already disabled.
+
+The script has no resource, environment or region filters. To exclude resources, use the individual scripts below instead.
+
+### 1. Check the account and preview
+
+Run as the `breakglass` role in the target account:
+
+```shell
+aws-vault exec <profile> -- uv run python ./lockdown_all.py
+```
+
+Check the account ID and caller ARN in the output. **This is a dry run: no lockdown changes are made.** A preview error means the full scope could not be checked; resolve it before proceeding.
+
+### 2. Lock down the account
+
+Only proceed if the account, caller and preview are correct:
+
+```shell
+aws-vault exec <profile> -- uv run python ./lockdown_all.py --execute
+```
+
+The script previews again. If the preview succeeds, it asks you to type `LOCKDOWN <account-id>` using the displayed account ID. **To cancel, press Enter without typing it.** A preview failure prevents any changes.
+
+### 3. Check the result and restore
+
+Review the output for failures. The script continues after handled resource failures; it does not roll back successful changes. If it reports failures, the account may be only partly locked down.
+
+To restore access, follow [Restoring](#restoring).
 
 ## IAM
 
