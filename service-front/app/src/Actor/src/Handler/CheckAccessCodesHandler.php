@@ -10,7 +10,7 @@ use Common\Entity\CombinedLpa;
 use Common\Entity\Lpa;
 use Common\Entity\Person;
 use Common\Exception\InvalidRequestException;
-use Common\Handler\{AbstractHandler, CsrfGuardAware, Traits\CsrfGuard, Traits\Session};
+use Common\Handler\{AbstractHandler, CsrfGuardAware, SessionAware, Traits\CsrfGuard, Traits\Session};
 use Common\Service\Features\FeatureEnabled;
 use Common\Service\Lpa\{LpaService, ViewerCodeService};
 use Common\Service\Lpa\CheckAccessCodes;
@@ -24,7 +24,7 @@ use Psr\Log\LoggerInterface;
 /**
  * @codeCoverageIgnore
  */
-final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuardAware
+final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuardAware, SessionAware
 {
     use CsrfGuard;
     use Session;
