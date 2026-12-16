@@ -35,7 +35,10 @@ class LpaService
      */
     public function getLpas(bool $sortAndPopulate = false): ?ArrayObject
     {
-        $lpaData = $this->apiClient->httpGet('/v1/lpas');
+        $lpaData = $this->apiClient->httpGet(
+            '/v1/lpas',
+            $sortAndPopulate ? ['withViewerCodes' => 'true'] : [],
+        );
 
         $lpaData = ($this->parseLpaData)($lpaData);
 

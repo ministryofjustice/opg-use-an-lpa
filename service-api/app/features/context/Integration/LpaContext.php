@@ -642,33 +642,7 @@ class LpaContext extends BaseIntegrationContext
             ),
         );
 
-        $lpa = $this->lpaService->getAllActiveForUser($this->userId);
-
-        Assert::assertArrayHasKey($this->userLpaActorToken, $lpa);
-        Assert::assertEquals($lpa[$this->userLpaActorToken]['user-lpa-actor-token'], $this->userLpaActorToken);
-        Assert::assertEquals($lpa[$this->userLpaActorToken]['lpa']->getUid(), $this->lpa->uId);
-        Assert::assertEquals($lpa[$this->userLpaActorToken]['actor']->actor->getUid(), $this->lpaUid);
-
-        //ViewerCodeService:getShareCodes
-
-        // UserLpaActorMap::get
-        $this->awsFixtures->append(
-            new Result(
-                [
-                    'Item' => $this->marshalAwsResultData(
-                        [
-                            'SiriusUid' => $this->lpaUid,
-                            'Added'     => (new DateTime('2020-01-01'))->format('Y-m-d\TH:i:s.u\Z'),
-                            'Id'        => $this->userLpaActorToken,
-                            'ActorId'   => $this->actorLpaId,
-                            'UserId'    => $this->userId,
-                        ]
-                    ),
-                ]
-            )
-        );
-
-        // ViewerCodesRepository::getCodesByLpaId
+        // ViewerCodesRepository::getCodesByLpaIdAsync
         $this->awsFixtures->append(
             new Result(
                 [
@@ -680,17 +654,7 @@ class LpaContext extends BaseIntegrationContext
             )
         );
 
-        // ViewerCodeActivity::getStatusesForViewerCodes($code1)
-        $this->awsFixtures->append(
-            new Result(['Count' => 0])
-        );
-
-        // ViewerCodeActivity::getStatusesForViewerCodes($code2)
-        $this->awsFixtures->append(
-            new Result(['Count' => 0])
-        );
-
-        // UserLpaActorMap::get - $code1
+        // UserLpaActorMap::getAsync - both codes share a creator so it is fetched once
         $this->awsFixtures->append(
             new Result(
                 [
@@ -707,28 +671,18 @@ class LpaContext extends BaseIntegrationContext
             )
         );
 
-        // UserLpaActorMap::get - $code2
-        $this->awsFixtures->append(
-            new Result(
-                [
-                    'Item' => $this->marshalAwsResultData(
-                        [
-                            'SiriusUid' => $this->lpaUid,
-                            'Added'     => (new DateTime('2020-01-01'))->format('Y-m-d\TH:i:s.u\Z'),
-                            'Id'        => $this->userLpaActorToken,
-                            'ActorId'   => $this->actorLpaId,
-                            'UserId'    => $this->userId,
-                        ]
-                    ),
-                ]
-            )
-        );
+        // ViewerCodeActivity::getStatusesForViewerCodesAsync - one query per code
+        $this->awsFixtures->append(new Result(['Count' => 0]));
+        $this->awsFixtures->append(new Result(['Count' => 0]));
 
-        $viewerCodeService = $this->container->get(ViewerCodeService::class);
+        $lpa = $this->lpaService->getAllActiveForUser($this->userId, null, true)[$this->userLpaActorToken];
 
-        $codesWithStatuses = $viewerCodeService->getCodes($this->userLpaActorToken, $this->userId);
+        Assert::assertEquals($lpa['user-lpa-actor-token'], $this->userLpaActorToken);
+        Assert::assertEquals($lpa['lpa']->getUid(), $this->lpa->uId);
+        Assert::assertEquals($lpa['actor']->actor->getUid(), $this->lpaUid);
 
-        Assert::assertCount(2, $codesWithStatuses);
+        // e.g. "2 active access codes" is 2 and "No organisations have access" is 0
+        Assert::assertSame((int) $noActiveCodes, $lpa['activeCodeCount']);
 
         // codes service adds some stuff
         $code1['Viewed']  = false;
@@ -736,23 +690,7 @@ class LpaContext extends BaseIntegrationContext
         $code2['Viewed']  = false;
         $code2['ActorId'] = '700000000054';
 
-        Assert::assertEquals($codesWithStatuses[0], $code1);
-        Assert::assertEquals($codesWithStatuses[1], $code2);
-
-        // Loop for Assert::asserting on both the 2 codes returned
-        for ($i = 0; $i < 2; $i++) {
-            if ($i === 0) {
-                Assert::assertEquals(
-                    $codesWithStatuses[$i]['Expires'],
-                    (new DateTime())->modify($code1Expiry)->format('Y-m-d')
-                );
-            } else {
-                Assert::assertEquals(
-                    $codesWithStatuses[$i]['Expires'],
-                    (new DateTime())->modify($code2Expiry)->format('Y-m-d')
-                );
-            }
-        }
+        Assert::assertEquals([$code1, $code2], $lpa['viewerCodes']);
     }
 
     #[Then('/^I can see that no organisations have access to my LPA$/')]
@@ -788,39 +726,16 @@ class LpaContext extends BaseIntegrationContext
             ),
         );
 
-        $lpa = $this->lpaService->getAllActiveForUser($this->userId);
-
-        Assert::assertArrayHasKey($this->userLpaActorToken, $lpa);
-        Assert::assertEquals($lpa[$this->userLpaActorToken]['user-lpa-actor-token'], $this->userLpaActorToken);
-        Assert::assertEquals($lpa[$this->userLpaActorToken]['lpa']->getUid(), $this->lpa->uId);
-        Assert::assertEquals($lpa[$this->userLpaActorToken]['actor']->actor->getUid(), $this->lpaUid);
-
-        //ViewerCodeService:getShareCodes
-
-        // UserLpaActorMap::get
-        $this->awsFixtures->append(
-            new Result(
-                [
-                    'Item' => $this->marshalAwsResultData(
-                        [
-                            'SiriusUid' => $this->lpaUid,
-                            'Added'     => (new DateTime('2020-01-01'))->format('Y-m-d\TH:i:s.u\Z'),
-                            'Id'        => $this->userLpaActorToken,
-                            'ActorId'   => $this->actorLpaId,
-                            'UserId'    => $this->userId,
-                        ]
-                    ),
-                ]
-            )
-        );
-
-        // ViewerCodesRepository::getCodesByLpaId
+        // ViewerCodesRepository::getCodesByLpaIdAsync
         $this->awsFixtures->append(new Result());
 
-        $viewerCodeService = $this->container->get(ViewerCodeService::class);
-        $codes             = $viewerCodeService->getCodes($this->userLpaActorToken, $this->userId);
+        $lpa = $this->lpaService->getAllActiveForUser($this->userId, null, true)[$this->userLpaActorToken];
 
-        Assert::assertEmpty($codes);
+        Assert::assertEquals($lpa['user-lpa-actor-token'], $this->userLpaActorToken);
+        Assert::assertEquals($lpa['lpa']->getUid(), $this->lpa->uId);
+        Assert::assertEquals($lpa['actor']->actor->getUid(), $this->lpaUid);
+        Assert::assertSame([], $lpa['viewerCodes']);
+        Assert::assertSame(0, $lpa['activeCodeCount']);
     }
 
     #[Then('/^I can see the name of the organisation that viewed the LPA$/')]

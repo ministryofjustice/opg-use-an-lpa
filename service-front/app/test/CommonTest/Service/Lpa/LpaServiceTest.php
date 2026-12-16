@@ -74,7 +74,7 @@ class LpaServiceTest extends TestCase
             ArrayObject::ARRAY_AS_PROPS
         );
 
-        $this->apiClientProphecy->method('httpGet')->with('/v1/lpas')->willReturn($lpaData);
+        $this->apiClientProphecy->method('httpGet')->with('/v1/lpas', [])->willReturn($lpaData);
 
         $this->parseLpaData->method('__invoke')->with($lpaData)->willReturn($parsedLpaData);
 
@@ -106,7 +106,10 @@ class LpaServiceTest extends TestCase
             ArrayObject::ARRAY_AS_PROPS
         );
 
-        $this->apiClientProphecy->method('httpGet')->with('/v1/lpas')->willReturn($lpaData);
+        $this->apiClientProphecy
+            ->method('httpGet')
+            ->with('/v1/lpas', ['withViewerCodes' => 'true'])
+            ->willReturn($lpaData);
 
         $this->parseLpaData->method('__invoke')->with($lpaData)->willReturn($parsedLpaData);
         $this->populateLpaMetadata->method('__invoke')

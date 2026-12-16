@@ -371,16 +371,6 @@ class LpaContext implements Context
                     self::LPA_SERVICE_GET_LPAS
                 )
             );
-
-            foreach ($this->dashboardLPAs as $lpa) {
-                $this->apiFixtures->append(
-                    ContextUtilities::newResponse(
-                        StatusCodeInterface::STATUS_OK,
-                        json_encode([]),
-                        self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
-                    )
-                );
-            }
         }
 
         $this->apiFixtures->append(
@@ -630,35 +620,12 @@ class LpaContext implements Context
     #[Then('/^I can see authority to use the LPA is revoked$/')]
     public function iCanSeeAuthorityToUseTheLpaIsRevoked(): void
     {
-        $this->organisation = 'TestOrg';
-        $this->accessCode   = 'XYZ321ABC987';
-
-        $code = [
-            'SiriusUid'    => $this->lpa->uId,
-            'Added'        => '2020-01-01T23:59:59+00:00',
-            'Organisation' => $this->organisation,
-            'UserLpaActor' => $this->userLpaActorToken,
-            'ViewerCode'   => $this->accessCode,
-            'Expires'      => '2024-01-01T23:59:59+00:00',
-            'Viewed'       => false,
-            'ActorId'      => $this->actorId,
-        ];
-
         //API call for getting all the users added LPAs
         $this->apiFixtures->append(
             ContextUtilities::newResponse(
                 StatusCodeInterface::STATUS_OK,
                 json_encode([$this->userLpaActorToken => $this->lpaData]),
                 self::LPA_SERVICE_GET_LPAS
-            )
-        );
-
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([0 => $code]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
             )
         );
 
@@ -738,26 +705,21 @@ class LpaContext implements Context
             'ActorId'      => $this->actorId,
         ];
 
+        // e.g. "2 active access codes" is 2 and "No active access codes" is 0
+        $lpaData = $this->lpaData + [
+            'viewerCodes'     => [
+                $code1,
+                $code2,
+            ],
+            'activeCodeCount' => (int) $noActiveCodes,
+        ];
+
         //API call for getting all the users added LPAs
         $this->apiFixtures->append(
             ContextUtilities::newResponse(
                 StatusCodeInterface::STATUS_OK,
-                json_encode([$this->userLpaActorToken => $this->lpaData]),
-                self::LPA_SERVICE_GET_LPA_BY_ID
-            )
-        );
-
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode(
-                    [
-                        0 => $code1,
-                        1 => $code2,
-                    ]
-                ),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
+                json_encode([$this->userLpaActorToken => $lpaData]),
+                self::LPA_SERVICE_GET_LPAS
             )
         );
 
@@ -786,15 +748,6 @@ class LpaContext implements Context
                 StatusCodeInterface::STATUS_OK,
                 json_encode([$this->userLpaActorToken => $this->lpaData]),
                 self::LPA_SERVICE_GET_LPAS
-            )
-        );
-
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
             )
         );
 
@@ -833,15 +786,6 @@ class LpaContext implements Context
                 StatusCodeInterface::STATUS_OK,
                 json_encode([$this->userLpaActorToken => $this->lpaData]),
                 self::LPA_SERVICE_GET_LPAS
-            )
-        );
-
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
             )
         );
 
@@ -945,14 +889,6 @@ class LpaContext implements Context
             ContextUtilities::newResponse(
                 StatusCodeInterface::STATUS_OK,
                 json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
-            )
-        );
-
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
                 self::SYSTEM_MESSAGE_SERVICE_GET_MESSAGES
             )
         );
@@ -983,14 +919,6 @@ class LpaContext implements Context
             ContextUtilities::newResponse(
                 StatusCodeInterface::STATUS_OK,
                 json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
-            )
-        );
-
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
                 self::SYSTEM_MESSAGE_SERVICE_GET_MESSAGES
             )
         );
@@ -1014,14 +942,6 @@ class LpaContext implements Context
                 StatusCodeInterface::STATUS_OK,
                 json_encode([$this->userLpaActorToken => $this->lpaData]),
                 self::LPA_SERVICE_GET_LPAS
-            )
-        );
-
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
             )
         );
 
@@ -1416,14 +1336,6 @@ class LpaContext implements Context
             )
         );
 
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([])
-            )
-        );
-
         $this->ui->visit('/lpa/dashboard');
 
         $this->ui->assertResponseStatus(StatusCodeInterface::STATUS_OK);
@@ -1652,14 +1564,6 @@ class LpaContext implements Context
                 json_encode([$this->userLpaActorToken => $this->lpaData])
             )
         );
-
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([])
-            )
-        );
     }
 
     #[Given('I have added an LPA to my account which has a donor signature before 2016')]
@@ -1672,14 +1576,6 @@ class LpaContext implements Context
             ContextUtilities::newResponse(
                 StatusCodeInterface::STATUS_OK,
                 json_encode([$this->userLpaActorToken => $this->lpaData])
-            )
-        );
-
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([])
             )
         );
     }
@@ -2859,15 +2755,6 @@ class LpaContext implements Context
             )
         );
 
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
-            )
-        );
-
         $this->apiFixtures->append(
             ContextUtilities::newResponse(
                 StatusCodeInterface::STATUS_OK,
@@ -2957,22 +2844,6 @@ class LpaContext implements Context
                     $newUserLpaActorToken            => $newLpaData,
                 ]),
                 self::LPA_SERVICE_GET_LPAS
-            )
-        );
-
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
-            )
-        );
-
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
             )
         );
 
@@ -3073,15 +2944,6 @@ class LpaContext implements Context
                 StatusCodeInterface::STATUS_OK,
                 json_encode([$this->userLpaActorToken => $this->lpaData]),
                 self::LPA_SERVICE_GET_LPAS
-            )
-        );
-
-        //API call for getting each LPAs share codes
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
             )
         );
 
@@ -3193,19 +3055,6 @@ class LpaContext implements Context
                 )
             );
 
-
-            //API call for getting each LPAs share codes
-            $this->apiFixtures->append(
-                ContextUtilities::newResponse(
-                    StatusCodeInterface::STATUS_OK,
-                    json_encode([
-                        'activeCodeCount' => 0,
-                        'codes'           => [],
-                    ]),
-                    self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
-                )
-            );
-
         $this->apiFixtures->append(
             ContextUtilities::newResponse(
                 StatusCodeInterface::STATUS_OK,
@@ -3274,18 +3123,6 @@ class LpaContext implements Context
                 StatusCodeInterface::STATUS_OK,
                 json_encode([$this->userLpaActorToken => $this->digitalLpaData]),
                 self::LPA_SERVICE_GET_LPAS
-            )
-        );
-
-        // Viewer codes (used by PopulateLpaMetadata)
-        $this->apiFixtures->append(
-            ContextUtilities::newResponse(
-                StatusCodeInterface::STATUS_OK,
-                json_encode([
-                    'activeCodeCount' => 0,
-                    'codes'           => [],
-                ]),
-                self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
             )
         );
 

@@ -756,40 +756,7 @@ final class LpaContext implements Context
             )
         );
 
-        // LpaService::getLpas
-        $this->apiGet(
-            '/v1/lpas'
-        );
-
-        $this->ui->assertSession()->statusCodeEquals(StatusCodeInterface::STATUS_OK);
-
-        $response = $this->getResponseAsJson();
-
-        Assert::assertArrayHasKey($this->userLpaActorToken, $response);
-        Assert::assertEquals($response[$this->userLpaActorToken]['user-lpa-actor-token'], $this->userLpaActorToken);
-        Assert::assertEquals($response[$this->userLpaActorToken]['lpa']['uId'], $this->lpa->uId);
-        Assert::assertEquals($response[$this->userLpaActorToken]['actor']['details']['uId'], $this->lpaUid);
-
-        //ViewerCodeService:getShareCodes
-
-        // UserLpaActorMap::get
-        $this->awsFixtures->append(
-            new Result(
-                [
-                    'Item' => $this->marshalAwsResultData(
-                        [
-                            'SiriusUid' => $this->lpaUid,
-                            'Added'     => (new DateTime('2020-01-01'))->format('Y-m-d\TH:i:s.u\Z'),
-                            'Id'        => $this->userLpaActorToken,
-                            'ActorId'   => $this->actorId,
-                            'UserId'    => $this->base->userAccountId,
-                        ]
-                    ),
-                ]
-            )
-        );
-
-        // ViewerCodesRepository::getCodesByLpaId
+        // ViewerCodesRepository::getCodesByLpaIdAsync
         $this->awsFixtures->append(
             new Result(
                 [
@@ -801,14 +768,7 @@ final class LpaContext implements Context
             )
         );
 
-        // ViewerCodeActivity::getStatusesForViewerCodes
-        $this->awsFixtures->append(new Result());
-
-        // This response is duplicated for the 2nd code
-        // ViewerCodeActivity::getStatusesForViewerCodes
-        $this->awsFixtures->append(new Result());
-
-        // UserLpaActorMap::get
+        // UserLpaActorMap::getAsync - creator of $code1
         $this->awsFixtures->append(
             new Result(
                 [
@@ -825,7 +785,7 @@ final class LpaContext implements Context
             )
         );
 
-        // UserLpaActorMap::get
+        // UserLpaActorMap::getAsync - creator of $code2
         $this->awsFixtures->append(
             new Result(
                 [
@@ -842,30 +802,39 @@ final class LpaContext implements Context
             )
         );
 
+        // ViewerCodeActivity::getStatusesForViewerCodesAsync - one query per code
+        $this->awsFixtures->append(new Result());
+        $this->awsFixtures->append(new Result());
+
         // LpaService::getLpas
-        $this->apiGet(
-            '/v1/lpas/' . $this->userLpaActorToken . '/codes'
-        );
+        $this->apiGet('/v1/lpas?withViewerCodes=1');
 
         $this->ui->assertSession()->statusCodeEquals(StatusCodeInterface::STATUS_OK);
 
-        $response = $this->getResponseAsJson();
+        $response = $this->getResponseAsJson()[$this->userLpaActorToken];
+        $codes    = $response['viewerCodes'];
 
-        Assert::assertCount(2, $response);
+        Assert::assertEquals($response['user-lpa-actor-token'], $this->userLpaActorToken);
+        Assert::assertEquals($response['lpa']['uId'], $this->lpa->uId);
+        Assert::assertEquals($response['actor']['details']['uId'], $this->lpaUid);
 
-        Assert::assertEquals($response[0]['SiriusUid'], $this->lpaUid);
-        Assert::assertEquals($response[0]['UserLpaActor'], $this->userLpaActorToken);
-        Assert::assertEquals($response[0]['Organisation'], $this->organisation);
-        Assert::assertEquals($response[0]['ViewerCode'], $this->accessCode);
-        Assert::assertEquals($response[0]['ActorId'], $this->actorId);
-        Assert::assertEquals($response[0]['Expires'], (new DateTime())->modify($code1Expiry)->format('Y-m-d'));
+        // e.g. "2 active access codes" is 2 and "No organisations have access" is 0
+        Assert::assertSame((int) $noActiveCodes, $response['activeCodeCount']);
+        Assert::assertCount(2, $codes);
 
-        Assert::assertEquals($response[1]['SiriusUid'], $this->lpaUid);
-        Assert::assertEquals($response[1]['UserLpaActor'], '123456789');
-        Assert::assertEquals($response[1]['Organisation'], 'HSBC');
-        Assert::assertEquals($response[1]['ViewerCode'], 'XYZABC12345');
-        Assert::assertEquals($response[1]['ActorId'], 23);
-        Assert::assertEquals($response[1]['Expires'], (new DateTime())->modify($code2Expiry)->format('Y-m-d'));
+        Assert::assertEquals($codes[0]['SiriusUid'], $this->lpaUid);
+        Assert::assertEquals($codes[0]['UserLpaActor'], $this->userLpaActorToken);
+        Assert::assertEquals($codes[0]['Organisation'], $this->organisation);
+        Assert::assertEquals($codes[0]['ViewerCode'], $this->accessCode);
+        Assert::assertEquals($codes[0]['ActorId'], $this->actorId);
+        Assert::assertEquals($codes[0]['Expires'], (new DateTime())->modify($code1Expiry)->format('Y-m-d'));
+
+        Assert::assertEquals($codes[1]['SiriusUid'], $this->lpaUid);
+        Assert::assertEquals($codes[1]['UserLpaActor'], '123456789');
+        Assert::assertEquals($codes[1]['Organisation'], 'HSBC');
+        Assert::assertEquals($codes[1]['ViewerCode'], 'XYZABC12345');
+        Assert::assertEquals($codes[1]['ActorId'], 23);
+        Assert::assertEquals($codes[1]['Expires'], (new DateTime())->modify($code2Expiry)->format('Y-m-d'));
     }
 
     #[Then('/^I can see that no organisations have access to my LPA$/')]
@@ -899,52 +868,21 @@ final class LpaContext implements Context
             )
         );
 
-        // LpaService::getLpas
-        $this->apiGet(
-            '/v1/lpas'
-        );
-
-        $this->ui->assertSession()->statusCodeEquals(StatusCodeInterface::STATUS_OK);
-
-        $response = $this->getResponseAsJson();
-
-        Assert::assertArrayHasKey($this->userLpaActorToken, $response);
-        Assert::assertEquals($response[$this->userLpaActorToken]['user-lpa-actor-token'], $this->userLpaActorToken);
-        Assert::assertEquals($response[$this->userLpaActorToken]['lpa']['uId'], $this->lpa->uId);
-        Assert::assertEquals($response[$this->userLpaActorToken]['actor']['details']['uId'], $this->lpaUid);
-
-        //ViewerCodeService:getShareCodes
-
-        // UserLpaActorMap::get
-        $this->awsFixtures->append(
-            new Result(
-                [
-                    'Item' => $this->marshalAwsResultData(
-                        [
-                            'SiriusUid' => $this->lpaUid,
-                            'Added'     => (new DateTime('2020-01-01'))->format('Y-m-d\TH:i:s.u\Z'),
-                            'Id'        => $this->userLpaActorToken,
-                            'ActorId'   => $this->actorId,
-                            'UserId'    => $this->base->userAccountId,
-                        ]
-                    ),
-                ]
-            )
-        );
-
-        // ViewerCodesRepository::getCodesByLpaId
+        // ViewerCodesRepository::getCodesByLpaIdAsync
         $this->awsFixtures->append(new Result());
 
         // LpaService::getLpas
-        $this->apiGet(
-            '/v1/lpas/' . $this->userLpaActorToken . '/codes'
-        );
+        $this->apiGet('/v1/lpas?withViewerCodes=1');
 
         $this->ui->assertSession()->statusCodeEquals(StatusCodeInterface::STATUS_OK);
 
-        $response = $this->getResponseAsJson();
+        $response = $this->getResponseAsJson()[$this->userLpaActorToken];
 
-        Assert::assertEmpty($response);
+        Assert::assertEquals($response['user-lpa-actor-token'], $this->userLpaActorToken);
+        Assert::assertEquals($response['lpa']['uId'], $this->lpa->uId);
+        Assert::assertEquals($response['actor']['details']['uId'], $this->lpaUid);
+        Assert::assertSame([], $response['viewerCodes']);
+        Assert::assertSame(0, $response['activeCodeCount']);
     }
 
     #[When('/^I cancel the organisation access code$/')]

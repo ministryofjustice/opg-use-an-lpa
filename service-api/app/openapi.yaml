@@ -21,6 +21,13 @@ paths:
           schema:
             $ref: '#/components/schemas/UserToken'
           required: true
+        - in: query
+          name: withViewerCodes
+          description: Include each LPA's viewer codes and a count of those that are active
+          schema:
+            type: boolean
+            default: false
+          required: false
       responses:
         200:
           description: The LPAs attached to the users account
@@ -93,6 +100,51 @@ components:
         added:
           type: string
           format: date-time
+        viewerCodes:
+          description: Only present when requested with withViewerCodes
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewerCode'
+        activeCodeCount:
+          description: >-
+            The number of viewer codes that are not cancelled and expire no earlier than the end of today. Only present
+            when requested with withViewerCodes
+          type: integer
+    ViewerCode:
+      type: object
+      properties:
+        ViewerCode:
+          type: string
+        Organisation:
+          type: string
+        Added:
+          type: string
+          format: date-time
+        Expires:
+          type: string
+          format: date-time
+        Cancelled:
+          type: string
+          format: date-time
+        SiriusUid:
+          type: string
+        UserLpaActor:
+          type: string
+        ActorId:
+          type: integer
+        Viewed:
+          oneOf:
+            - type: boolean
+              enum: [ false ]
+            - type: object
+              properties:
+                ViewerCode:
+                  type: string
+                ViewedBy:
+                  type: string
+                Viewed:
+                  type: string
+                  format: date-time
     Lpa:
       type: object
       properties:
