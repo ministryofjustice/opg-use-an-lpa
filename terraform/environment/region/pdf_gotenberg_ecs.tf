@@ -80,8 +80,8 @@ resource "aws_ecs_task_definition" "gotenberg" {
   family                   = "${var.environment_name}-gotenberg"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
-  cpu                      = 512
-  memory                   = 1024
+  cpu                      = 1024
+  memory                   = 2048
   container_definitions    = "[${local.gotenberg}]"
   task_role_arn            = var.ecs_task_roles.gotenberg_task_role.arn
   execution_role_arn       = var.ecs_execution_role.arn
