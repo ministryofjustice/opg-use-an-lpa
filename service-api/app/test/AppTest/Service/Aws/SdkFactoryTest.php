@@ -5,43 +5,84 @@ declare(strict_types=1);
 namespace AppTest\Service\Aws;
 
 use App\Service\Aws\SdkFactory;
-use Aws\Sdk;
+use Aws\MockHandler as AwsMockHandler;
+use Aws\Result;
 use Exception;
+use GuzzleHttp\Client;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Prophecy\PhpUnit\ProphecyTrait;
 use Psr\Container\ContainerInterface;
+use Psr\Http\Client\ClientInterface;
 
+#[CoversClass(SdkFactory::class)]
 class SdkFactoryTest extends TestCase
 {
-    use ProphecyTrait;
+    private const AWS_CONFIG = [
+        'region'      => 'eu-west-1',
+        'version'     => 'latest',
+        'credentials' => false,
+    ];
 
     #[Test]
-    public function can_instantiate(): void
+    public function it_should_send_aws_requests_through_the_shared_guzzle_client(): void
     {
-        $containerProphecy = $this->prophesize(ContainerInterface::class);
+        $guzzleHandler = new MockHandler([new Response(200, [], '{}')]);
 
-        $containerProphecy->get('config')->willReturn([
-            'aws' => [],
-        ]);
+        $sdk = (new SdkFactory())($this->container(
+            ['aws' => self::AWS_CONFIG],
+            new Client(['handler' => $guzzleHandler]),
+        ));
 
-        $factory = new SdkFactory();
-        $repo    = $factory($containerProphecy->reveal());
-        $this->assertInstanceOf(Sdk::class, $repo);
+        $sdk->createDynamoDb()->getItem(['TableName' => 'table', 'Key' => ['Id' => ['S' => 'id']]]);
+
+        $this->assertSame('dynamodb.eu-west-1.amazonaws.com', $guzzleHandler->getLastRequest()?->getUri()->getHost());
     }
 
     #[Test]
-    public function cannot_instantiate(): void
+    public function it_should_not_replace_a_configured_aws_handler(): void
     {
-        $containerProphecy = $this->prophesize(ContainerInterface::class);
+        $awsHandler    = new AwsMockHandler([new Result([])]);
+        $guzzleHandler = new MockHandler();
 
-        $containerProphecy->get('config')->willReturn([]);
+        $sdk = (new SdkFactory())($this->container(
+            ['aws' => self::AWS_CONFIG + ['handler' => $awsHandler]],
+            new Client(['handler' => $guzzleHandler]),
+        ));
 
-        $factory = new SdkFactory();
+        $sdk->createDynamoDb()->getItem(['TableName' => 'table', 'Key' => ['Id' => ['S' => 'id']]]);
 
+        $this->assertCount(0, $awsHandler);
+        $this->assertNull($guzzleHandler->getLastRequest());
+    }
+
+    #[Test]
+    public function it_must_have_aws_configuration(): void
+    {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Missing aws configuration');
 
-        $factory($containerProphecy->reveal());
+        (new SdkFactory())($this->container([], $this->createStub(ClientInterface::class)));
+    }
+
+    private function container(array $config, ClientInterface $client): ContainerInterface
+    {
+        $container = $this->createStub(ContainerInterface::class);
+        $container
+            ->method('get')
+            ->willReturnMap([
+                [
+                    'config',
+                    $config,
+                ],
+                [
+                    ClientInterface::class,
+                    $client,
+                ],
+            ]);
+
+        return $container;
     }
 }

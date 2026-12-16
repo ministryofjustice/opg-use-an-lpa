@@ -17,7 +17,10 @@ use App\Service\Lpa\IsValidLpa;
 use App\Service\Lpa\ResolveActor;
 use App\Service\Lpa\SiriusLpa;
 use App\Service\Lpa\SiriusLpaManager;
+use App\Service\ViewerCodes\ViewerCodeService;
 use DateTimeImmutable;
+use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -77,17 +80,25 @@ final class SiriusLpaManagerSessionCacheTest extends TestCase
 
         $repository = $this->createMock(LpasInterface::class);
         $repository->expects($cached ? self::never() : self::once())
-            ->method('lookup')
-            ->with(['uid'])
-            ->willReturn(['uid' => $lpa]);
+            ->method('lookupAsync')
+            ->with(['uid'], null)
+            ->willReturn(Create::promiseFor(['uid' => $lpa]));
 
         $cache = $this->createMock(SessionLpaCacheInterface::class);
         $cache->expects(self::once())
-            ->method('lookup')
-            ->with(['uid'], $sessionId, self::callback('is_callable'))
+            ->method('lookupAsync')
+            ->with(['uid'], $sessionId, self::callback('is_callable'), null)
             ->willReturnCallback(
-                static function (array $uids, ?string $session, callable $lookup) use ($cached, $lpa): array {
-                    return $cached ? ['uid' => $lpa] : $lookup($uids);
+                static function (
+                    array $uids,
+                    ?string $session,
+                    callable $lookup,
+                    ?callable $onLpa,
+                ) use (
+                    $cached,
+                    $lpa,
+                ): PromiseInterface {
+                    return $cached ? Create::promiseFor(['uid' => $lpa]) : $lookup($uids, $onLpa);
                 },
             );
 
@@ -106,6 +117,7 @@ final class SiriusLpaManagerSessionCacheTest extends TestCase
             $this->createStub(RejectInvalidLpa::class),
             $logger,
             $cache,
+            $this->createStub(ViewerCodeService::class),
         );
         $result  = $method === 'getAllForUser'
             ? $service->getAllForUser('user')

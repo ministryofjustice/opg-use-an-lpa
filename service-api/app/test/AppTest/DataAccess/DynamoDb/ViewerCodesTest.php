@@ -10,16 +10,21 @@ use App\Value\LpaUid;
 use Aws\CommandInterface;
 use Aws\DynamoDb\DynamoDbClient;
 use Aws\DynamoDb\Exception\DynamoDbException;
+use Aws\MockHandler;
+use Aws\Result;
 use DateTime;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
 
+#[CoversClass(ViewerCodes::class)]
 class ViewerCodesTest extends TestCase
 {
     use GenerateAwsResultTrait;
+    use MockedDynamoDbClientTrait;
     use ProphecyTrait;
 
     private const TABLE_NAME = 'test-table-name';
@@ -413,5 +418,44 @@ class ViewerCodesTest extends TestCase
         $result = $repo->removeActorAssociation($testCode, $codeOwner);
 
         $this->assertTrue($result);
+    }
+
+    #[Test]
+    public function it_should_get_codes_for_an_lpa_asynchronously(): void
+    {
+        $handler = new MockHandler([
+            function (CommandInterface $command): Result {
+                $this->assertSame('Query', $command->getName());
+                $this->assertSame(self::TABLE_NAME, $command['TableName']);
+                $this->assertSame('SiriusUidIndex', $command['IndexName']);
+                $this->assertSame(['S' => '700000000047'], $command['ExpressionAttributeValues'][':uId']);
+
+                return new Result([
+                    'Count' => 1,
+                    'Items' => [
+                        [
+                            'ViewerCode' => ['S' => 'code-1'],
+                            'SiriusUid'  => ['S' => '700000000047'],
+                        ],
+                    ],
+                ]);
+            },
+        ]);
+
+        $repo = new ViewerCodes($this->createMockedDynamoDbClient($handler), self::TABLE_NAME);
+
+        $result = $repo->getCodesByLpaIdAsync(new LpaUid('700000000047'))->wait();
+
+        $this->assertSame([['ViewerCode' => 'code-1', 'SiriusUid' => '700000000047']], $result);
+    }
+
+    #[Test]
+    public function it_should_get_no_codes_asynchronously_when_none_exist(): void
+    {
+        $handler = new MockHandler([new Result(['Count' => 0, 'Items' => []])]);
+
+        $repo = new ViewerCodes($this->createMockedDynamoDbClient($handler), self::TABLE_NAME);
+
+        $this->assertSame([], $repo->getCodesByLpaIdAsync(new LpaUid('700000000047'))->wait());
     }
 }

@@ -7,11 +7,13 @@ namespace App\DataAccess\DynamoDb;
 use App\DataAccess\Repository\UserLpaActorMapInterface;
 use Aws\DynamoDb\DynamoDbClient;
 use Aws\DynamoDb\Exception\DynamoDbException;
+use Aws\Result;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Exception;
+use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Log\LoggerInterface;
 use Ramsey\Uuid\Uuid;
 
@@ -33,17 +35,36 @@ class UserLpaActorMap implements UserLpaActorMapInterface
      */
     public function get(string $lpaActorToken): ?array
     {
-        $result = $this->client->getItem(
-            [
-                'TableName' => $this->userLpaActorTable,
-                'Key'       => [
-                    'Id' => [
-                        'S' => $lpaActorToken,
-                    ],
-                ],
-            ]
-        );
+        return $this->mapFromResult($lpaActorToken, $this->client->getItem($this->getQuery($lpaActorToken)));
+    }
 
+    /**
+     * @inheritDoc
+     */
+    public function getAsync(string $lpaActorToken): PromiseInterface
+    {
+        return $this->client
+            ->getItemAsync($this->getQuery($lpaActorToken))
+            ->then(fn (Result $result): ?array => $this->mapFromResult($lpaActorToken, $result));
+    }
+
+    private function getQuery(string $lpaActorToken): array
+    {
+        return [
+            'TableName' => $this->userLpaActorTable,
+            'Key'       => [
+                'Id' => [
+                    'S' => $lpaActorToken,
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @throws Exception
+     */
+    private function mapFromResult(string $lpaActorToken, Result $result): ?array
+    {
         $codeData = $this->getData($result, ['Added']);
 
         $codeData = !empty($codeData) ? $codeData : null;
