@@ -30,7 +30,6 @@ class AccountContext implements Context
     private const string ONE_LOGIN_SERVICE_AUTHENTICATE      = 'OneLoginService::authenticate';
     private const string ONE_LOGIN_SERVICE_CALLBACK          = 'OneLoginService::callback';
     private const string ONE_LOGIN_SERVICE_LOGOUT            = 'OneLoginService::logout';
-    private const string VIEWER_CODE_SERVICE_GET_SHARE_CODES = 'ViewerCodeService::getShareCodes';
     private const string SYSTEM_MESSAGE_SERVICE_GET_MESSAGES = 'SystemMessageService::getMessages';
 
     private string $userEmail;
@@ -656,15 +655,6 @@ class AccountContext implements Context
                 self::LPA_SERVICE_GET_LPAS
             )
         );
-        foreach ($dashboardLPAs as $lpa) {
-            $this->apiFixtures->append(
-                ContextUtilities::newResponse(
-                    StatusCodeInterface::STATUS_OK,
-                    json_encode([]),
-                    self::VIEWER_CODE_SERVICE_GET_SHARE_CODES
-                )
-            );
-        }
 
         $this->apiFixtures->append(
             ContextUtilities::newResponse(

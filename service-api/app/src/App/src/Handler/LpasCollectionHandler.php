@@ -11,10 +11,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
-/**
- * @codeCoverageIgnore
- */
-class LpasCollectionHandler implements RequestHandlerInterface
+final class LpasCollectionHandler implements RequestHandlerInterface
 {
     public function __construct(
         private LpaManagerInterface $lpaManager,
@@ -28,9 +25,17 @@ class LpasCollectionHandler implements RequestHandlerInterface
      */
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        $user = $request->getAttribute('actor-id');
+        $user            = $request->getAttribute('actor-id');
+        $withViewerCodes = filter_var(
+            $request->getQueryParams()['withViewerCodes'] ?? false,
+            FILTER_VALIDATE_BOOL,
+        );
 
-        $result = $this->lpaManager->getAllActiveForUser($user, $request->getAttribute('actor-session'));
+        $result = $this->lpaManager->getAllActiveForUser(
+            $user,
+            $request->getAttribute('actor-session'),
+            $withViewerCodes,
+        );
 
         return new JsonResponse($result);
     }
