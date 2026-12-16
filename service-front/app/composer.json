@@ -48,7 +48,7 @@
         "elie29/zend-phpdi-config": "^10.0",
         "eventsauce/object-hydrator": "^1.4",
         "friendsofphp/proxy-manager-lts": "^1.0",
-        "guzzlehttp/guzzle": "7.17.0",
+        "guzzlehttp/guzzle": "8.6.0",
         "guzzlehttp/psr7": "2.13.6",
         "laminas/laminas-component-installer": "^3.0.0",
         "laminas/laminas-config-aggregator": "^1.0",
