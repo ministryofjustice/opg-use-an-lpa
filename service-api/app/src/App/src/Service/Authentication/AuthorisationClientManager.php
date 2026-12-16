@@ -22,6 +22,10 @@ class AuthorisationClientManager
 {
     public const CACHE_TTL = 3600;
 
+    /**
+     * @psalm-param non-empty-string $clientId
+     * @psalm-param non-empty-string $clientDiscoveryEndpoint
+     */
     public function __construct(
         private string $clientId,
         private string $clientDiscoveryEndpoint,
@@ -60,8 +64,9 @@ class AuthorisationClientManager
 
         $clientMetadata = ClientMetadata::fromArray(
             [
-                'client_id'                  => $this->clientId,
-                'token_endpoint_auth_method' => 'private_key_jwt',
+                'client_id'                    => $this->clientId,
+                'token_endpoint_auth_method'   => 'private_key_jwt',
+                'id_token_signed_response_alg' => 'ES256',
             ],
         );
 
