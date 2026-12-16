@@ -52,8 +52,7 @@ interface ViewerCodeActivityInterface
      * Asynchronous version of {@see ViewerCodeActivityInterface::getStatusesForViewerCodes()}. The status of each
      * code is queried concurrently.
      *
-     * @param array $viewerCodes
-     * @psalm-param ViewerCode[] $viewerCodes
+     * @param array ViewerCode[] $viewerCodes
      * @return PromiseInterface Fulfilled with ViewerCodeWithActivity arrays, preserving the given keys
      */
     public function getStatusesForViewerCodesAsync(array $viewerCodes): PromiseInterface;
