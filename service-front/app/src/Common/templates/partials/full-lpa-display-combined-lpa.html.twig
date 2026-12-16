@@ -15,7 +15,7 @@
                         {% endif %}
                     </h1>
                     <div class="govuk-panel__body govuk-!-font-size-24">
-                        {% if lpa.cancellationDate is not null %}
+                        {% if lpa.cancellationDate is defined and lpa.cancellationDate is not null %}
                             <strong>{% trans with {'%cancellationDate%': lpa_date(lpa.cancellationDate)} %}view-lpa.summary-combined.value-cancelled-on{% notes %}Contains the %cancellationDate% placeholder for the date the LPA was cancelled. Preserve the placeholder when translating.{% endtrans %}</strong>
                         {% endif %}
                 {% else %}

@@ -31,6 +31,8 @@ RUN apt-get update && \
         libsqlite3-0=3.46.1-7+deb13u2 \
         perl-base=5.40.1-6+deb13u1 \
         gzip=1.13-1+deb13u1 \
+        passwd=1:4.17.5-0+deb13u1 \
+        login.defs=1:4.17.5-0+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy the runtime dependencies from the builder stage.

@@ -35,6 +35,22 @@ resource "aws_vpc_endpoint_policy" "ecr" {
         ]
       },
       {
+        "Sid" : "AllowGuardDutyAgentPull",
+        "Effect" : "Allow",
+        "Principal" : {
+          "AWS" : "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+        },
+        "Action" : [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:BatchGetImage"
+        ],
+        "Resource" : [
+          "arn:aws:ecr:eu-west-1:694911143906:repository/aws-guardduty-agent-fargate",
+          "arn:aws:ecr:eu-west-2:892757235363:repository/aws-guardduty-agent-fargate"
+        ]
+      },
+      {
         "Sid" : "AllowGetAuthToken",
         "Effect" : "Allow",
         "Principal" : {
