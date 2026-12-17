@@ -254,6 +254,7 @@ class CheckAccessCodesTest extends TestCase
         $this->assertEquals($result[0]['ActorId'], $trustCorporationUID);
         $this->assertEquals($result[0]['CreatedBy'], $trustCorporationCompanyName);
     }
+
     #[Test]
     public function it_should_not_set_created_by_when_nothing_matches(): void
     {
@@ -279,8 +280,7 @@ class CheckAccessCodesTest extends TestCase
             $this->loggerProphecy
         );
 
-        $result                      = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
         $this->assertArrayNotHasKey('CreatedBy', $result);
-
     }
 }
