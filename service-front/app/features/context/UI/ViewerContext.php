@@ -335,7 +335,7 @@ class ViewerContext implements Context
 
         //PDF service assertions
         $request = $this->apiFixtures->getLastRequest();
-        Assert::assertStringStartsWith('<!DOCTYPE html>', $request->getBody()->getContents());
+        Assert::assertStringContainsString('<!DOCTYPE html>', $request->getBody()->getContents());
     }
 
     #[When('/^I choose to download a document version of the LPA second time$/')]

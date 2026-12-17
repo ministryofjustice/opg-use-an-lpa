@@ -305,7 +305,7 @@ locals {
       },
       {
         name  = "PDF_SERVICE_URL",
-        value = "http://${local.pdf_service_fqdn}:8000"
+        value = "http://${local.gotenberg_service_fqdn}:8000"
       },
       {
         name  = "SESSION_EXPIRES",
