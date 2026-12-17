@@ -112,5 +112,4 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
 
         return $form;
     }
-
 }

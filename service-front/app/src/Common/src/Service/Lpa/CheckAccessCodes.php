@@ -24,12 +24,10 @@ final class CheckAccessCodes
     public function __invoke(string $actorLpaToken, Lpa|CombinedLpa $lpa): ?ArrayObject
     {
         $shareCodes = $this->viewerCodeService->getShareCodes($actorLpaToken, false);
-        if (!isset($shareCodes['ActorId'])) {
-            return $shareCodes;
-        }
         foreach ($shareCodes as $key => $code) {
             $shareCodes[$key] = $this->resolveCodeCreator($lpa, $shareCodes[$key]);
         }
+        return $shareCodes;
     }
 
     private function resolveCodeCreator(Lpa|CombinedLpa $lpa, array $code): array

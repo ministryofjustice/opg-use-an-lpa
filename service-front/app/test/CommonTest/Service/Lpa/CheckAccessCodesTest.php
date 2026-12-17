@@ -23,8 +23,9 @@ use function PHPUnit\Framework\assertTrue;
 #[CoversClass(CheckAccessCodes::class)]
 class CheckAccessCodesTest extends TestCase
 {
-    private CaseActor $actor;
+    private CaseActor $donor;
     private array $attorneys;
+    private array $trustCorporations;
     private string $actorLpaToken;
     private ApiClient&MockObject $apiClientProphecy;
     private LoggerInterface&MockObject $loggerProphecy;
@@ -41,23 +42,31 @@ class CheckAccessCodesTest extends TestCase
         $this->loggerProphecy    = $this->createMock(LoggerInterface::class);
 
         $this->actorLpaToken = '0123-01-01-01-012345';
-        $this->actor         = new CaseActor();
-        $this->actor->setId(2222);
-        $this->actor->setUId('700000000997');
-        $this->actor->setFirstname('Firstname');
-        $this->actor->setSurname('Surname');
+
+        $this->donor = new CaseActor();
+        $this->donor->setId(2222);
+        $this->donor->setUId('700000000997');
+        $this->donor->setFirstname('Firstname');
+        $this->donor->setSurname('Surname');
 
         $this->attorneys[0] = new CaseActor();
+        $this->attorneys[0] ->setId(2567);
         $this->attorneys[0]->setUId('93458976');
         $this->attorneys[0]->setFirstname('Barbara');
         $this->attorneys[0]->setSurname('Test');
 
+        $this->trustCorporations[0] = new CaseActor();
+        $this->trustCorporations[0] ->setId(4567);
+        $this->trustCorporations[0]->setUId('700000000119');
+        $this->trustCorporations[0]->setFirstname('Test1');
+        $this->trustCorporations[0]->setSurname('Corp');
+
         $this->lpa = new Lpa();
         $this->lpa->setId(1111);
         $this->lpa->setUId('700000001111');
-        $this->lpa->setDonor($this->actor);
+        $this->lpa->setDonor($this->donor);
         $this->lpa->setAttorneys($this->attorneys);
-       // $this->lpa->setTrustCorporations($this->actor);
+        $this->lpa->setTrustCorporations($this->trustCorporations);
         $this->lpa->setCaseSubtype('pfa');
     }
 
@@ -211,5 +220,67 @@ class CheckAccessCodesTest extends TestCase
         $result      = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
         $this->assertEquals($result[0]['ActorId'], $attorneyUID);
         $this->assertEquals($result[0]['CreatedBy'], $this->shareCodes[0]['CreatedBy']);
+    }
+
+    #[Test]
+    public function it_should_resolve_a_trust_corporation(): void
+    {
+        $this->shareCodes        = new ArrayObject(
+            [
+                0 => [
+                    'ActorId'      => 700000000119,
+                    'CreatedBy'    => 'Test1' . ' ' . 'Corp',
+                    'Added'        => '2020-09-16 22:00:00',
+                    'ViewerCode'   => 'ABCD',
+                    'Organisation' => 'TestOrg1',
+                ],
+            ]
+        );
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $trustCorporation            = $this->lpa->getTrustCorporations();
+        $trustCorporationUID         = $trustCorporation[0]->getUID();
+        $trustCorporationCompanyName = $trustCorporation[0]->getCompanyName();
+        $result                      = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+        $this->assertEquals($result[0]['ActorId'], $trustCorporationUID);
+        $this->assertEquals($result[0]['CreatedBy'], $trustCorporationCompanyName);
+    }
+    #[Test]
+    public function it_should_not_set_created_by_when_nothing_matches(): void
+    {
+        $this->shareCodes        = new ArrayObject(
+            [
+                0 => [
+                    'ActorId'      => 234567,
+                    'CreatedBy'    => 'Test1' . ' ' . 'Corp',
+                    'Added'        => '2020-09-16 22:00:00',
+                    'ViewerCode'   => 'ABCD',
+                    'Organisation' => 'TestOrg1',
+                ],
+            ]
+        );
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result                      = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+        $this->assertArrayNotHasKey('CreatedBy', $result);
+
     }
 }
