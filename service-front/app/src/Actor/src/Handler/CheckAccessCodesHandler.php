@@ -35,7 +35,6 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
         LoggerInterface $logger,
         private CheckAccessCodes $checkAccessCodes,
         private LpaService $lpaService,
-        private ViewerCodeService $viewerCodeService,
         private FeatureEnabled $featureEnabled,
     ) {
         parent::__construct($renderer, $urlHelper, $logger);
@@ -69,10 +68,7 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
          */
         $lpa = $lpaData->lpa;
 
-        $shareCodes = $this->viewerCodeService->getShareCodes(
-            $actorLpaToken,
-            false
-        );
+        $shareCodes = ($this->checkAccessCodes)($actorLpaToken, $lpa);
 
         foreach ($shareCodes as $key => $code) {
             if (
@@ -82,8 +78,6 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
             ) {
                 $shareCodes[$key]['form'] = $this->createCancelCodeForm($request, $actorLpaToken, $code);
             }
-
-            $shareCodes[$key] = $this->resolveCodeCreator($lpa, $shareCodes[$key]);
         }
 
         $templateName = 'actor::check-access-codes';
@@ -119,77 +113,4 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
         return $form;
     }
 
-    private function resolveCodeCreator(Lpa|CombinedLpa $lpa, array $code): array
-    {
-        if (!isset($code['ActorId'])) {
-            return $code;
-        }
-
-        $this->logger->debug(
-            'Resolved actor id to {type}:{actor_id}',
-            [
-                'actor_id' => $code['ActorId'],
-                'type'     => gettype($code['ActorId']),
-            ]
-        );
-
-        $donor = $lpa->getDonor();
-
-        if ($donor !== null) {
-            $this->logger->debug(
-                'Donor Id is {type}:{donor_id}',
-                [
-                    'donor_id' => $donor->getUId(),
-                    'type'     => gettype($donor->getUId()),
-                ]
-            );
-
-            if ($this->idMatch($donor, $code)) {
-                $code['CreatedBy'] = ($donor->getFirstname() ?? '') . ' ' . ($donor->getSurname() ?? '');
-            }
-        }
-
-        foreach ($lpa->getAttorneys() as $attorney) {
-            $this->logger->debug(
-                'Attorney Id is {type}:{attorney_id}',
-                [
-                    'attorney_id' => $attorney->getUId(),
-                    'type'        => gettype($attorney->getUId()),
-                ]
-            );
-
-            if ($this->idMatch($attorney, $code)) {
-                $code['CreatedBy'] = ($attorney->getFirstname() ?? '') . ' ' . ($attorney->getSurname() ?? '');
-            }
-        }
-
-        foreach ($lpa->getTrustCorporations() as $trustCorporation) {
-            $this->logger->debug(
-                'Looking for attorney id {type}:{attorney_id} in Trust Corporations',
-                [
-                    'attorney_id' => $trustCorporation->getUId(),
-                    'type'        => gettype($trustCorporation->getUId()),
-                ]
-            );
-
-            if ($this->idMatch($trustCorporation, $code)) {
-                $code['CreatedBy'] = $trustCorporation->getCompanyName();
-            }
-        }
-
-        $this->logger->debug(
-            'Created by resolved to {actor_name}',
-            [
-                'actor_name' => $code['CreatedBy'] ?? 'NULL',
-            ]
-        );
-
-        return $code;
-    }
-
-    private function idMatch(CaseActor|Person $actor, array $code): bool
-    {
-            return $actor->getId() === $code['ActorId']
-            || intval($actor->getUId()) === $code['ActorId'];
-    }
 }
