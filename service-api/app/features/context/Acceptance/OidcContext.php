@@ -22,6 +22,8 @@ use BehatTest\Context\BaseAcceptanceContextTrait;
 use BehatTest\Context\SetupEnv;
 use Closure;
 use DateTimeImmutable;
+use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
 use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Psr7\Response;
 use Jose\Component\Core\AlgorithmManager;
@@ -511,7 +513,17 @@ class OidcContext implements Context
         $this->ui->getSession()->setRequestHeader('User-Session', $this->cachedSessionId);
 
         foreach ([$this->cachedSessionId, $this->cachedSessionId . '-other'] as $sessionId) {
-            $cache->lookup([$this->cachedLpaUid], $sessionId, static fn (): array => [$lpa]);
+            $cache
+                ->lookupAsync(
+                    [$this->cachedLpaUid],
+                    $sessionId,
+                    static function (array $uids, callable $onLpa) use ($lpa): PromiseInterface {
+                        $onLpa($lpa);
+
+                        return Create::promiseFor([$lpa]);
+                    },
+                )
+                ->wait();
         }
     }
 
@@ -521,16 +533,20 @@ class OidcContext implements Context
         $cache = $this->base->container->get(SessionLpaCache::class);
 
         try {
-            Assert::assertSame([], $cache->lookup(
-                [$this->cachedLpaUid],
-                $this->cachedSessionId,
-                static fn (): array => [],
-            ));
-            Assert::assertCount(1, $cache->lookup(
-                [$this->cachedLpaUid],
-                $this->cachedSessionId . '-other',
-                static fn (): array => [],
-            ));
+            $noLookup = static fn (): PromiseInterface => Create::promiseFor([]);
+
+            Assert::assertSame(
+                [],
+                $cache
+                    ->lookupAsync([$this->cachedLpaUid], $this->cachedSessionId, $noLookup)
+                    ->wait(),
+            );
+            Assert::assertCount(
+                1,
+                $cache
+                    ->lookupAsync([$this->cachedLpaUid], $this->cachedSessionId . '-other', $noLookup)
+                    ->wait(),
+            );
         } finally {
             $cache->invalidateSession($this->cachedSessionId);
             $cache->invalidateSession($this->cachedSessionId . '-other');

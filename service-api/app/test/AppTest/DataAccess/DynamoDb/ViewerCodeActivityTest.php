@@ -5,17 +5,23 @@ declare(strict_types=1);
 namespace AppTest\DataAccess\DynamoDb;
 
 use App\DataAccess\DynamoDb\ViewerCodeActivity;
+use Aws\CommandInterface;
 use Aws\DynamoDb\DynamoDbClient;
+use Aws\MockHandler;
+use Aws\Result;
 use DateTime;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
 
+#[CoversClass(ViewerCodeActivity::class)]
 class ViewerCodeActivityTest extends TestCase
 {
     use GenerateAwsResultTrait;
+    use MockedDynamoDbClientTrait;
     use ProphecyTrait;
 
     private const TABLE_NAME = 'test-table-name';
@@ -158,5 +164,57 @@ class ViewerCodeActivityTest extends TestCase
 
         $this->assertEquals($testCodes[0]['ViewerCode'], $result[0]['ViewerCode']);
         $this->assertEquals(false, $result[0]['Viewed']);
+    }
+
+    #[Test]
+    public function it_should_get_statuses_for_viewer_codes_asynchronously(): void
+    {
+        $handler = new MockHandler([
+            function (CommandInterface $command): Result {
+                $this->assertSame(self::TABLE_NAME, $command['TableName']);
+                $this->assertSame(['S' => 'viewed-code'], $command['ExpressionAttributeValues'][':code']);
+
+                return new Result([
+                    'Count' => 1,
+                    'Items' => [
+                        [
+                            'ViewerCode' => ['S' => 'viewed-code'],
+                            'ViewedBy'   => ['S' => 'Bank'],
+                        ],
+                    ],
+                ]);
+            },
+            function (CommandInterface $command): Result {
+                $this->assertSame(['S' => 'unviewed-code'], $command['ExpressionAttributeValues'][':code']);
+
+                return new Result(['Count' => 0, 'Items' => []]);
+            },
+        ]);
+
+        $repo = new ViewerCodeActivity($this->createMockedDynamoDbClient($handler), self::TABLE_NAME);
+
+        $result = $repo->getStatusesForViewerCodesAsync([
+            'first'  => ['ViewerCode' => 'viewed-code'],
+            'second' => ['ViewerCode' => 'unviewed-code'],
+        ])->wait();
+
+        $this->assertSame(
+            [
+                'first'  => [
+                    'ViewerCode' => 'viewed-code',
+                    'Viewed'     => [
+                        [
+                            'ViewerCode' => 'viewed-code',
+                            'ViewedBy'   => 'Bank',
+                        ],
+                    ],
+                ],
+                'second' => [
+                    'ViewerCode' => 'unviewed-code',
+                    'Viewed'     => false,
+                ],
+            ],
+            $result,
+        );
     }
 }

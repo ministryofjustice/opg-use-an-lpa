@@ -30,6 +30,18 @@ use Psr\Log\LoggerInterface;
 #[UsesClass(ApiException::class)]
 final class PdfServiceTest extends TestCase
 {
+    private const array RENDER_OPTIONS = [
+        'paperWidth'        => '210mm',
+        'paperHeight'       => '297.2mm',
+        'marginTop'         => '0',
+        'marginBottom'      => '0',
+        'marginLeft'        => '0',
+        'marginRight'       => '0',
+        'preferCssPageSize' => 'false',
+        'printBackground'   => 'true',
+        'emulatedMediaType' => 'screen',
+    ];
+
     private TemplateRendererInterface&MockObject $renderer;
     private ClientInterface&MockObject $client;
     private LoggerInterface&MockObject $logger;
@@ -55,38 +67,64 @@ final class PdfServiceTest extends TestCase
     #[Test]
     public function it_returns_a_stream_when_given_an_lpa_without_images(): void
     {
-        $lpa = new Lpa();
-        $this->renderer->expects(self::once())->method('render')->with(
-            'viewer::download-lpa',
-            [
-                'lpa'       => $lpa,
-                'pdfStyles' => 'pdf styles',
-            ],
-        )->willReturn('<html></html>');
+        $lpa      = new Lpa();
+        $html     = '<!DOCTYPE html><html><head></head><body><p>LPA</p></body></html>';
         $response = new Response(200, [], 'PDF content');
-        $this->client->expects(self::once())->method('sendRequest')->with(self::callback(
-            static function (RequestInterface $request): bool {
-                self::assertSame('POST', $request->getMethod());
-                self::assertSame('http://pdf-service:8080/generate-pdf', (string) $request->getUri());
-                self::assertSame('<html></html>', (string) $request->getBody());
-                self::assertSame([
-                    'Host'               => ['pdf-service:8080'],
-                    'Content-Type'       => ['text/html'],
-                    'Strip-Anchor-Tags'  => ['true'],
-                    'Print-Background'   => ['true'],
-                    'Emulate-Media-Type' => ['screen'],
-                ], $request->getHeaders());
 
-                return true;
-            },
-        ))->willReturn($response);
-        $this->logger->expects(self::once())->method('notice')->with(
-            'Successfully generated PDF and presented for download {code}',
-            [
-                'event_code' => EventCodes::DOWNLOAD_SUMMARY,
-                'code'       => 200,
-            ],
-        );
+        $this->renderer
+            ->expects(self::once())
+            ->method('render')
+            ->with(
+                'viewer::download-lpa',
+                [
+                    'lpa'       => $lpa,
+                    'pdfStyles' => 'pdf styles',
+                ],
+            )
+            ->willReturn($html);
+
+        $this->client
+            ->expects(self::once())
+            ->method('sendRequest')
+            ->with(self::callback(
+                static function (RequestInterface $request) use ($html): bool {
+                    self::assertSame('POST', $request->getMethod());
+                    self::assertSame(
+                        'http://pdf-service:8080/forms/chromium/convert/html',
+                        (string) $request->getUri(),
+                    );
+                    self::assertMatchesRegularExpression(
+                        '/^multipart\/form-data; boundary="[^"]+"$/',
+                        $request->getHeaderLine('Content-Type'),
+                    );
+
+                    $body = (string) $request->getBody();
+
+                    self::assertStringContainsString('name="files"; filename="index.html"', $body);
+                    self::assertStringContainsString($html, $body);
+
+                    foreach (self::RENDER_OPTIONS as $field => $value) {
+                        self::assertMatchesRegularExpression(
+                            sprintf('/name="%s"\r\n(?:[^\r\n]+\r\n)*\r\n%s\r\n/', $field, preg_quote($value, '/')),
+                            $body,
+                        );
+                    }
+
+                    return true;
+                },
+            ))
+            ->willReturn($response);
+
+        $this->logger
+            ->expects(self::once())
+            ->method('notice')
+            ->with(
+                'Successfully generated PDF and presented for download {code}',
+                [
+                    'event_code' => EventCodes::DOWNLOAD_SUMMARY,
+                    'code'       => 200,
+                ],
+            );
 
         self::assertSame($response->getBody(), $this->service->getLpaAsPdf($lpa));
     }
@@ -127,6 +165,34 @@ final class PdfServiceTest extends TestCase
         $this->logger->expects(self::once())->method('notice');
 
         self::assertSame($response->getBody(), $this->service->getLpaAsPdf($lpa));
+    }
+
+    #[Test]
+    public function it_should_strip_anchor_hrefs_before_sending_html(): void
+    {
+        $this->renderer
+            ->expects(self::once())
+            ->method('render')
+            ->willReturn('<html><body><a href="https://example.com" class="link">Link</a></body></html>');
+
+        $this->client
+            ->expects(self::once())
+            ->method('sendRequest')
+            ->with(self::callback(
+                static function (RequestInterface $request): bool {
+                    $body = (string) $request->getBody();
+
+                    self::assertStringNotContainsString('href=', $body);
+                    self::assertStringContainsString('<a class="link">Link</a>', $body);
+
+                    return true;
+                },
+            ))
+            ->willReturn(new Response(200));
+
+        $this->logger->expects(self::once())->method('notice');
+
+        $this->service->getLpaAsPdf(new Lpa());
     }
 
     #[Test]
