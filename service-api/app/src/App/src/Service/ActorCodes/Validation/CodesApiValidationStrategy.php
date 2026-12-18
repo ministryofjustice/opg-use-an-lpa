@@ -8,7 +8,6 @@ use App\DataAccess\ApiGateway\ActorCodes;
 use App\DataAccess\Repository\Response\ActorCodeIsValid;
 use App\Exception\ActorCodeMarkAsUsedException;
 use App\Exception\ActorCodeValidationException;
-use App\Service\ActorCodes\CodeValidationStrategyInterface;
 use App\Service\Lpa\LpaManagerInterface;
 use App\Service\Lpa\ResolveActor;
 use App\Value\LpaUid;
@@ -16,7 +15,7 @@ use ParagonIE\HiddenString\HiddenString;
 use Psr\Log\LoggerInterface;
 use Exception;
 
-class CodesApiValidationStrategy implements CodeValidationStrategyInterface
+class CodesApiValidationStrategy
 {
     public function __construct(
         private ActorCodes $actorCodesApi,

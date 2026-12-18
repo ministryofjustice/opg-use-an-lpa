@@ -125,7 +125,6 @@ final class ConfigProvider
                 DataAccess\ApiGateway\PaperVerificationCodes::class           => DataAccess\ApiGateway\PaperVerificationCodesFactory::class,
 
                 // Code Validation
-                Service\ActorCodes\CodeValidationStrategyInterface::class     => Service\ActorCodes\CodeValidationStrategyFactory::class,
                 DataAccess\ApiGateway\ActorCodes::class                       => DataAccess\ApiGateway\ActorCodesFactory::class,
 
                 // Reflection Based Object Hydrations
