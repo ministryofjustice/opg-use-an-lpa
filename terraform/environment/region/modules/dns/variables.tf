@@ -25,12 +25,6 @@ variable "create_alarm" {
   default     = false
 }
 
-variable "sns_topic_arn" {
-  description = "SNS topic ARN to notify when the health check alarm changes state"
-  type        = string
-  default     = null
-}
-
 variable "dns_namespace_env" {
   description = "The environment name of the DNS namespace"
   type        = string
@@ -66,4 +60,16 @@ variable "create_block_email_records" {
   description = "Create the SPF and DMARC records to block all emails from being sent from this domain."
   type        = bool
   default     = false
+}
+
+variable "health_check_fqdn" {
+  description = "Hostname for Route53 health checks when the DNS record redirects"
+  type        = string
+  default     = null
+}
+
+variable "health_check_sns_topic" {
+  description = "The SNS topic ARN for health check notifications"
+  type        = string
+  default     = null
 }
