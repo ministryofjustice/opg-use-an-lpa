@@ -61,3 +61,15 @@ variable "create_block_email_records" {
   type        = bool
   default     = false
 }
+
+variable "health_check_fqdn" {
+  description = "Hostname for Route53 health checks when the DNS record redirects"
+  type        = string
+  default     = null
+}
+
+variable "health_check_sns_topic" {
+  description = "The SNS topic ARN for health check notifications"
+  type        = string
+  default     = null
+}
