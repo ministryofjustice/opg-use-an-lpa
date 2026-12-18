@@ -26,8 +26,8 @@ final class CheckAccessCodes
     {
         $shareCodes = $this->viewerCodeService->getShareCodes($actorLpaToken, false);
         foreach ($shareCodes as $key => $code) {
-            $shareCodes[$key]    = $this->resolveCodeCreator($lpa, $shareCodes[$key]);
-            $code['Cancellable'] = $this->isCancellable($shareCodes[$key], $actorLpaToken);
+            $shareCodes[$key]                = $this->resolveCodeCreator($lpa, $shareCodes[$key]);
+            $shareCodes[$key]['Cancellable'] = $this->isCancellable($shareCodes[$key], $actorLpaToken);
         }
         return $shareCodes;
     }
