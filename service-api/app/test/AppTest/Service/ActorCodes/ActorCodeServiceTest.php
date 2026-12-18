@@ -12,7 +12,7 @@ use App\Entity\Sirius\SiriusLpaAttorney;
 use App\Exception\ActorCodeMarkAsUsedException;
 use App\Exception\ActorCodeValidationException;
 use App\Service\ActorCodes\ActorCodeService;
-use App\Service\ActorCodes\Validation\CodesApiValidationStrategy;
+use App\Service\ActorCodes\CodesApiValidationStrategy;
 use App\Service\Lpa\LpaManagerInterface;
 use App\Service\Lpa\ResolveActor;
 use App\Service\Lpa\ResolveActor\ActorType;

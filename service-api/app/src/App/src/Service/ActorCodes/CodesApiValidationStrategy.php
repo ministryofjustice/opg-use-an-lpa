@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service\ActorCodes\Validation;
+namespace App\Service\ActorCodes;
 
 use App\DataAccess\ApiGateway\ActorCodes;
 use App\DataAccess\Repository\Response\ActorCodeIsValid;
