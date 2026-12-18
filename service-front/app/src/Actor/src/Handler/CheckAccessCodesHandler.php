@@ -14,7 +14,6 @@ use Common\Handler\{AbstractHandler, CsrfGuardAware, SessionAware, Traits\CsrfGu
 use Common\Service\Features\FeatureEnabled;
 use Common\Service\Lpa\{LpaService, ViewerCodeService};
 use Common\Service\Lpa\CheckAccessCodes;
-use DateTime;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Mezzio\Helper\UrlHelper;
 use Mezzio\Template\TemplateRendererInterface;
@@ -71,11 +70,7 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
         $shareCodes = ($this->checkAccessCodes)($actorLpaToken, $lpa);
 
         foreach ($shareCodes as $key => $code) {
-            if (
-                new DateTime($code['Expires']) >= (new DateTime('now'))->setTime(23, 59, 59)
-                && !array_key_exists('Cancelled', $code)
-                && $actorLpaToken === $code['UserLpaActor']
-            ) {
+            if ($code['Cancellable']) {
                 $shareCodes[$key]['form'] = $this->createCancelCodeForm($request, $actorLpaToken, $code);
             }
         }

@@ -17,6 +17,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ArrayObject;
+use DateTime;
 
 use function PHPUnit\Framework\assertTrue;
 
@@ -24,7 +25,11 @@ use function PHPUnit\Framework\assertTrue;
 class CheckAccessCodesTest extends TestCase
 {
     private CaseActor $donor;
+
+    /** @var CaseActor[] */
     private array $attorneys;
+
+    /** @var CaseActor[] */
     private array $trustCorporations;
     private string $actorLpaToken;
     private ApiClient&MockObject $apiClientProphecy;
@@ -81,6 +86,8 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
@@ -138,6 +145,8 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
@@ -168,6 +177,8 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
@@ -200,6 +211,8 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
@@ -233,6 +246,8 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
@@ -266,6 +281,8 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
@@ -282,5 +299,177 @@ class CheckAccessCodesTest extends TestCase
 
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
         $this->assertArrayNotHasKey('CreatedBy', $result);
+    }
+
+    #[Test]
+    public function returns_cancellable_code_as_true_when_the_sharecode_expires_in_the_future_for_the_same_ActorToken(): void
+    {
+        $this->shareCodes        = new ArrayObject(
+            [
+                0 => [
+                    'ActorId'      => 700000001111,
+                    'CreatedBy'    => 'John' . ' ' . 'Will',
+                    'Added'        => '2020-09-16 22:00:00',
+                    'ViewerCode'   => 'ABCD',
+                    'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
+                    'Cancellable'  => true,
+                ],
+            ]
+        );
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+
+        $this->assertArrayHasKey('Cancellable', $result[0]);
+        $this->assertEquals($result[0]['Cancellable'], true);
+    }
+
+    #[Test]
+    public function returns_cancellable_code_as_false_when_the_sharecode_expired_yesterday(): void
+    {
+        $this->shareCodes        = new ArrayObject(
+            [
+                0 => [
+                    'ActorId'      => 700000001111,
+                    'CreatedBy'    => 'John' . ' ' . 'Will',
+                    'Added'        => '2020-09-16 22:00:00',
+                    'ViewerCode'   => 'ABCD',
+                    'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('-1 day'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
+                    'Cancellable'  => false,
+                ],
+            ]
+        );
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+
+        $this->assertArrayHasKey('Cancellable', $result[0]);
+        $this->assertEquals($result[0]['Cancellable'], false);
+    }
+
+    #[Test]
+    public function returns_cancellable_code_as_false_when_the_sharecode_has_already_a_cancelled_key(): void
+    {
+        $this->shareCodes        = new ArrayObject(
+            [
+                0 => [
+                    'ActorId'      => 700000001111,
+                    'CreatedBy'    => 'John' . ' ' . 'Will',
+                    'Added'        => '2020-09-16 22:00:00',
+                    'ViewerCode'   => 'ABCD',
+                    'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('-1 day'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
+                    'Cancelled'    => true,
+                    'Cancellable'  => false,
+                ],
+            ]
+        );
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+
+        $this->assertArrayHasKey('Cancellable', $result[0]);
+        $this->assertEquals($result[0]['Cancellable'], false);
+    }
+
+    #[Test]
+    public function returns_cancellable_code_as_false_when_the_sharecode_UserLpaActor_is_a_different_token(): void
+    {
+        $this->shareCodes        = new ArrayObject(
+            [
+                0 => [
+                    'ActorId'      => 700000001111,
+                    'CreatedBy'    => 'John' . ' ' . 'Will',
+                    'Added'        => '2020-09-16 22:00:00',
+                    'ViewerCode'   => 'ABCD',
+                    'Organisation' => 'TestOrg1',
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
+                    'UserLpaActor' => '0123-01-01-01-012345',
+                    'Cancellable'  => false,
+                ],
+            ]
+        );
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+
+        $this->assertArrayHasKey('Cancellable', $result[0]);
+        $this->assertEquals($result[0]['Cancellable'], false);
+    }
+
+    #[Test]
+    public function returns_cancellable_code_as_true_when_the_sharecode_expires_end_of_today(): void
+    {
+        $endOfToday              = (new DateTime('now'))->setTime(23, 59, 59)->format('c');
+        $this->shareCodes        = new ArrayObject(
+            [
+                0 => [
+                    'ActorId'      => 700000001111,
+                    'CreatedBy'    => 'John' . ' ' . 'Will',
+                    'Added'        => '2020-09-16 22:00:00',
+                    'ViewerCode'   => 'ABCD',
+                    'Organisation' => 'TestOrg1',
+                    'Expires'      => $endOfToday,
+                    'UserLpaActor' => '0123-01-01-01-012345',
+                    'Cancellable'  => true,
+                ],
+            ]
+        );
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+
+        $this->assertArrayHasKey('Cancellable', $result[0]);
+        $this->assertEquals($result[0]['Cancellable'], true);
     }
 }
