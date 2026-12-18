@@ -10,7 +10,9 @@ use App\Value\LpaUid;
 use Aws\DynamoDb\DynamoDbClient;
 use Aws\DynamoDb\Exception\DynamoDbException;
 use Aws\DynamoDb\Marshaler;
+use Aws\Result;
 use DateTime;
+use GuzzleHttp\Promise\PromiseInterface;
 
 class ViewerCodes implements ViewerCodesInterface
 {
@@ -38,23 +40,38 @@ class ViewerCodes implements ViewerCodesInterface
 
     public function getCodesByLpaId(LpaUid $lpaUid): array
     {
+        return $this->codesFromResult($this->client->query($this->codesByLpaIdQuery($lpaUid)));
+    }
+
+    public function getCodesByLpaIdAsync(LpaUid $lpaUid): PromiseInterface
+    {
+        return $this->client
+            ->queryAsync($this->codesByLpaIdQuery($lpaUid))
+            ->then(fn (Result $result): array => $this->codesFromResult($result));
+    }
+
+    private function codesByLpaIdQuery(LpaUid $lpaUid): array
+    {
         $marshaler = new Marshaler();
 
-        $result = $this->client->query([
+        return [
             'TableName'                 => $this->viewerCodesTable,
             'IndexName'                 => 'SiriusUidIndex',
             'KeyConditionExpression'    => 'SiriusUid = :uId',
             'ExpressionAttributeValues' => $marshaler->marshalItem([
                 ':uId' => $lpaUid->getLpaUid(),
             ]),
-        ]);
+        ];
+    }
 
+    private function codesFromResult(Result $result): array
+    {
         if ($result['Count'] !== 0) {
             return $this->getDataCollection($result);
-        } else {
-            //the user has not yet created any access codes
-            return [];
         }
+
+        //the user has not yet created any access codes
+        return [];
     }
 
     /**

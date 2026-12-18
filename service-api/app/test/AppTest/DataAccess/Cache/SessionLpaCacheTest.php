@@ -79,10 +79,10 @@ final class SessionLpaCacheTest extends TestCase
             ->with([$uid])
             ->willReturn([$uid => $lpa]);
 
-        $first = $this->sut->lookup([$uid], 'session-one', $lookup->lookup(...));
+        $first = $this->lookup($this->sut, [$uid], 'session-one', $lookup->lookup(...));
 
         $secondRequest = new SessionLpaCache($this->cacheFactory, $this->logger);
-        $second        = $secondRequest->lookup([$uid], 'session-one', $lookup->lookup(...));
+        $second        = $this->lookup($secondRequest, [$uid], 'session-one', $lookup->lookup(...));
 
         self::assertSame($lpa, $first[$uid]);
         self::assertSame($lpa->getData()::class, $second[$uid]->getData()::class);
@@ -106,9 +106,9 @@ final class SessionLpaCacheTest extends TestCase
             ->with([$uid])
             ->willReturn([$lpa]);
 
-        $this->sut->lookup([$uid], 'session-one', $lookup->lookup(...));
-        $this->sut->lookup([$uid], 'session-two', $lookup->lookup(...));
-        $this->sut->lookup([$uid], 'session-one', $lookup->lookup(...));
+        $this->lookup($this->sut, [$uid], 'session-one', $lookup->lookup(...));
+        $this->lookup($this->sut, [$uid], 'session-two', $lookup->lookup(...));
+        $this->lookup($this->sut, [$uid], 'session-one', $lookup->lookup(...));
 
         self::assertCount(2, array_filter($this->pool->getValues()));
 
@@ -131,10 +131,10 @@ final class SessionLpaCacheTest extends TestCase
             return array_intersect_key([$uidOne => $one, $uidTwo => $two], array_flip($uids));
         };
 
-        $this->sut->lookup([$uidOne, $uidOne], 'session', $lookup);
-        $result = $this->sut->lookup([$uidOne, $uidTwo, 'missing'], 'session', $lookup);
-        $this->sut->lookup([$uidOne, $uidTwo, 'missing'], 'session', $lookup);
-        $subset = $this->sut->lookup([$uidTwo], 'session', $lookup);
+        $this->lookup($this->sut, [$uidOne, $uidOne], 'session', $lookup);
+        $result = $this->lookup($this->sut, [$uidOne, $uidTwo, 'missing'], 'session', $lookup);
+        $this->lookup($this->sut, [$uidOne, $uidTwo, 'missing'], 'session', $lookup);
+        $subset = $this->lookup($this->sut, [$uidTwo], 'session', $lookup);
 
         self::assertSame([[$uidOne], [$uidTwo, 'missing'], ['missing']], $calls);
         self::assertEquals([$uidOne => $one, $uidTwo => $two], $result);
@@ -162,8 +162,8 @@ final class SessionLpaCacheTest extends TestCase
         $lookup = $this->createMock(LpasInterface::class);
         $lookup->expects($this->exactly(2))->method('lookup')->with([$uid])->willReturn([$lpa]);
 
-        self::assertSame([$lpa], $this->sut->lookup([$uid], $sessionId, $lookup->lookup(...)));
-        self::assertSame([$lpa], $this->sut->lookup([$uid], $sessionId, $lookup->lookup(...)));
+        self::assertSame([$lpa], $this->lookup($this->sut, [$uid], $sessionId, $lookup->lookup(...)));
+        self::assertSame([$lpa], $this->lookup($this->sut, [$uid], $sessionId, $lookup->lookup(...)));
     }
 
     #[Test]
@@ -174,7 +174,7 @@ final class SessionLpaCacheTest extends TestCase
         $lookup = $this->createMock(LpasInterface::class);
         $lookup->expects($this->never())->method('lookup');
 
-        self::assertSame([], $this->sut->lookup([], 'session', $lookup->lookup(...)));
+        self::assertSame([], $this->lookup($this->sut, [], 'session', $lookup->lookup(...)));
     }
 
     #[Test]
@@ -185,13 +185,13 @@ final class SessionLpaCacheTest extends TestCase
         $lookup = $this->createMock(LpasInterface::class);
         $lookup->expects($this->exactly(2))->method('lookup')->willReturn([$lpa]);
 
-        $this->sut->lookup([$uid], 'session', $lookup->lookup(...));
+        $this->lookup($this->sut, [$uid], 'session', $lookup->lookup(...));
 
         $key  = array_key_first($this->pool->getValues());
         $item = $this->pool->getItem($key);
         $this->pool->save($item->expiresAfter(-1));
 
-        self::assertSame([$uid => $lpa], $this->sut->lookup([$uid], 'session', $lookup->lookup(...)));
+        self::assertSame([$uid => $lpa], $this->lookup($this->sut, [$uid], 'session', $lookup->lookup(...)));
     }
 
     #[Test]
@@ -214,7 +214,7 @@ final class SessionLpaCacheTest extends TestCase
 
         $sut = new SessionLpaCache($factory, $this->logger);
 
-        self::assertSame([$uid => $lpa], $sut->lookup([$uid], 'session', static fn (): array => [$lpa]));
+        self::assertSame([$uid => $lpa], $this->lookup($sut, [$uid], 'session', static fn (): array => [$lpa]));
     }
 
     #[Test]
@@ -231,7 +231,7 @@ final class SessionLpaCacheTest extends TestCase
         $this->expectException(UnexpectedValueException::class);
         $this->expectExceptionMessage('Invalid cached LPA data');
 
-        $sut->lookup(['uid'], 'session', static fn (): array => []);
+        $this->lookup($sut, ['uid'], 'session', static fn (): array => []);
     }
 
     #[Test]
@@ -240,14 +240,14 @@ final class SessionLpaCacheTest extends TestCase
         $this->expectException(UnexpectedValueException::class);
         $this->expectExceptionMessage('Missing LPA data');
 
-        $this->sut->lookup(['uid'], 'session', static fn (): array => [new Lpa(null, null)]);
+        $this->lookup($this->sut, ['uid'], 'session', static fn (): array => [new Lpa(null, null)]);
     }
 
     #[Test]
     public function it_should_propagate_lookup_errors_without_caching_them(): void
     {
         try {
-            $this->sut->lookup(['uid'], 'session', static fn () => throw new RuntimeException('Upstream error'));
+            $this->lookup($this->sut, ['uid'], 'session', static fn () => throw new RuntimeException('Upstream error'));
             self::fail('Expected lookup error');
         } catch (RuntimeException $exception) {
             self::assertSame('Upstream error', $exception->getMessage());
@@ -304,8 +304,8 @@ final class SessionLpaCacheTest extends TestCase
             $two,
         ];
 
-        $this->sut->lookup($uids, 'session-one', $lookup);
-        $this->sut->lookup($uids, 'session-two', $lookup);
+        $this->lookup($this->sut, $uids, 'session-one', $lookup);
+        $this->lookup($this->sut, $uids, 'session-two', $lookup);
 
         match ($method) {
             'invalidateSession' => $this->sut->invalidateSession('session-one'),
@@ -325,7 +325,7 @@ final class SessionLpaCacheTest extends TestCase
 
         $calls = [];
 
-        $this->sut->lookup($uids, 'session-one', static function (array $missing) use (&$calls): array {
+        $this->lookup($this->sut, $uids, 'session-one', static function (array $missing) use (&$calls): array {
             $calls = $missing;
 
             return [];
@@ -468,5 +468,27 @@ final class SessionLpaCacheTest extends TestCase
             $legacy ? new SiriusLpa($data, $logger) : (new LpaDataFormatter())->hydrateObject($data),
             new DateTimeImmutable('2026-11-09T12:00:00+00:00'),
         );
+    }
+
+    /**
+     * Looks up LPAs through the session cache using a synchronous lookup, notifying the cache of each fetched LPA
+     */
+    private function lookup(SessionLpaCache $sut, array $uids, ?string $sessionId, callable $lookup): array
+    {
+        return $sut
+            ->lookupAsync(
+                $uids,
+                $sessionId,
+                static function (array $missing, ?callable $onLpa) use ($lookup): PromiseInterface {
+                    $lpas = $lookup($missing);
+
+                    foreach ($onLpa !== null ? $lpas : [] as $uid => $lpa) {
+                        $onLpa($lpa, (string) $uid);
+                    }
+
+                    return Create::promiseFor($lpas);
+                },
+            )
+            ->wait();
     }
 }

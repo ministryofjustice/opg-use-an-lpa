@@ -25,40 +25,6 @@ final class SessionLpaCache implements SessionLpaCacheInterface
     ) {
     }
 
-    /**
-     * @param string[] $uids
-     * @param callable(list<string>): array<LpaInterface<LpaData>|LpaInterface<SiriusLpa>> $lookup
-     * @return array<LpaInterface<LpaData>|LpaInterface<SiriusLpa>>
-     */
-    public function lookup(array $uids, ?string $sessionId, callable $lookup): array
-    {
-        if ($uids === []) {
-            return [];
-        }
-
-        if ($sessionId === null || $sessionId === '') {
-            return $lookup(array_values($uids));
-        }
-
-        $cache = $this->cacheFactory->taggable('lpa-in-session');
-        [
-            $results,
-            $missing,
-        ]      = $this->fromCache($cache, $sessionId, $uids);
-
-        if ($missing !== []) {
-            foreach ($lookup($missing) as $lpa) {
-                $data          = $lpa->getData() ?? throw new UnexpectedValueException('Missing LPA data');
-                $uid           = $data->getUid();
-                $results[$uid] = $lpa;
-
-                $this->store($cache, $sessionId, $uid, $lpa);
-            }
-        }
-
-        return $results;
-    }
-
     public function lookupAsync(
         array $uids,
         ?string $sessionId,

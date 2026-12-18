@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AppTest\Service\ActorCodes\Validation;
+namespace AppTest\Service\ActorCodes;
 
 use App\DataAccess\ApiGateway\ActorCodes;
 use App\DataAccess\Repository\Response\ActorCodeIsValid;
@@ -10,7 +10,7 @@ use App\DataAccess\Repository\Response\Lpa;
 use App\DataAccess\Repository\Response\UpstreamResponse;
 use App\Exception\ActorCodeMarkAsUsedException;
 use App\Exception\ActorCodeValidationException;
-use App\Service\ActorCodes\Validation\CodesApiValidationStrategy;
+use App\Service\ActorCodes\CodesApiValidationStrategy;
 use App\Service\Lpa\LpaManagerInterface;
 use App\Service\Lpa\ResolveActor;
 use App\Service\Lpa\ResolveActor\ActorType;
