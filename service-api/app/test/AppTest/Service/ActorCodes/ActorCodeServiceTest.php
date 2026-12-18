@@ -12,7 +12,7 @@ use App\Entity\Sirius\SiriusLpaAttorney;
 use App\Exception\ActorCodeMarkAsUsedException;
 use App\Exception\ActorCodeValidationException;
 use App\Service\ActorCodes\ActorCodeService;
-use App\Service\ActorCodes\CodeValidationStrategyInterface;
+use App\Service\ActorCodes\CodesApiValidationStrategy;
 use App\Service\Lpa\LpaManagerInterface;
 use App\Service\Lpa\ResolveActor;
 use App\Service\Lpa\ResolveActor\ActorType;
@@ -35,7 +35,7 @@ class ActorCodeServiceTest extends TestCase
 {
     use ProphecyTrait;
 
-    private CodeValidationStrategyInterface|ObjectProphecy $codeValidatorProphecy;
+    private CodesApiValidationStrategy|ObjectProphecy $codeValidatorProphecy;
     private LpaManagerInterface|ObjectProphecy $lpaManagerProphecy;
     private string $testActorUid;
     private UserLpaActorMapInterface|ObjectProphecy $userLpaActorMapInterfaceProphecy;
@@ -44,7 +44,7 @@ class ActorCodeServiceTest extends TestCase
 
     public function setUp(): void
     {
-        $this->codeValidatorProphecy            = $this->prophesize(CodeValidationStrategyInterface::class);
+        $this->codeValidatorProphecy            = $this->prophesize(CodesApiValidationStrategy::class);
         $this->lpaManagerProphecy               = $this->prophesize(LpaManagerInterface::class);
         $this->userLpaActorMapInterfaceProphecy = $this->prophesize(UserLpaActorMapInterface::class);
         $this->loggerProphecy                   = $this->prophesize(LoggerInterface::class);

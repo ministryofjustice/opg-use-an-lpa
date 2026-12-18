@@ -6,6 +6,7 @@ namespace App\Service\ActorCodes;
 
 use App\DataAccess\Repository\UserLpaActorMapInterface;
 use App\Exception\{ActorCodeMarkAsUsedException, ActorCodeValidationException, ApiException};
+use App\Service\ActorCodes\CodesApiValidationStrategy;
 use App\Service\Lpa\LpaManagerInterface;
 use App\Service\Lpa\ResolveActor;
 use App\Value\LpaUid;
@@ -13,7 +14,7 @@ use App\Value\LpaUid;
 class ActorCodeService
 {
     public function __construct(
-        private CodeValidationStrategyInterface $codeValidator,
+        private CodesApiValidationStrategy $codeValidator,
         private UserLpaActorMapInterface $userLpaActorMapRepository,
         private LpaManagerInterface $lpaManager,
         private ResolveActor $resolveActor,
