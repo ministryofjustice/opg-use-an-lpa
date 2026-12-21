@@ -39,7 +39,7 @@ resource "aws_route53_health_check" "dependencies_health_check" {
   count             = local.create_alarm ? 1 : 0
   fqdn              = var.health_check_fqdn
   resource_path     = "/health-check/dependencies"
-  reference_name    = "${substr(var.environment_name, 0, 20)}-${var.service_name}-dependencies"
+  reference_name    = "${substr(var.environment_name, 0, 15)}-${var.service_name}-deps"
   port              = 443
   type              = "HTTPS"
   failure_threshold = 1
