@@ -7,6 +7,7 @@ namespace App\Handler;
 use App\DataAccess\Repository;
 use App\Exception\BadRequestException;
 use App\Exception\NotFoundException;
+use App\Service\Lpa\GetInstructionsAndPreferencesImages;
 use Exception;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -19,7 +20,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class LpasResourceImagesCollectionHandler implements RequestHandlerInterface
 {
     public function __construct(
-        private Repository\InstructionsAndPreferencesImagesInterface $iapImages,
+        private GetInstructionsAndPreferencesImages $getInstructionsAndPreferencesImages,
         private Repository\UserLpaActorMapInterface $userLpaActorMapRepository,
     ) {
     }
@@ -52,7 +53,7 @@ class LpasResourceImagesCollectionHandler implements RequestHandlerInterface
             throw new NotFoundException();
         }
 
-        $images = $this->iapImages->getInstructionsAndPreferencesImages((int) $map['SiriusUid']);
+        $images = ($this->getInstructionsAndPreferencesImages)((int) $map['SiriusUid']);
 
         return new JsonResponse($images);
     }

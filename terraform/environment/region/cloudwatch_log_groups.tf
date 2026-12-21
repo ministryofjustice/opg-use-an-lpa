@@ -14,7 +14,7 @@ resource "aws_cloudwatch_query_definition" "app_container_messages" {
   log_group_names = [aws_cloudwatch_log_group.application_logs.name]
 
   query_string = <<EOF
-fields @timestamp, coalesce(message, request) as logged
+fields @timestamp, coalesce(msg, concat(request.method, ' ', request.path)) as logged
 | parse @logStream ".*-app" as service
 | display @timestamp, service, logged
 | filter @message not like /(Identity of incoming request|ELB-HealthChecker|\/session-check|\/session-refresh|GET \/healthcheck|GET \/health-check|GET - -)/
