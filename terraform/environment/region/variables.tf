@@ -173,6 +173,11 @@ variable "gov_uk_onelogin_discovery_url" {
   type        = string
 }
 
+variable "health_check_sns_topic" {
+  description = "The ARN of the SNS topic to use for health checks."
+  type        = string
+}
+
 variable "iap_images_endpoint" {
   description = "The endpoint to use for IAP images."
   type        = string
@@ -231,6 +236,11 @@ variable "mock_onelogin_service_container_version" {
 
 variable "shared_load_balancers_enabled" {
   description = "Whether to use the shared account-level load balancers."
+  type        = bool
+}
+
+variable "route53_health_checks_enabled" {
+  description = "Whether to enable Route 53 health checks."
   type        = bool
 }
 

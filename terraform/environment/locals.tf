@@ -20,8 +20,9 @@ locals {
     account-name           = local.environment.account_name
   }
 
-  mock_onelogin_version = "latest"
-  gotenberg_tag         = var.use_gotenberg_latest_green ? data.aws_ssm_parameter.gotenberg_version[0].insecure_value : var.gotenberg_tag
+  mock_onelogin_version      = "latest"
+  gotenberg_tag              = var.use_gotenberg_latest_green ? data.aws_ssm_parameter.gotenberg_version[0].insecure_value : var.gotenberg_tag
+  health_check_sns_topic_arn = local.environment.route53_health_checks_enabled ? aws_sns_topic.health_check[0].arn : null
 
   default_tags = merge(local.mandatory_moj_tags, local.optional_tags)
 }
