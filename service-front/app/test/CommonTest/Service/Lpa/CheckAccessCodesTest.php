@@ -36,8 +36,6 @@ class CheckAccessCodesTest extends TestCase
 
     public function setUp(): void
     {
-        $this->createStub(LoggerInterface::class);
-
         $this->loggerProphecy    = $this->createMock(LoggerInterface::class);
 
         $this->actorLpaToken = '0123-01-01-01-012345';
@@ -47,6 +45,9 @@ class CheckAccessCodesTest extends TestCase
         $this->donor->setUId('700000000997');
         $this->donor->setFirstname('Firstname');
         $this->donor->setSurname('Surname');
+
+        $this->attorneys = [];
+        $this->trustCorporations = [];
 
         $this->attorneys[0] = new CaseActor();
         $this->attorneys[0] ->setId(2567);
@@ -314,7 +315,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => (new DateTime('+1 week'))->format('c'),
-                    'UserLpaActor' => '0123-01-01-01-012345'
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
@@ -347,8 +348,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => (new DateTime('-1 day'))->format('c'),
-                    'UserLpaActor' => '0123-01-01-01-012345',
-                    'Cancellable'  => false,
+                    'UserLpaActor' => '0123-01-01-01-012345'
                 ],
             ]
         );
@@ -380,10 +380,9 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
-                    'Expires' => (new DateTime('+1 week'))->format('c'),
+                    'Expires'      => (new DateTime('+1 week'))->format('c'),
                     'UserLpaActor' => '0123-01-01-01-012345',
                     'Cancelled'    => true,
-                    'Cancellable'  => false,
                 ],
             ]
         );
@@ -416,7 +415,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => (new DateTime('+1 week'))->format('c'),
-                    'UserLpaActor' => '0123-01-01-01-67890'
+                    'UserLpaActor' => '0123-01-01-01-67890',
                 ],
             ]
         );
@@ -450,7 +449,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => $endOfToday,
-                    'UserLpaActor' => '0123-01-01-01-012345'
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
