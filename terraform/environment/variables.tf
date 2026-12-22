@@ -93,6 +93,7 @@ variable "environments" {
       mock_onelogin_enabled                            = bool
       pagerduty_service_name                           = string
       pagerduty_service_id                             = string
+      route53_health_checks_enabled                    = bool
       session_expires_use                              = number
       session_expires_view                             = number
       session_expires_admin                            = number
