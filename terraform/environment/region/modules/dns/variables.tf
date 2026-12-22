@@ -30,6 +30,12 @@ variable "dns_namespace_env" {
   type        = string
 }
 
+variable "extended_support_alerts_enabled" {
+  description = "Enable extended support alerts"
+  type        = bool
+  default     = false
+}
+
 variable "loadbalancer" {
   description = "The loadbalancer object to point the DNS record to"
   type = object({
@@ -60,4 +66,16 @@ variable "create_block_email_records" {
   description = "Create the SPF and DMARC records to block all emails from being sent from this domain."
   type        = bool
   default     = false
+}
+
+variable "health_check_fqdn" {
+  description = "Hostname for Route53 health checks when the DNS record redirects"
+  type        = string
+  default     = null
+}
+
+variable "health_check_sns_topic" {
+  description = "The SNS topic ARN for health check notifications"
+  type        = string
+  default     = null
 }
