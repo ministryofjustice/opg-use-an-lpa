@@ -202,7 +202,7 @@ resource "aws_cloudwatch_metric_alarm" "max_scaling_reached" {
   period                    = "30"
   statistic                 = "Average"
   threshold                 = var.ecs_task_autoscaling_maximum
-  alarm_description         = "This metric monitors ecs running task count for the ${var.environment} ${var.aws_ecs_service_name} service"
+  alarm_description         = "The ${var.aws_ecs_service_name} service has reached its maximum running task count. Check ECS > ${var.aws_ecs_cluster_name} > ${var.aws_ecs_service_name} > Service auto scaling."
   insufficient_data_actions = []
   dimensions = {
     ServiceName = var.aws_ecs_service_name
