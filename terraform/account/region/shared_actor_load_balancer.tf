@@ -33,6 +33,27 @@ resource "aws_security_group_rule" "shared_actor_loadbalancer_port_443_ingress" 
   provider = aws.region
 }
 
+data "aws_ip_ranges" "route53_healthchecks" {
+  count    = var.account_name == "development" ? 1 : 0
+  services = ["route53_healthchecks"]
+  regions  = ["GLOBAL"]
+
+  provider = aws.region
+}
+
+resource "aws_security_group_rule" "shared_actor_loadbalancer_ingress_route53_healthchecks" {
+  count             = var.account_name == "development" ? 1 : 0
+  description       = "Port 443 ingress from Route53 health checkers"
+  type              = "ingress"
+  from_port         = 443
+  to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = data.aws_ip_ranges.route53_healthchecks[0].cidr_blocks
+  security_group_id = aws_security_group.shared_actor_loadbalancer[0].id
+
+  provider = aws.region
+}
+
 resource "aws_security_group_rule" "shared_actor_loadbalancer_egress" {
   count             = var.account_name == "development" ? 1 : 0
   description       = "Allow any egress from the shared Actor load balancer"
@@ -89,7 +110,7 @@ resource "aws_lb_listener" "shared_actor_https" {
   load_balancer_arn = aws_lb.shared_actor[0].arn
   port              = "443"
   protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-FS-1-2-2019-08"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
   certificate_arn   = aws_acm_certificate.certificate_use.arn
 
   default_action {

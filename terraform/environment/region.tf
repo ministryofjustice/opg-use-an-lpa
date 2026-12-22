@@ -34,6 +34,7 @@ module "eu_west_1" {
   gov_uk_onelogin_identity_public_key_secret_name  = local.environment.gov_uk_onelogin_identity_public_key_secret_name
   gov_uk_onelogin_identity_private_key_secret_name = local.environment.gov_uk_onelogin_identity_private_key_secret_name
   gov_uk_onelogin_discovery_url                    = local.environment.gov_uk_onelogin_discovery_url
+  health_check_sns_topic                           = local.health_check_sns_topic_arn
   iap_images_endpoint                              = local.environment.iap_images_endpoint
   load_balancer_deletion_protection_enabled        = local.environment.load_balancer_deletion_protection_enabled
   logging_level                                    = local.environment.logging_level
@@ -53,6 +54,7 @@ module "eu_west_1" {
   public_access_enabled                            = var.public_access_enabled
   regions                                          = local.environment.regions
   region_name                                      = "eu-west-1"
+  route53_health_checks_enabled                    = local.environment.route53_health_checks_enabled
   dynamodb_alarms_enabled                          = local.environment.dynamodb_alarms_enabled
   default_tags                                     = local.default_tags
   session_expires_use                              = local.environment.session_expires_use
@@ -134,6 +136,7 @@ module "eu_west_2" {
   gov_uk_onelogin_identity_public_key_secret_name  = local.environment.gov_uk_onelogin_identity_public_key_secret_name
   gov_uk_onelogin_identity_private_key_secret_name = local.environment.gov_uk_onelogin_identity_private_key_secret_name
   gov_uk_onelogin_discovery_url                    = local.environment.gov_uk_onelogin_discovery_url
+  health_check_sns_topic                           = local.health_check_sns_topic_arn
   iap_images_endpoint                              = local.environment.iap_images_endpoint
   load_balancer_deletion_protection_enabled        = local.environment.load_balancer_deletion_protection_enabled
   logging_level                                    = local.environment.logging_level
@@ -153,6 +156,7 @@ module "eu_west_2" {
   public_access_enabled                            = var.public_access_enabled
   regions                                          = local.environment.regions
   region_name                                      = "eu-west-2"
+  route53_health_checks_enabled                    = local.environment.route53_health_checks_enabled
   dynamodb_alarms_enabled                          = local.environment.dynamodb_alarms_enabled
   default_tags                                     = local.default_tags
   session_expires_use                              = local.environment.session_expires_use
