@@ -7,10 +7,8 @@ namespace CommonTest\Service\Lpa;
 use Common\Entity\CaseActor;
 use Common\Entity\CombinedLpa;
 use Common\Entity\Lpa;
-use Common\Service\ApiClient\Client as ApiClient;
 use Common\Service\Lpa\CheckAccessCodes;
 use Common\Service\Lpa\ViewerCodeService;
-use phpDocumentor\Reflection\Types\Void_;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -18,8 +16,6 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ArrayObject;
 use DateTime;
-
-use function PHPUnit\Framework\assertTrue;
 
 #[CoversClass(CheckAccessCodes::class)]
 class CheckAccessCodesTest extends TestCase
@@ -32,7 +28,6 @@ class CheckAccessCodesTest extends TestCase
     /** @var CaseActor[] */
     private array $trustCorporations;
     private string $actorLpaToken;
-    private ApiClient&MockObject $apiClientProphecy;
     private LoggerInterface&MockObject $loggerProphecy;
     private CheckAccessCodes $checkAccessCodes;
     private Lpa $lpa;
@@ -43,7 +38,6 @@ class CheckAccessCodesTest extends TestCase
     {
         $this->createStub(LoggerInterface::class);
 
-        $this->apiClientProphecy = $this->createMock(ApiClient::class);
         $this->loggerProphecy    = $this->createMock(LoggerInterface::class);
 
         $this->actorLpaToken = '0123-01-01-01-012345';
@@ -109,6 +103,8 @@ class CheckAccessCodesTest extends TestCase
 
         $this->assertInstanceOf(ArrayObject::class, $result);
         $this->assertEquals($result[0]['ActorId'], $this->shareCodes[0]['ActorId']);
+        $this->assertArrayHasKey('Cancellable', $result[0]);
+        $this->assertIsBool($result[0]['Cancellable']);
     }
 
     #[Test]
@@ -130,13 +126,12 @@ class CheckAccessCodesTest extends TestCase
 
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
-        //$this > self::assertEquals($result, new ArrayObject($this->lpaArrayData));
         $this->assertInstanceOf(ArrayObject::class, $result);
-        $this->assertEquals(null, $result[0]);
+        $this->assertCount(0, $result);
     }
 
     #[Test]
-    public function it_should_return_the_code_unchanged_when_there_is_no_actor_id(): void
+    public function it_does_not_resolve_created_by_when_there_is_no_actor_id(): void
     {
         $this->shareCodes        = new ArrayObject(
             [
@@ -163,11 +158,14 @@ class CheckAccessCodesTest extends TestCase
 
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
-        $this->assertEquals($result[0], $this->shareCodes[0]);
+        $this->assertSame('John Will', $result[0]['CreatedBy']);
+        $this->assertArrayNotHasKey('ActorId', $result[0]);
+        $this->assertArrayHasKey('Cancellable', $result[0]);
+        $this->assertIsBool($result[0]['Cancellable']);
     }
 
     #[Test]
-    public function it_should_resolve_the_donor_by_id(): void
+    public function it_should_resolve_the_donor_by_uid(): void
     {
         $this->shareCodes        = new ArrayObject(
             [
@@ -196,8 +194,10 @@ class CheckAccessCodesTest extends TestCase
         $donor    = $this->lpa->getDonor();
         $actorUID = $donor->getUID();
         $result   = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+
         $this->assertEquals($result[0]['ActorId'], $actorUID);
         $this->assertEquals($result[0]['CreatedBy'], $this->shareCodes[0]['CreatedBy']);
+        $this->assertSame('Firstname Surname', $result[0]['CreatedBy']);
     }
 
     #[Test]
@@ -233,6 +233,7 @@ class CheckAccessCodesTest extends TestCase
         $result      = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
         $this->assertEquals($result[0]['ActorId'], $attorneyUID);
         $this->assertEquals($result[0]['CreatedBy'], $this->shareCodes[0]['CreatedBy']);
+        $this->assertSame('Barbara Test', $result[0]['CreatedBy']);
     }
 
     #[Test]
@@ -298,7 +299,7 @@ class CheckAccessCodesTest extends TestCase
         );
 
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
-        $this->assertArrayNotHasKey('CreatedBy', $result);
+        $this->assertSame('Test1 Corp', $result[0]['CreatedBy']);
     }
 
     #[Test]
@@ -313,8 +314,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => (new DateTime('+1 week'))->format('c'),
-                    'UserLpaActor' => '0123-01-01-01-012345',
-                    'Cancellable'  => true,
+                    'UserLpaActor' => '0123-01-01-01-012345'
                 ],
             ]
         );
@@ -332,7 +332,7 @@ class CheckAccessCodesTest extends TestCase
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
         $this->assertArrayHasKey('Cancellable', $result[0]);
-        $this->assertEquals($result[0]['Cancellable'], true);
+        $this->assertTrue($result[0]['Cancellable']);
     }
 
     #[Test]
@@ -366,7 +366,7 @@ class CheckAccessCodesTest extends TestCase
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
         $this->assertArrayHasKey('Cancellable', $result[0]);
-        $this->assertEquals($result[0]['Cancellable'], false);
+        $this->assertFalse($result[0]['Cancellable']);
     }
 
     #[Test]
@@ -380,7 +380,7 @@ class CheckAccessCodesTest extends TestCase
                     'Added'        => '2020-09-16 22:00:00',
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
-                    'Expires'      => (new DateTime('-1 day'))->format('c'),
+                    'Expires' => (new DateTime('+1 week'))->format('c'),
                     'UserLpaActor' => '0123-01-01-01-012345',
                     'Cancelled'    => true,
                     'Cancellable'  => false,
@@ -401,7 +401,7 @@ class CheckAccessCodesTest extends TestCase
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
         $this->assertArrayHasKey('Cancellable', $result[0]);
-        $this->assertEquals($result[0]['Cancellable'], false);
+        $this->assertFalse($result[0]['Cancellable']);
     }
 
     #[Test]
@@ -416,8 +416,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => (new DateTime('+1 week'))->format('c'),
-                    'UserLpaActor' => '0123-01-01-01-67890',
-                    'Cancellable'  => false,
+                    'UserLpaActor' => '0123-01-01-01-67890'
                 ],
             ]
         );
@@ -435,7 +434,7 @@ class CheckAccessCodesTest extends TestCase
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
         $this->assertArrayHasKey('Cancellable', $result[0]);
-        $this->assertEquals($result[0]['Cancellable'], false);
+        $this->assertFalse($result[0]['Cancellable']);
     }
 
     #[Test]
@@ -451,8 +450,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => $endOfToday,
-                    'UserLpaActor' => '0123-01-01-01-012345',
-                    'Cancellable'  => true,
+                    'UserLpaActor' => '0123-01-01-01-012345'
                 ],
             ]
         );
@@ -470,6 +468,6 @@ class CheckAccessCodesTest extends TestCase
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
         $this->assertArrayHasKey('Cancellable', $result[0]);
-        $this->assertEquals($result[0]['Cancellable'], true);
+        $this->assertTrue($result[0]['Cancellable']);
     }
 }
