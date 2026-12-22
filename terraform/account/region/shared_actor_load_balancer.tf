@@ -33,6 +33,27 @@ resource "aws_security_group_rule" "shared_actor_loadbalancer_port_443_ingress" 
   provider = aws.region
 }
 
+data "aws_ip_ranges" "route53_healthchecks" {
+  count    = var.account_name == "development" ? 1 : 0
+  services = ["route53_healthchecks"]
+  regions  = ["GLOBAL"]
+
+  provider = aws.region
+}
+
+resource "aws_security_group_rule" "shared_actor_loadbalancer_ingress_route53_healthchecks" {
+  count             = var.account_name == "development" ? 1 : 0
+  description       = "Port 443 ingress from Route53 health checkers"
+  type              = "ingress"
+  from_port         = 443
+  to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = data.aws_ip_ranges.route53_healthchecks[0].cidr_blocks
+  security_group_id = aws_security_group.shared_actor_loadbalancer[0].id
+
+  provider = aws.region
+}
+
 resource "aws_security_group_rule" "shared_actor_loadbalancer_egress" {
   count             = var.account_name == "development" ? 1 : 0
   description       = "Allow any egress from the shared Actor load balancer"
