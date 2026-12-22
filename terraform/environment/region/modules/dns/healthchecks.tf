@@ -78,5 +78,5 @@ data "aws_sns_topic" "extended_support" {
 }
 
 locals {
-  extended_support_sns_topic_arn = var.extended_support_alerts_enabled && local.create_alarm ? data.aws_sns_topic.extended_support.arn : null
+  extended_support_sns_topic_arn = var.extended_support_alerts_enabled ? data.aws_sns_topic.extended_support.arn : null
 }
