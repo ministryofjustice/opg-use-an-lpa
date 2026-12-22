@@ -30,6 +30,12 @@ variable "dns_namespace_env" {
   type        = string
 }
 
+variable "extended_support_alerts_enabled" {
+  description = "Enable extended support alerts"
+  type        = bool
+  default     = false
+}
+
 variable "loadbalancer" {
   description = "The loadbalancer object to point the DNS record to"
   type = object({
