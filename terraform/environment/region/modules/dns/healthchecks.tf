@@ -15,8 +15,8 @@ resource "aws_route53_health_check" "this" {
 
 resource "aws_cloudwatch_metric_alarm" "this" {
   count               = local.create_alarm ? 1 : 0
-  alarm_description   = "${var.environment_name} ${var.service_name} health check. Check ${var.environment_name}_alarms/health_check_service in cloudwatch log analytics"
-  alarm_name          = "${var.environment_name}-${var.service_name}-healthcheck-alarm"
+  alarm_description   = "${var.environment_name} ${var.service_name} service health check. Check ${var.environment_name}_alarms/health_check_service in cloudwatch log analytics"
+  alarm_name          = "${var.environment_name}-${var.service_name}-service-healthcheck-alarm"
   actions_enabled     = var.health_check_sns_topic != null
   alarm_actions       = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
   ok_actions          = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
