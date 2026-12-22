@@ -71,7 +71,7 @@
         "open-telemetry/sem-conv": "^1.0",
         "paragonie/halite": "^5.0",
         "psr/simple-cache": "^2.0",
-        "symfony/cache": "^7.4"
+        "symfony/cache": "^7.4.27"
     },
     "require-dev": {
         "behat/behat": "^3.6",
