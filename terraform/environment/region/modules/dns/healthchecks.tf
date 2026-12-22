@@ -18,8 +18,8 @@ resource "aws_cloudwatch_metric_alarm" "this" {
   alarm_description   = "${var.environment_name} ${var.service_name} health check"
   alarm_name          = "${var.environment_name}-${var.service_name}-healthcheck-alarm"
   actions_enabled     = var.health_check_sns_topic != null
-  alarm_actions       = var.health_check_sns_topic == null ? [] : [var.health_check_sns_topic]
-  ok_actions          = var.health_check_sns_topic == null ? [] : [var.health_check_sns_topic]
+  alarm_actions       = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
+  ok_actions          = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
   comparison_operator = "LessThanThreshold"
   datapoints_to_alarm = 1
   evaluation_periods  = 1
@@ -55,8 +55,8 @@ resource "aws_cloudwatch_metric_alarm" "dependencies_health_check" {
   alarm_description   = "${var.environment_name} ${var.service_name} dependencies health check"
   alarm_name          = "${var.environment_name}-${var.service_name}-dependencies-healthcheck-alarm"
   actions_enabled     = var.health_check_sns_topic != null
-  alarm_actions       = var.health_check_sns_topic == null ? [] : [var.health_check_sns_topic]
-  ok_actions          = var.health_check_sns_topic == null ? [] : [var.health_check_sns_topic]
+  alarm_actions       = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
+  ok_actions          = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
   comparison_operator = "LessThanThreshold"
   datapoints_to_alarm = 1
   evaluation_periods  = 1
@@ -70,4 +70,13 @@ resource "aws_cloudwatch_metric_alarm" "dependencies_health_check" {
   }
 
   provider = aws.us-east-1
+}
+
+data "aws_sns_topic" "extended_support" {
+  name     = "extended-support-sns-topic"
+  provider = aws.us-east-1
+}
+
+locals {
+  extended_support_sns_topic_arn = var.extended_support_alerts_enabled && local.create_alarm ? data.aws_sns_topic.extended_support.arn : null
 }
