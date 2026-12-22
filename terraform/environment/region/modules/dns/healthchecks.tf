@@ -8,7 +8,7 @@ resource "aws_route53_health_check" "this" {
   failure_threshold = 1
   request_interval  = 30
   measure_latency   = true
-  regions           = ["eu-west-1", "eu-west-2", "eu-central-1"]
+  regions           = ["us-east-1", "eu-west-1", "us-west-2"]
 
   provider = aws.us-east-1
 }
@@ -45,7 +45,7 @@ resource "aws_route53_health_check" "dependencies_health_check" {
   failure_threshold = 1
   request_interval  = 30
   measure_latency   = true
-  regions           = ["eu-west-1", "eu-west-2", "eu-central-1"]
+  regions           = ["us-east-1", "eu-west-1", "us-west-2"]
 
   provider = aws.us-east-1
 }
