@@ -89,7 +89,7 @@ resource "aws_lb_listener" "shared_admin_https" {
   load_balancer_arn = aws_lb.shared_admin[0].arn
   port              = "443"
   protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-FS-1-2-2019-08"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
   certificate_arn   = aws_acm_certificate.certificate_admin.arn
 
   default_action {
