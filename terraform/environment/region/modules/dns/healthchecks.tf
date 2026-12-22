@@ -15,7 +15,7 @@ resource "aws_route53_health_check" "this" {
 
 resource "aws_cloudwatch_metric_alarm" "this" {
   count               = local.create_alarm ? 1 : 0
-  alarm_description   = "${var.environment_name} ${var.service_name} health check"
+  alarm_description   = "${var.environment_name} ${var.service_name} health check. Check ${var.environment_name}_alarms/health_check_service in cloudwatch log analytics"
   alarm_name          = "${var.environment_name}-${var.service_name}-healthcheck-alarm"
   actions_enabled     = var.health_check_sns_topic != null
   alarm_actions       = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
@@ -52,7 +52,7 @@ resource "aws_route53_health_check" "dependencies_health_check" {
 
 resource "aws_cloudwatch_metric_alarm" "dependencies_health_check" {
   count               = local.create_alarm ? 1 : 0
-  alarm_description   = "${var.environment_name} ${var.service_name} dependencies health check"
+  alarm_description   = "${var.environment_name} ${var.service_name} dependencies health check. Check ${var.environment_name}_alarms/health_check_dependencies in cloudwatch log analytics"
   alarm_name          = "${var.environment_name}-${var.service_name}-dependencies-healthcheck-alarm"
   actions_enabled     = var.health_check_sns_topic != null
   alarm_actions       = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
