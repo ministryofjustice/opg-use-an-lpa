@@ -8,10 +8,10 @@ module "network" {
   aws_networkfirewall_firewall_policy = aws_networkfirewall_firewall_policy.main
   network_firewall_enabled            = var.account.network_firewall_enabled
   nat_gateway_egress_alarm_config = {
-    "alarm_actions" : compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn]),
+    "alarm_actions" : var.account_name == "development" ? [] : compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn]),
     "datapoints_to_alarm" : "5",
     "evaluation_periods" : "5",
-    "threshold" : "800000"
+    "threshold" : "1800000"
   }
   shared_firewall_configuration = var.account.shared_firewall_configuration.enabled != true ? null : {
     account_id   = var.account.shared_firewall_configuration.account_id
