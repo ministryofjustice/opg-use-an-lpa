@@ -1,6 +1,6 @@
 
 resource "aws_cloudwatch_query_definition" "alarm_health_check_service" {
-  name         = "${local.environment_name}_alarms/health_check_service"
+  name         = "${var.environment_name}_alarms/health_check_service"
   query_string = <<-EOF
     SOURCE "${aws_cloudwatch_log_group.application_logs.name}" START=-1h END=0s |
     fields @timestamp, service_name, status, request_time
@@ -11,7 +11,7 @@ resource "aws_cloudwatch_query_definition" "alarm_health_check_service" {
 }
 
 resource "aws_cloudwatch_query_definition" "alarm_health_check_dependencies" {
-  name         = "${local.environment_name}_alarms/health_check_dependencies"
+  name         = "${var.environment_name}_alarms/health_check_dependencies"
   query_string = <<-EOF
     SOURCE "${aws_cloudwatch_log_group.application_logs.name}" START=-1h END=0s |
     fields @timestamp, service_name, status, request_time
