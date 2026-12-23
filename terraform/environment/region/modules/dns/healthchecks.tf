@@ -21,8 +21,8 @@ resource "aws_cloudwatch_metric_alarm" "this" {
   alarm_actions       = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
   ok_actions          = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
   comparison_operator = "LessThanThreshold"
-  datapoints_to_alarm = 1
-  evaluation_periods  = 1
+  datapoints_to_alarm = 3
+  evaluation_periods  = 5
   metric_name         = "HealthCheckStatus"
   namespace           = "AWS/Route53"
   period              = 60
@@ -58,8 +58,8 @@ resource "aws_cloudwatch_metric_alarm" "dependencies_health_check" {
   alarm_actions       = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
   ok_actions          = compact([var.health_check_sns_topic, local.extended_support_sns_topic_arn])
   comparison_operator = "LessThanThreshold"
-  datapoints_to_alarm = 1
-  evaluation_periods  = 1
+  datapoints_to_alarm = 3
+  evaluation_periods  = 5
   metric_name         = "HealthCheckStatus"
   namespace           = "AWS/Route53"
   period              = 60
