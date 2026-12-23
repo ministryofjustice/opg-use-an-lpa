@@ -36,7 +36,7 @@ class CheckAccessCodesTest extends TestCase
 
     public function setUp(): void
     {
-        $this->loggerProphecy    = $this->createMock(LoggerInterface::class);
+        $this->loggerProphecy = $this->createMock(LoggerInterface::class);
 
         $this->actorLpaToken = '0123-01-01-01-012345';
 
@@ -46,7 +46,7 @@ class CheckAccessCodesTest extends TestCase
         $this->donor->setFirstname('Firstname');
         $this->donor->setSurname('Surname');
 
-        $this->attorneys = [];
+        $this->attorneys         = [];
         $this->trustCorporations = [];
 
         $this->attorneys[0] = new CaseActor();
@@ -127,7 +127,6 @@ class CheckAccessCodesTest extends TestCase
 
         $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
 
-        $this->assertInstanceOf(ArrayObject::class, $result);
         $this->assertCount(0, $result);
     }
 

@@ -11,7 +11,6 @@ use Common\Entity\CombinedLpa;
 use Common\Entity\Person;
 use Common\Service\Lpa\{LpaService, ViewerCodeService};
 use Common\Entity\Lpa;
-use phpDocumentor\Reflection\Types\Null_;
 use Psr\Log\LoggerInterface;
 
 final class CheckAccessCodes
@@ -22,11 +21,16 @@ final class CheckAccessCodes
     ) {
     }
 
-    public function __invoke(string $actorLpaToken, Lpa|CombinedLpa $lpa): ?ArrayObject
+    public function __invoke(string $actorLpaToken, Lpa|CombinedLpa $lpa): ArrayObject
     {
         $shareCodes = $this->viewerCodeService->getShareCodes($actorLpaToken, false);
+
+        if ($shareCodes === null) {
+            return new ArrayObject();
+        }
+
         foreach ($shareCodes as $key => $code) {
-            $shareCodes[$key]                = $this->resolveCodeCreator($lpa, $shareCodes[$key]);
+            $shareCodes[$key]                = $this->resolveCodeCreator($lpa, $code);
             $shareCodes[$key]['Cancellable'] = $this->isCancellable($shareCodes[$key], $actorLpaToken);
         }
         return $shareCodes;
@@ -38,27 +42,54 @@ final class CheckAccessCodes
             return $code;
         }
 
-        $donor = $lpa->getDonor();
+        $code = $this->updateCreatedBy(
+            $code,
+            $lpa->getDonor(),
+            $this->getActorName($lpa->getDonor())
+        );
 
-        if ($donor !== null) {
-            if ($this->idMatch($donor, $code)) {
-                $code['CreatedBy'] = ($donor->getFirstname() ?? '') . ' ' . ($donor->getSurname() ?? '');
-            }
+        foreach ($lpa->getAttorneys() ?? [] as $attorney) {
+            $code = $this->updateCreatedBy(
+                $code,
+                $attorney,
+                $this->getActorName($attorney)
+            );
         }
 
-        foreach ($lpa->getAttorneys() as $attorney) {
-            if ($this->idMatch($attorney, $code)) {
-                $code['CreatedBy'] = ($attorney->getFirstname() ?? '') . ' ' . ($attorney->getSurname() ?? '');
-            }
+        foreach ($lpa->getTrustCorporations() ?? [] as $trustCorporation) {
+            $code = $this->updateCreatedBy(
+                $code,
+                $trustCorporation,
+                $trustCorporation->getCompanyName()
+            );
         }
 
-        foreach ($lpa->getTrustCorporations() as $trustCorporation) {
-            if ($this->idMatch($trustCorporation, $code)) {
-                $code['CreatedBy'] = $trustCorporation->getCompanyName();
-            }
+        $this->logger->debug(
+            'Created by resolved to {actor_name}',
+            [
+                'actor_name' => $code['CreatedBy'] ?? 'NULL',
+            ]
+        );
+
+        return $code;
+    }
+
+    private function updateCreatedBy(array $code, CaseActor|Person|null $actor, ?string $createdBy): array
+    {
+        if ($actor !== null && $this->idMatch($actor, $code)) {
+            $code['CreatedBy'] = $createdBy;
         }
 
         return $code;
+    }
+
+    private function getActorName(CaseActor|Person|null $actor): ?string
+    {
+        if ($actor === null) {
+            return null;
+        }
+
+        return ($actor->getFirstname() ?? '') . ' ' . ($actor->getSurname() ?? '');
     }
 
     private function idMatch(CaseActor|Person $actor, array $code): bool
