@@ -47,7 +47,7 @@ resource "aws_cloudwatch_metric_alarm" "elasticache_high_cpu_utilization" {
   for_each                  = toset(local.brute_force_cache_replication_group_members)
   actions_enabled           = true
   alarm_actions             = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description         = "High CPU usage on ${lower(each.value)}"
+  alarm_description         = "High CPU usage on ${lower(each.value)}. Check ElastiCache > Redis OSS caches > ${aws_elasticache_replication_group.brute_force_cache_replication_group.replication_group_id} > Monitoring."
   alarm_name                = "High CPU Utilization on ${lower(each.value)}"
   comparison_operator       = "GreaterThanThreshold"
   datapoints_to_alarm       = 2
@@ -71,7 +71,7 @@ resource "aws_cloudwatch_metric_alarm" "elasticache_memory_pressure" {
   for_each                  = toset(local.brute_force_cache_replication_group_members)
   actions_enabled           = true
   alarm_actions             = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description         = "Low freeable memory or high swap usage on ${lower(each.value)}"
+  alarm_description         = "Low freeable memory or high swap usage on ${lower(each.value)}. Check ElastiCache > Redis OSS caches > ${aws_elasticache_replication_group.brute_force_cache_replication_group.replication_group_id} > Monitoring."
   alarm_name                = "Memory pressure on ${lower(each.value)}"
   comparison_operator       = "GreaterThanThreshold"
   datapoints_to_alarm       = 2
