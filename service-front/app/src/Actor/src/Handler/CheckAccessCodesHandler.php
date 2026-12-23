@@ -5,15 +5,12 @@ declare(strict_types=1);
 namespace Actor\Handler;
 
 use Actor\Form\CancelCode;
-use Common\Entity\CaseActor;
-use Common\Entity\CombinedLpa;
 use Common\Entity\Lpa;
-use Common\Entity\Person;
 use Common\Exception\InvalidRequestException;
-use Common\Handler\{AbstractHandler, CsrfGuardAware, Traits\CsrfGuard, Traits\Session};
+use Common\Handler\{AbstractHandler, CsrfGuardAware, SessionAware, Traits\CsrfGuard, Traits\Session};
 use Common\Service\Features\FeatureEnabled;
-use Common\Service\Lpa\{LpaService, ViewerCodeService};
-use DateTime;
+use Common\Service\Lpa\LpaService;
+use Common\Service\Lpa\CheckAccessCodes;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Mezzio\Helper\UrlHelper;
 use Mezzio\Template\TemplateRendererInterface;
@@ -23,7 +20,7 @@ use Psr\Log\LoggerInterface;
 /**
  * @codeCoverageIgnore
  */
-final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuardAware
+final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuardAware, SessionAware
 {
     use CsrfGuard;
     use Session;
@@ -32,8 +29,8 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
         TemplateRendererInterface $renderer,
         UrlHelper $urlHelper,
         LoggerInterface $logger,
+        private CheckAccessCodes $checkAccessCodes,
         private LpaService $lpaService,
-        private ViewerCodeService $viewerCodeService,
         private FeatureEnabled $featureEnabled,
     ) {
         parent::__construct($renderer, $urlHelper, $logger);
@@ -67,21 +64,12 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
          */
         $lpa = $lpaData->lpa;
 
-        $shareCodes = $this->viewerCodeService->getShareCodes(
-            $actorLpaToken,
-            false
-        );
+        $shareCodes = ($this->checkAccessCodes)($actorLpaToken, $lpa);
 
         foreach ($shareCodes as $key => $code) {
-            if (
-                new DateTime($code['Expires']) >= (new DateTime('now'))->setTime(23, 59, 59)
-                && !array_key_exists('Cancelled', $code)
-                && $actorLpaToken === $code['UserLpaActor']
-            ) {
+            if ($code['Cancellable']) {
                 $shareCodes[$key]['form'] = $this->createCancelCodeForm($request, $actorLpaToken, $code);
             }
-
-            $shareCodes[$key] = $this->resolveCodeCreator($lpa, $shareCodes[$key]);
         }
 
         $templateName = 'actor::check-access-codes';
@@ -115,79 +103,5 @@ final class CheckAccessCodesHandler extends AbstractHandler implements CsrfGuard
         ]);
 
         return $form;
-    }
-
-    private function resolveCodeCreator(Lpa|CombinedLpa $lpa, array $code): array
-    {
-        if (!isset($code['ActorId'])) {
-            return $code;
-        }
-
-        $this->logger->debug(
-            'Resolved actor id to {type}:{actor_id}',
-            [
-                'actor_id' => $code['ActorId'],
-                'type'     => gettype($code['ActorId']),
-            ]
-        );
-
-        $donor = $lpa->getDonor();
-
-        if ($donor !== null) {
-            $this->logger->debug(
-                'Donor Id is {type}:{donor_id}',
-                [
-                    'donor_id' => $donor->getUId(),
-                    'type'     => gettype($donor->getUId()),
-                ]
-            );
-
-            if ($this->idMatch($donor, $code)) {
-                $code['CreatedBy'] = ($donor->getFirstname() ?? '') . ' ' . ($donor->getSurname() ?? '');
-            }
-        }
-
-        foreach ($lpa->getAttorneys() as $attorney) {
-            $this->logger->debug(
-                'Attorney Id is {type}:{attorney_id}',
-                [
-                    'attorney_id' => $attorney->getUId(),
-                    'type'        => gettype($attorney->getUId()),
-                ]
-            );
-
-            if ($this->idMatch($attorney, $code)) {
-                $code['CreatedBy'] = ($attorney->getFirstname() ?? '') . ' ' . ($attorney->getSurname() ?? '');
-            }
-        }
-
-        foreach ($lpa->getTrustCorporations() as $trustCorporation) {
-            $this->logger->debug(
-                'Looking for attorney id {type}:{attorney_id} in Trust Corporations',
-                [
-                    'attorney_id' => $trustCorporation->getUId(),
-                    'type'        => gettype($trustCorporation->getUId()),
-                ]
-            );
-
-            if ($this->idMatch($trustCorporation, $code)) {
-                $code['CreatedBy'] = $trustCorporation->getCompanyName();
-            }
-        }
-
-        $this->logger->debug(
-            'Created by resolved to {actor_name}',
-            [
-                'actor_name' => $code['CreatedBy'] ?? 'NULL',
-            ]
-        );
-
-        return $code;
-    }
-
-    private function idMatch(CaseActor|Person $actor, array $code): bool
-    {
-            return $actor->getId() === $code['ActorId']
-            || intval($actor->getUId()) === $code['ActorId'];
     }
 }
