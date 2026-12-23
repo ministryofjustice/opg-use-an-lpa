@@ -2,7 +2,7 @@ resource "aws_cloudwatch_metric_alarm" "viewer_5xx_errors" {
   count               = !var.shared_load_balancers_enabled ? 1 : 0
   actions_enabled     = true
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description   = "5XX Errors returned to viewer users for ${var.environment_name}"
+  alarm_description   = "5XX errors returned to viewer users for ${var.environment_name}. Check the ${aws_cloudwatch_query_definition.alarm_5xx_responses["viewer"].name} saved query in CloudWatch Logs Insights."
   alarm_name          = "${var.environment_name} viewer 5XX errors"
   comparison_operator = "GreaterThanThreshold"
   datapoints_to_alarm = 2
@@ -27,7 +27,7 @@ resource "aws_cloudwatch_metric_alarm" "actor_5xx_errors" {
   count               = !var.shared_load_balancers_enabled ? 1 : 0
   actions_enabled     = true
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description   = "5XX Errors returned to actor users for ${var.environment_name}"
+  alarm_description   = "5XX errors returned to actor users for ${var.environment_name}. Check the ${aws_cloudwatch_query_definition.alarm_5xx_responses["actor"].name} saved query in CloudWatch Logs Insights."
   alarm_name          = "${var.environment_name} actor 5XX errors"
   comparison_operator = "GreaterThanThreshold"
   datapoints_to_alarm = 2
@@ -52,7 +52,7 @@ resource "aws_cloudwatch_metric_alarm" "actor_5xx_errors" {
 resource "aws_cloudwatch_metric_alarm" "viewer_4xx_anomaly" {
   count               = !var.shared_load_balancers_enabled ? 1 : 0
   actions_enabled     = false
-  alarm_description   = "Anomaly detection for 4XX Errors returned to viewer users in ${var.environment_name}"
+  alarm_description   = "Anomaly detection for 4XX errors returned to viewer users in ${var.environment_name}. Check the ${aws_cloudwatch_query_definition.alarm_4xx_responses["viewer"].name} saved query in CloudWatch Logs Insights."
   alarm_name          = "${var.environment_name} viewer 4XX anomaly"
   datapoints_to_alarm = 2
   evaluation_periods  = 2
@@ -88,7 +88,7 @@ resource "aws_cloudwatch_metric_alarm" "viewer_4xx_anomaly" {
 resource "aws_cloudwatch_metric_alarm" "actor_4xx_anomaly" {
   count               = !var.shared_load_balancers_enabled ? 1 : 0
   actions_enabled     = false
-  alarm_description   = "Anomaly detection for 4XX Errors returned to actor users in ${var.environment_name}"
+  alarm_description   = "Anomaly detection for 4XX errors returned to actor users in ${var.environment_name}. Check the ${aws_cloudwatch_query_definition.alarm_4xx_responses["actor"].name} saved query in CloudWatch Logs Insights."
   alarm_name          = "${var.environment_name} actor 4XX anomaly"
   datapoints_to_alarm = 2
   evaluation_periods  = 2
@@ -126,7 +126,7 @@ resource "aws_cloudwatch_metric_alarm" "unexpected_data_lpa_api_resposnes" {
   actions_enabled     = true
   alarm_name          = "${var.environment_name}_unexpected_data_lpa_api_resposnes"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description   = "increase in unexpected data lpa api resposnes"
+  alarm_description   = "Increase in unexpected data from the LPA API. Check the ${aws_cloudwatch_query_definition.alarm_events["unexpected_lpa_api_data"].name} saved query in CloudWatch Logs Insights."
   namespace           = "${var.environment_name}_events"
   metric_name         = "${var.environment_name}_unexpected_data_lpa_api_responses"
   comparison_operator = "GreaterThanOrEqualToThreshold"
@@ -144,6 +144,7 @@ resource "aws_cloudwatch_metric_alarm" "api_5xx_errors" {
   actions_enabled     = true
   alarm_name          = "${var.environment_name}_api_5xx_errors"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
+  alarm_description   = "API 5XX errors in ${var.environment_name}. Check the ${aws_cloudwatch_query_definition.alarm_5xx_responses["api"].name} saved query in CloudWatch Logs Insights."
   metric_name         = aws_cloudwatch_log_metric_filter.api_5xx_errors.metric_transformation[0].name
   comparison_operator = "GreaterThanOrEqualToThreshold"
   period              = 60
@@ -161,7 +162,7 @@ resource "aws_cloudwatch_metric_alarm" "onelogin_reported_unavailable" {
   actions_enabled     = true
   alarm_name          = "${var.environment_name}_onelogin_reported_unavailable"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description   = "Triggers when GOV.UK One Login logs that the service is unavailable"
+  alarm_description   = "GOV.UK One Login reported that the service is unavailable. Check the ${aws_cloudwatch_query_definition.alarm_events["onelogin_unavailable"].name} saved query in CloudWatch Logs Insights."
   metric_name         = "auth_onelogin_not_available_event"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   period              = 60
@@ -185,7 +186,7 @@ resource "aws_cloudwatch_metric_alarm" "actor_ddos_attack_external" {
   period              = "60"
   statistic           = "Average"
   threshold           = "0"
-  alarm_description   = "Triggers when AWS Shield Advanced detects a DDoS attack"
+  alarm_description   = "AWS Shield Advanced detected a DDoS attack against the actor load balancer. Check AWS Shield > Overview for attack details."
   treat_missing_data  = "notBreaching"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
   dimensions = {
@@ -205,7 +206,7 @@ resource "aws_cloudwatch_metric_alarm" "viewer_ddos_attack_external" {
   period              = "60"
   statistic           = "Average"
   threshold           = "0"
-  alarm_description   = "Triggers when AWS Shield Advanced detects a DDoS attack"
+  alarm_description   = "AWS Shield Advanced detected a DDoS attack against the viewer load balancer. Check AWS Shield > Overview for attack details."
   treat_missing_data  = "notBreaching"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
   dimensions = {
@@ -226,7 +227,7 @@ resource "aws_cloudwatch_metric_alarm" "admin_ddos_attack_external" {
   period              = "60"
   statistic           = "Average"
   threshold           = "0"
-  alarm_description   = "Triggers when AWS Shield Advanced detects a DDoS attack"
+  alarm_description   = "AWS Shield Advanced detected a DDoS attack against the admin load balancer. Check AWS Shield > Overview for attack details."
   treat_missing_data  = "notBreaching"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
   dimensions = {
@@ -252,7 +253,7 @@ resource "aws_cloudwatch_metric_alarm" "high_task_cpu" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 3
   threshold           = 90
-  alarm_description   = "${each.key} service task has very high CPU utilisation"
+  alarm_description   = "${each.key} service task has very high CPU utilisation. Check ECS > ${aws_ecs_cluster.use_an_lpa.name} > ${each.value} > Health and metrics."
 
   metric_query {
     id          = "max_cpu"
@@ -280,7 +281,7 @@ resource "aws_cloudwatch_metric_alarm" "high_task_memory" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 3
   threshold           = 90
-  alarm_description   = "${each.key} service task has very high memory utilisation"
+  alarm_description   = "${each.key} service task has very high memory utilisation. Check ECS > ${aws_ecs_cluster.use_an_lpa.name} > ${each.value} > Health and metrics."
 
   metric_query {
     id          = "max_mem"
@@ -305,7 +306,7 @@ resource "aws_cloudwatch_metric_alarm" "high_task_memory" {
 resource "aws_cloudwatch_metric_alarm" "dynamodb_read_capacity_anomaly" {
   for_each                  = var.cloudwatch_anomaly_detection_alarms_enabled ? var.dynamodb_tables : {}
   alarm_name                = "${var.environment_name}-${each.key}-read-capacity-anomaly"
-  alarm_description         = "DynamoDB read consumption anomaly."
+  alarm_description         = "DynamoDB read consumption anomaly on ${each.value.name}. Check DynamoDB > Tables > ${each.value.name} > Monitor."
   actions_enabled           = var.dynamodb_alarms_enabled
   comparison_operator       = "GreaterThanUpperThreshold"
   evaluation_periods        = 3
@@ -425,7 +426,7 @@ resource "aws_cloudwatch_metric_alarm" "memory_usage_anomaly" {
 resource "aws_cloudwatch_metric_alarm" "download_summary_anomaly" {
   count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
   actions_enabled     = true
-  alarm_description   = "Anomaly detection for LPA summary downloads"
+  alarm_description   = "Anomaly detection for LPA summary downloads. Check the ${aws_cloudwatch_query_definition.alarm_events["download_summary"].name} saved query in CloudWatch Logs Insights."
   alarm_name          = "${var.environment_name}-download-summary-anomaly"
   datapoints_to_alarm = 2
   evaluation_periods  = 3
@@ -460,7 +461,7 @@ resource "aws_cloudwatch_metric_alarm" "account_deleted" {
   actions_enabled     = true
   alarm_name          = "${var.environment_name}_account_deleted"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description   = "High number of accounts deleted"
+  alarm_description   = "High number of accounts deleted. Check the ${aws_cloudwatch_query_definition.alarm_events["account_deleted"].name} saved query in CloudWatch Logs Insights."
   metric_name         = "account_deleted_event"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   period              = 300
@@ -477,7 +478,7 @@ resource "aws_cloudwatch_metric_alarm" "account_deleted" {
 resource "aws_cloudwatch_metric_alarm" "viewer_share_code_not_found_anomaly" {
   count               = var.cloudwatch_anomaly_detection_alarms_enabled ? 1 : 0
   actions_enabled     = true
-  alarm_description   = "Anomaly detection for share codes not found by viewer users"
+  alarm_description   = "Anomaly detection for share codes not found by viewer users. Check the ${aws_cloudwatch_query_definition.alarm_events["share_code_not_found"].name} saved query in CloudWatch Logs Insights."
   alarm_name          = "${var.environment_name}-viewer-share-code-not-found-anomaly"
   datapoints_to_alarm = 2
   evaluation_periods  = 3
@@ -512,7 +513,7 @@ resource "aws_cloudwatch_metric_alarm" "viewer_code_failure_rate_limit" {
   actions_enabled     = true
   alarm_name          = "${var.environment_name}_viewer_code_failure_rate_limit"
   alarm_actions       = compact([aws_sns_topic.cloudwatch_to_pagerduty.arn, local.extended_support_sns_topic_arn])
-  alarm_description   = "Viewer users rate limited after repeated failed share code attempts"
+  alarm_description   = "Viewer users rate limited after repeated failed share code attempts. Check the ${aws_cloudwatch_query_definition.alarm_viewer_rate_limit.name} saved query in CloudWatch Logs Insights."
   metric_name         = "viewer_code_failure_rate_limit_event"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   period              = 300
