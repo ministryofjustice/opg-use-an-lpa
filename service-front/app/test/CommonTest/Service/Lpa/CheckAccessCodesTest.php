@@ -348,7 +348,7 @@ class CheckAccessCodesTest extends TestCase
                     'ViewerCode'   => 'ABCD',
                     'Organisation' => 'TestOrg1',
                     'Expires'      => (new DateTime('-1 day'))->format('c'),
-                    'UserLpaActor' => '0123-01-01-01-012345'
+                    'UserLpaActor' => '0123-01-01-01-012345',
                 ],
             ]
         );
