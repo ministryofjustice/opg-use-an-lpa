@@ -5,7 +5,7 @@ FROM docker.io/composer/composer:2.10-bin@sha256:536116acd18cd2d99d0351c1dfded22
 
 FROM docker.io/mlocati/php-extension-installer:2.12@sha256:1afade3e29cfc97362cf5885e5ac333bf2faab1146cb28ebbb59b17e68f87e88 AS php-extension-installer
 
-FROM docker.io/php:8.4-fpm-alpine@sha256:48b0daad6d12699089e45dd5ad2a7620982fa08d18426f94bf83d926e8495f9f AS php-base
+FROM docker.io/php:8.6-fpm-alpine@sha256:c4b07d9447585a52c9a8436ef86b416be68c9ba69cc6cfc174ad5a274be76499 AS php-base
 
 ENV OPG_PHP_POOL_CHILDREN_MAX="25"
 
