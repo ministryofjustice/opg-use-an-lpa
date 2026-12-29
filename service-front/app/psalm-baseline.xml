@@ -92,11 +92,6 @@
       <code><![CDATA[$lpaService]]></code>
     </UnusedProperty>
   </file>
-  <file src="src/Actor/src/Handler/CheckAccessCodesHandler.php">
-    <ImplementationRequirementViolation>
-      <code><![CDATA[Session]]></code>
-    </ImplementationRequirementViolation>
-  </file>
   <file src="src/Actor/src/Handler/CheckLpaHandler.php">
     <UnusedProperty>
       <code><![CDATA[$lpaService]]></code>
