@@ -57,12 +57,12 @@ final class CheckAccessCodes
         }
 
         foreach ($lpa->getTrustCorporations() ?? [] as $trustCorporation) {
+            $companyName = null;
+
             if ($trustCorporation instanceof CaseActor) {
                 $companyName = $trustCorporation->getCompanyName();
             } elseif ($trustCorporation instanceof Person) {
                 $companyName = $trustCorporation->getCompanyName();
-            } else {
-                continue;
             }
 
             $code = $this->updateCreatedBy(

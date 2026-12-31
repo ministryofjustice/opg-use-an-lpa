@@ -7,6 +7,7 @@ namespace CommonTest\Service\Lpa;
 use Common\Entity\CaseActor;
 use Common\Entity\CombinedLpa;
 use Common\Entity\Lpa;
+use Common\Entity\Person;
 use Common\Service\Lpa\CheckAccessCodes;
 use Common\Service\Lpa\ViewerCodeService;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -27,10 +28,12 @@ class CheckAccessCodesTest extends TestCase
 
     /** @var CaseActor[] */
     private array $trustCorporations;
+    private array $trustCorporationsPerson;
     private string $actorLpaToken;
     private LoggerInterface&MockObject $loggerProphecy;
     private CheckAccessCodes $checkAccessCodes;
     private Lpa $lpa;
+    private CombinedLpa $combinedLpa;
     private ArrayObject $shareCodes;
     public ViewerCodeService&MockObject $viewerCodeService;
 
@@ -48,6 +51,7 @@ class CheckAccessCodesTest extends TestCase
 
         $this->attorneys         = [];
         $this->trustCorporations = [];
+        $this->trustCorporationsPerson = [];
 
         $this->attorneys[0] = new CaseActor();
         $this->attorneys[0] ->setId(2567);
@@ -68,6 +72,74 @@ class CheckAccessCodesTest extends TestCase
         $this->lpa->setAttorneys($this->attorneys);
         $this->lpa->setTrustCorporations($this->trustCorporations);
         $this->lpa->setCaseSubtype('pfa');
+
+        $this->trustCorporationPerson = new Person(
+            addressLine1: null,
+            addressLine2: null,
+            addressLine3: null,
+            cannotMakeJointDecisions: null,
+            country: null,
+            county: null,
+            dob: null,
+            email: null,
+            firstnames: null,
+            name: 'Test Corporation Ltd',
+            otherNames: null,
+            postcode: null,
+            surname: null,
+            systemStatus: null,
+            town: null,
+            uId: '700000000119',
+        );
+
+        $this->combinedLpa = new CombinedLpa(
+            applicationHasGuidance: null,
+            applicationHasRestrictions: null,
+            applicationType: null,
+            attorneys: [],
+            caseSubtype: null,
+            channel: null,
+            dispatchDate: null,
+            donor: new Person(
+                addressLine1: null,
+                addressLine2: null,
+                addressLine3: null,
+                cannotMakeJointDecisions: null,
+                country: null,
+                county: null,
+                dob: null,
+                email: null,
+                firstnames: 'Firstname',
+                name: null,
+                otherNames: null,
+                postcode: null,
+                surname: 'Surname',
+                systemStatus: null,
+                town: null,
+                uId: '700000000997',
+            ),
+            hasSeveranceWarning: null,
+            howAttorneysMakeDecisions: null,
+            howAttorneysMakeDecisionsDetails: null,
+            howAttorneysMakeDecisionsDetailsImages: null,
+            invalidDate: null,
+            lifeSustainingTreatment: null,
+            lpaDonorSignatureDate: null,
+            lpaIsCleansed: null,
+            onlineLpaId: null,
+            receiptDate: null,
+            registrationDate: null,
+            rejectedDate: null,
+            replacementAttorneys: null,
+            restrictionsAndConditions: null,
+            restrictionsAndConditionsImages: null,
+            status: null,
+            statusDate: null,
+            trustCorporations: [$this->trustCorporationPerson],
+            uId: null,
+            whenTheLpaCanBeUsed: null,
+            withdrawnDate: null,
+        );
     }
 
     #[Test]
@@ -467,5 +539,59 @@ class CheckAccessCodesTest extends TestCase
 
         $this->assertArrayHasKey('Cancellable', $result[0]);
         $this->assertTrue($result[0]['Cancellable']);
+    }
+
+    #[Test]
+    public function returns_empty_arrayobject_when_share_codes_are_null(): void
+    {
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+
+        $this->viewerCodeService
+            ->expects($this->once())
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn(null);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->lpa);
+
+        $this->assertInstanceOf(ArrayObject::class, $result);
+        $this->assertCount(0, $result);
+    }
+
+    #[Test]
+    public function it_should_resolve_a_combined_lpa_trust_corporation(): void
+    {
+        $this->shareCodes = new ArrayObject([
+            [
+                'ActorId'      => 700000000119,
+                'CreatedBy'    => 'Original Name',
+                'Added'        => '2020-09-16 22:00:00',
+                'ViewerCode'   => 'ABCD',
+                'Organisation' => 'TestOrg1',
+                'Expires'      => (new DateTime('+1 week'))->format('c'),
+                'UserLpaActor' => $this->actorLpaToken,
+            ],
+        ]);
+
+        $this->viewerCodeService = $this->createMock(ViewerCodeService::class);
+        $this->viewerCodeService
+            ->expects($this->once())
+            ->method('getShareCodes')
+            ->with($this->actorLpaToken, false)
+            ->willReturn($this->shareCodes);
+
+        $this->checkAccessCodes = new CheckAccessCodes(
+            $this->viewerCodeService,
+            $this->loggerProphecy
+        );
+
+        $result = ($this->checkAccessCodes)($this->actorLpaToken, $this->combinedLpa);
+
+        $this->assertSame('Test Corporation Ltd', $result[0]['CreatedBy']);
     }
 }
