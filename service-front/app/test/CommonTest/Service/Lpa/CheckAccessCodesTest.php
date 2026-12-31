@@ -28,6 +28,7 @@ class CheckAccessCodesTest extends TestCase
 
     /** @var CaseActor[] */
     private array $trustCorporations;
+    /** @var Person[] */
     private array $trustCorporationsPerson;
     private string $actorLpaToken;
     private LoggerInterface&MockObject $loggerProphecy;
